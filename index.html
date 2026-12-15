@@ -46,7 +46,7 @@ nav .links a:hover{color:var(--fg);background:var(--bg3)}
 @media(max-width:700px){nav .links{display:none}}
 
 /* hero */
-#hero{position:relative;height:clamp(560px,calc(100svh - 64px),980px);overflow:hidden;touch-action:pan-y;background:var(--bg);isolation:isolate}
+#hero{position:relative;height:clamp(560px,calc(100svh - 64px),1100px);overflow:hidden;touch-action:pan-y;background:var(--bg);isolation:isolate}
 .hscene{position:absolute;inset:0;z-index:0}
 .hfade{position:absolute;left:0;right:0;bottom:0;height:26%;z-index:1;pointer-events:none;background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--bg) 55%,transparent) 55%,var(--bg))}
 .hscene img,.hscene canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--fx,50%) var(--fy,60%);display:block}
@@ -54,7 +54,7 @@ nav .links a:hover{color:var(--fg);background:var(--bg3)}
 :root[data-mode=dark] .hscene .hn{opacity:1}
 .hscene canvas{opacity:0;transition:opacity .4s}
 .hscene.gl canvas{opacity:1}
-.hscene.gl img{visibility:hidden}
+.hscene.gl img:not(.hx){visibility:hidden}
 #hfx{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
 .htext{position:absolute;z-index:3;left:var(--tx,50%);right:clamp(20px,5vw,72px);top:var(--ty,30%);max-width:600px}
 .htext::before{content:"";position:absolute;inset:-40px -60px -50px -60px;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,light-dark(rgba(250,246,232,.5),rgba(6,14,40,.55)),transparent);pointer-events:none}
@@ -201,7 +201,7 @@ background-image:radial-gradient(light-dark(rgba(120,80,40,.25),rgba(255,255,255
 
 /* footer scene */
 #contact{position:relative;padding:0;overflow:hidden;background:transparent}
-.scene{position:relative;height:clamp(600px,62vw,1000px);overflow:hidden;-webkit-mask:linear-gradient(180deg,transparent 0,rgba(0,0,0,.35) 12%,#000 30%);mask:linear-gradient(180deg,transparent 0,rgba(0,0,0,.35) 12%,#000 30%)}
+.scene{position:relative;height:clamp(600px,58vw,1150px);overflow:hidden;-webkit-mask:linear-gradient(180deg,transparent 0,rgba(0,0,0,.35) 12%,#000 30%);mask:linear-gradient(180deg,transparent 0,rgba(0,0,0,.35) 12%,#000 30%)}
 .scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% 100%;transition:opacity 1s,transform 1.2s var(--ss);transform:scale(1.04) translate(var(--px,0px),var(--py,0px))}
 .scene .night{opacity:0}
 :root[data-mode=dark] .scene .night{opacity:1}
@@ -432,6 +432,11 @@ nav .logo{white-space:nowrap}
 @media (max-width:999px){.btabs{display:none}}
 #work .bhint{text-align:center;max-width:none}
 .pencil{bottom:64px}
+
+.hscene .hx,.scene .fx-ext{display:none}
+.hscene.wide .hx,.scene.wide .fx-ext{display:block;object-fit:cover;filter:blur(36px) saturate(.9);transform:scale(1.15)}
+.hscene.wide img:not(.hx){object-fit:contain;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.scene.wide img:not(.fx-ext){object-fit:contain;object-position:50% 0;transform:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
 </style>
 <script>try{const m=localStorage.getItem('gb-theme');if(m){document.documentElement.dataset.theme=m;document.documentElement.dataset.mode=m}}catch(e){}</script>
 </head>
@@ -448,7 +453,7 @@ nav .logo{white-space:nowrap}
 </nav>
 
 <header id="hero">
- <div class="hscene" id="hscene" aria-hidden="true"><img class="hd" src="hero-day.jpg" alt=""><img class="hn" src="hero-night.jpg" alt=""><canvas id="hgl"></canvas></div><div class="hfade" aria-hidden="true"></div>
+ <div class="hscene" id="hscene" aria-hidden="true"><img class="hx hd" src="hero-day.jpg" alt=""><img class="hx hn" src="hero-night.jpg" alt=""><img class="hd" src="hero-day.jpg" alt=""><img class="hn" src="hero-night.jpg" alt=""><canvas id="hgl"></canvas></div><div class="hfade" aria-hidden="true"></div>
  <div class="htext">
   <p class="kick"><b>Girish Benna</b> · Senior UX/UI designer, 12+ years crafting intuitive digital experiences</p>
   <h1 id="hl" aria-live="polite"><span class="sr" id="hlsr"></span><span id="hlv" aria-hidden="true"></span></h1>
@@ -541,6 +546,7 @@ nav .logo{white-space:nowrap}
   </div>
  </div>
  <div class="scene" id="scene" aria-hidden="true">
+  <img class="fx-ext day" src="footer-day.jpg" alt=""><img class="fx-ext night" src="footer-night.jpg" alt="">
   <img class="day" src="footer-day.jpg" alt="">
   <img class="night" src="footer-night.jpg" alt="">
   <canvas id="fx"></canvas>
@@ -876,7 +882,7 @@ const rob=new ResizeObserver(()=>{layoutBoard();P.forEach(drawP)});rob.observe(b
 /* ---------- footer scene ---------- */
 const fx=$('#fx'),sc=$('#scene'),ctx=fx.getContext('2d');let FW=0,FH=0,DPR=1,map={s:1,ox:0,oy:0};const IW=1672,IH=941;
 function sizeFx(){DPR=Math.min(2,devicePixelRatio||1);FW=sc.clientWidth;FH=sc.clientHeight;fx.width=FW*DPR;fx.height=FH*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);
- const s=Math.max(FW/IW,FH/IH)*1.04;map={s,ox:(FW-IW*s)*.3,oy:(FH-IH*s)}}
+ const wide=FW/FH>1.95;sc.classList.toggle('wide',wide);if(wide){const s=FH/IH;map={s,ox:(FW-IW*s)/2,oy:0}}else{const s=Math.max(FW/IW,FH/IH)*1.04;map={s,ox:(FW-IW*s)*.3,oy:(FH-IH*s)}}}
 const toS=(u,v)=>[map.ox+u*IW*map.s,map.oy+v*IH*map.s];
 const rs=new ResizeObserver(sizeFx);rs.observe(sc);
 let fs=11;const fr=()=>(fs=(fs*16807)%2147483647)/2147483647;
@@ -928,14 +934,14 @@ function turnW(ix){const n0=performance.now();if(turning||n0-lastTurn<600)return
  if(reduce){renderWords(next);return}
  turning=1;const hr=hero.getBoundingClientRect();if(ix==null){const r=hlv.getBoundingClientRect();ix=r.left-hr.left+r.width/2}
  let maxD=0;hlv.querySelectorAll('.l').forEach(l=>{const r=l.getBoundingClientRect(),d=Math.abs(r.left+r.width/2-hr.left-ix);maxD=Math.max(maxD,d);const rot=(Math.random()-.5)*50;
-  l.animate([{transform:'none',opacity:1},{transform:`translate(${(Math.random()-.5)*14}px,.5em) rotate(${rot}deg)`,opacity:0}],{duration:360,delay:d*.5,easing:'cubic-bezier(.5,0,.75,0)',fill:'forwards'})});
+  l.animate([{transform:'none',opacity:1},{transform:`translate(${(Math.random()-.5)*14}px,.5em) rotate(${rot}deg)`,opacity:0}],{duration:300,delay:Math.min(d*.35,160),easing:'cubic-bezier(.5,0,.75,0)',fill:'forwards'})});
  setTimeout(()=>{renderWords(next);const h2=hero.getBoundingClientRect();hlv.querySelectorAll('.l').forEach(l=>{const r=l.getBoundingClientRect(),d=Math.abs(r.left+r.width/2-h2.left-ix);
-  l.animate([{transform:`translateY(-.55em) rotate(${(Math.random()-.5)*36}deg)`,opacity:0},{transform:'none',opacity:1}],{duration:640,delay:d*.45,easing:'cubic-bezier(.2,1.35,.4,1)',fill:'backwards'})});
-  setTimeout(()=>{turning=0},500)},360+Math.min(maxD*.5,420))}
+  l.animate([{transform:`translateY(-.55em) rotate(${(Math.random()-.5)*36}deg)`,opacity:0},{transform:'none',opacity:1}],{duration:600,delay:Math.min(d*.3,180),easing:'cubic-bezier(.2,1.35,.4,1)',fill:'backwards'})});
+  setTimeout(()=>{turning=0},500)},300+Math.min(maxD*.35,160))}
 
 /* webgl painting with wind */
 let gl=null,texOK=0,U={};
-function initGL(){if(reduce)return;try{gl=glc.getContext('webgl',{antialias:false,alpha:false})}catch(e){}if(!gl)return;
+function initGL(){if(reduce)return;try{gl=glc.getContext('webgl',{antialias:false,alpha:true,premultipliedAlpha:true})}catch(e){}if(!gl)return;
  const VS='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
  const FS=`precision mediump float;uniform sampler2D tD,tN;uniform float uT,uM,uA;uniform vec4 uC;uniform vec2 uR;
  void main(){vec2 p=vec2(gl_FragCoord.x,uR.y-gl_FragCoord.y);vec2 uv=(p-uC.xy)/uC.zw;
@@ -946,7 +952,7 @@ function initGL(){if(reduce)return;try{gl=glc.getContext('webgl',{antialias:fals
   d.x+=c*(sin(uT*1.1+uv.y*26.+uv.x*13.)*.6+sin(uT*1.9+uv.x*44.+uv.y*9.)*.4)*.0021*uA;
   d.y+=c*sin(uT*1.4+uv.x*30.)*.0011*uA;
   d.x+=(g+fl*.8)*(sin(uT*1.7+uv.x*21.+uv.y*8.)*.7+sin(uT*2.9+uv.x*63.)*.3)*.0016*uA;
-  vec2 s=clamp(uv+d,0.,1.);gl_FragColor=vec4(mix(texture2D(tD,s).rgb,texture2D(tN,s).rgb,uM),1.);}`;
+  vec2 s=clamp(uv+d,0.,1.);float a=smoothstep(0.,.05,uv.x)*(1.-smoothstep(.95,1.,uv.x))*step(-.001,uv.y)*step(uv.y,1.001);if(uC.z>=uR.x-1.)a=1.;gl_FragColor=vec4(mix(texture2D(tD,s).rgb,texture2D(tN,s).rgb,uM)*a,a);}`;
  const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(o));return o};
  try{const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw 0;gl.useProgram(pr);
   const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);const loc=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
@@ -957,13 +963,13 @@ function initGL(){if(reduce)return;try{gl=glc.getContext('webgl',{antialias:fals
    im.complete&&im.naturalWidth?go():im.addEventListener('load',go,{once:true})})
  }catch(e){gl=null}}
 
-function layout(){const r=hero.getBoundingClientRect();HW=r.width;HH=r.height;const mob=HW<1024,fxp=mob?1:.5,fyp=.6;
+function layout(){const r=hero.getBoundingClientRect();HW=r.width;HH=r.height;const mob=HW<1024,fxp=mob?1:.5,fyp=.6,wide=!mob&&HW/HH>1.95;hsc.classList.toggle('wide',wide);
  hsc.style.setProperty('--fx',fxp*100+'%');hsc.style.setProperty('--fy',fyp*100+'%');
- const s=Math.max(HW/IW,HH/IH);CV={w:IW*s,h:IH*s,ox:(HW-IW*s)*fxp,oy:(HH-IH*s)*fyp};
+ if(wide){const s=HH/IH;CV={w:IW*s,h:IH*s,ox:(HW-IW*s)/2,oy:0}}else{const s=Math.max(HW/IW,HH/IH);CV={w:IW*s,h:IH*s,ox:(HW-IW*s)*fxp,oy:(HH-IH*s)*fyp}}
  if(!mob){const x=toS(.52,0)[0],y=toS(0,.31)[1];htext.style.setProperty('--tx',Math.round(Math.max(HW*.46,Math.min(x,HW-560)))+'px');htext.style.setProperty('--ty',Math.round(Math.max(HH*.22,Math.min(y,HH*.36)))+'px')}
  DPR=HW<700?1:Math.min(devicePixelRatio||1,1.5);fxc.width=Math.round(HW*DPR);fxc.height=Math.round(HH*DPR);
  if(gl){glc.width=Math.round(HW*DPR);glc.height=Math.round(HH*DPR);gl.viewport(0,0,glc.width,glc.height)}
- measureWords();STARS=Array.from({length:80},(_,i)=>({x:.5+Math.random()*.5,y:.02+Math.random()*.55,s:.6+Math.random()*1.2,p:Math.random()*6.28,big:i<14}))}
+ measureWords();STARS=Array.from({length:wide?140:80},(_,i)=>({x:.5+Math.random()*((wide?(HW-CV.ox)/CV.w:1)-.5),y:.02+Math.random()*.55,s:.6+Math.random()*1.2,p:Math.random()*6.28,big:i<14}))}
 
 /* living things */
 const LV=[],BD=[],CL=[],FF=[];let STARS=[],MET=[],nextMet=2,ht=0,gust=0,shake=0,mixN=0,nextLeaf=.6,nextBird=1.2,lastShake=0;
