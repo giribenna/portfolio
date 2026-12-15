@@ -193,14 +193,15 @@ transition:transform var(--sd) var(--se) calc(var(--d,0ms) + var(--i)*70ms)}
 .idc{position:absolute;left:0;bottom:calc(-1*var(--p,0px));touch-action:none;width:138px;height:216px;border:0;padding:0;border-radius:14px;background:var(--card);cursor:pointer;text-align:left;box-shadow:0 18px 30px -18px var(--shadow),0 0 0 1px var(--line);transition:transform .6s var(--se),box-shadow .4s;transform:perspective(600px) rotateY(var(--ry,0deg)) rotateX(var(--rxx,0deg)) scale(var(--sc,1));overflow:hidden;display:flex;flex-direction:column}
 .idc:hover{--sc:1.05;box-shadow:0 28px 40px -20px var(--shadow),0 0 0 1px var(--line)}
 .idc .slot{position:absolute;top:9px;left:50%;width:34px;height:7px;margin-left:-17px;border-radius:4px;background:var(--bg3)}
-.idc .top{position:relative;height:92px;background:#fdfcf8;color:#4a4f45;padding:24px 12px 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border-bottom:4px solid var(--bcol,var(--acc))}
-.idc .top img{display:block;max-width:100px;max-height:28px;margin-top:-14px;width:auto;height:auto;object-fit:contain;pointer-events:none}
+.idc .top{position:relative;height:74px;flex:none;background:#fdfcf8;color:#4a4f45;padding:24px 12px 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border-bottom:4px solid var(--bcol,var(--acc))}
+.idc .top img{display:block;max-width:96px;max-height:26px;margin-top:-4px;width:auto;height:auto;object-fit:contain;pointer-events:none}
 .idc .top small{max-width:100%;text-align:center}
 .idc .top small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:500 10px/1.3 Inter,sans-serif;text-transform:none;opacity:.75;margin:0}
-.idc .av{width:50px;height:50px;border-radius:12px;margin:-20px 0 0 12px;position:relative;background:var(--bg3);border:3px solid var(--card);display:grid;place-items:center;font:800 18px var(--disp);font-stretch:80%;color:var(--mute)}
-.idc .nm{padding:8px 12px 0;font-weight:700;font-size:13px;line-height:1.2}
-.idc .rl{padding:2px 12px 0;font-size:11px;color:var(--mute);line-height:1.3}
-.idc .bc{margin:auto 12px 12px;height:16px;background:repeating-linear-gradient(90deg,var(--fg) 0 1px,transparent 1px 3px,var(--fg) 3px 5px,transparent 5px 6px,var(--fg) 6px 7px,transparent 7px 10px);opacity:.55}
+.idc .av img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.idc .av{width:62px;height:76px;border-radius:9px;margin:-14px auto 0;flex:none;position:relative;overflow:hidden;box-shadow:0 4px 10px -4px rgba(0,0,0,.35);background:var(--bg3);border:3px solid var(--card);display:grid;place-items:center;font:800 18px var(--disp);font-stretch:80%;color:var(--mute)}
+.idc .nm{padding:7px 10px 0;text-align:center;font-weight:700;font-size:13px;line-height:1.2}
+.idc .rl{padding:2px 10px 0;text-align:center;font-size:10.5px;color:var(--mute);line-height:1.3}
+.idc .bc{margin:auto 14px 11px;height:13px;flex:none;background:repeating-linear-gradient(90deg,var(--fg) 0 1px,transparent 1px 3px,var(--fg) 3px 5px,transparent 5px 6px,var(--fg) 6px 7px,transparent 7px 10px);opacity:.55}
 .idc.now .top::after{content:"Current";position:absolute;right:8px;top:7px;font:600 10px/1 Inter;text-transform:none;background:var(--acc);color:var(--acc-ink);padding:4px 7px;border-radius:99px}
 
 /* github */
@@ -839,7 +840,7 @@ function caseHTML(i){const c=C[i],f=F[c.f];
  <div class="body"><div><h4>Overview</h4><p>${esc(c.sum)}</p></div><div><h4>The challenge</h4><p>${esc(c.ch)}</p></div>
  <div><h4>Approach</h4><ol class="steps">${c.st.map(s=>`<li>${esc(s)}</li>`).join('')}</ol></div>
  <div><h4>Outcome</h4><ul class="out">${c.out.map(s=>`<li>${esc(s)}</li>`).join('')}</ul></div></div></div>`]}
-function idCard(x,i){return `<span class="slot"></span><span class="top" style="--bcol:${x.bc}"><img src="logos/${x.lg}.png" alt="${esc(x.co)} logo" draggable="false"></span><span class="av">GB</span><span class="nm">Girish Benna</span><span class="rl">${esc(x.role)}</span><span class="bc"></span>`}
+function idCard(x,i){return `<span class="slot"></span><span class="top" style="--bcol:${x.bc}"><img src="logos/${x.lg}.png" alt="${esc(x.co)} logo" draggable="false"></span><span class="av"><img src="photos/${x.lg}.jpg" alt="Girish at ${esc(x.co)}" draggable="false" loading="lazy"></span><span class="nm">Girish Benna</span><span class="rl">${esc(x.role)}</span><span class="bc"></span>`}
 function xpHTML(i){const x=XP[i];
  return [`<div class="xp"><div class="idc ${x.now?'now':''}">${idCard(x,i)}</div><div><div class="ctl"><button data-a="pv" aria-label="Previous company">←</button><button data-a="nx" aria-label="Next company">→</button><button data-a="cx" aria-label="Back to all badges">Back</button></div>
  <h3 id="ct">${esc(x.co)}</h3><p class="r">${esc(x.role)}${x.now?' · Current':''}</p><h4 style="font:800 20px var(--disp);font-stretch:78%;text-transform:uppercase;margin:0">What I did</h4><ul>${x.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></div></div>`]}
