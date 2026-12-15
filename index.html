@@ -34,7 +34,7 @@ section{padding:96px clamp(16px,4vw,40px)}
 
 /* nav */
 nav{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:12px;padding:12px clamp(16px,4vw,40px);background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-nav .logo{font:800 20px/1 var(--disp);font-stretch:78%;text-decoration:none}
+nav .logo{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:9px;background:var(--fg);color:var(--bg);font:900 20px/1 var(--disp);font-stretch:70%;letter-spacing:.02em;text-decoration:none;box-shadow:0 6px 12px -4px var(--shadow);transition:transform .5s cubic-bezier(.2,1.4,.4,1)}nav .logo:hover{transform:rotate(-8deg) scale(1.06)}
 nav .links{margin-left:auto;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
 nav .links a{text-decoration:none;font-weight:500;font-size:14px;padding:10px 12px;border-radius:99px;white-space:nowrap;color:var(--mute)}
 nav .links a:hover{color:var(--fg);background:var(--bg3)}
@@ -109,7 +109,7 @@ nav .links a:hover{color:var(--fg);background:var(--bg3)}
 .htext .kick{margin:0 0 18px;font-weight:500;font-size:15px;line-height:1.4;color:light-dark(#3c4f36,#c9d2e6)}
 .htext .kick b{color:var(--fg);font-weight:700}
 #hl{margin:0;font:900 clamp(44px,6.4vw,108px)/.92 var(--disp);font-stretch:66%;text-transform:uppercase;letter-spacing:-.01em;color:var(--fg);user-select:none;min-height:1.84em;text-shadow:0 1px 24px light-dark(rgba(255,250,232,.55),rgba(4,12,36,.55))}
-#hl .w{display:inline-block;white-space:nowrap}
+#hl{cursor:pointer}#hl .w{display:inline-block;white-space:nowrap}
 #hl .l{display:inline-block}
 .htext .hsub{margin:20px 0 0;max-width:42ch;font-size:15px;line-height:1.5;color:light-dark(#3c4f36,#c9d2e6);display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline}
 .htext .hsub a{color:var(--fg);font-weight:600;text-decoration:none;border-bottom:1.5px solid currentColor}
@@ -494,7 +494,7 @@ nav .logo{white-space:nowrap}
 <canvas id="amb" aria-hidden="true"></canvas>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="skp" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.3" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 <nav>
- <a class="logo" href="#hero">Girish Benna</a>
+ <a class="logo" href="#hero" aria-label="Girish Benna, back to top" title="Girish Benna"><span aria-hidden="true">GB</span></a>
  <div class="links"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#github">GitHub</a><a href="#words">Kind words</a><a href="#life">Life</a><a href="#contact">Contact</a></div>
  <button class="resume" data-resume><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span>Resume</span></button>
  <div class="tsw" role="group" aria-label="Theme">
@@ -807,6 +807,7 @@ function startCurl(dir){if(bbusy)return null;const j=bi+dir;if(j<0||j>=C.length)
  CU={W,H,dir,j,one,P:[W,H]};CURL.classList.toggle('one',one);CURL.style.left=one?'0px':W+'px';CURL.style.width=W+'px';CURL.style.height=H+'px';
  cfp.className='cp'+(one?'':' r');cbp.className='cp'+(one?' blank':' l');
  if(one){cfp.innerHTML=singleHTML(a);cbp.innerHTML='';pgL.innerHTML=singleHTML(b)}else{cfp.innerHTML=rightHTML(a);cbp.innerHTML=leftHTML(b);pgL.innerHTML=leftHTML(a);pgR.innerHTML=rightHTML(b)}
+ (dir>0?(one?pgL:pgR):cfp).querySelectorAll('.sk').forEach(s=>s.style.visibility='hidden');
  CURL.style.display='block';setCurl(dir>0?W:-W,H);return CU}
 function curveY(x){const p=Math.max(0,Math.min(1,(CU.W-x)/(2*CU.W)));return CU.H-Math.sin(p*Math.PI)*CU.H*.14}
 function animCurl(to,done){const x0=CU.P[0],y0=CU.P[1],t0=performance.now(),dur=reduce?1:Math.max(240,Math.abs(to-x0)/CU.W*480),off=y0-curveY(x0);
@@ -1065,14 +1066,14 @@ function measureLetters(h){const cs=getComputedStyle(hl);capFs=parseFloat(cs.fon
  const old=LT;LT=[];let n=0;hlv.querySelectorAll('.w').forEach(w=>{const bm=w.querySelector('.bm'),base=bm?bm.getBoundingClientRect().top-h.top:null;
   w.querySelectorAll('.l').forEach(e=>{const r=e.getBoundingClientRect(),o=old[n++],bl=base!=null?base:r.top-h.top+r.height*.8;
    LT.push({x:r.left-h.left+1,w:Math.max(2,r.width-2),y:bl-capH,a:o&&o.ch===e.textContent?o.a:0,ch:e.textContent,sd:Math.random()*6.28,low:/[.,;:_\-]/.test(e.textContent)})})})}
-function turnW(ix){const n0=performance.now();if(turning||n0-lastTurn<600)return;lastTurn=n0;ph=(ph+1)%PHR.length;const next=PHR[ph];dropCaps();
+function turnW(ix,user){const n0=performance.now();if(turning||n0-lastTurn<(user?1100:5000))return;lastTurn=n0;ph=(ph+1)%PHR.length;const next=PHR[ph];dropCaps();
  if(reduce){renderWords(next);return}
  turning=1;const hr=hero.getBoundingClientRect();if(ix==null){const r=hlv.getBoundingClientRect();ix=r.left-hr.left+r.width/2}
  let maxD=0;hlv.querySelectorAll('.l').forEach(l=>{const r=l.getBoundingClientRect(),d=Math.abs(r.left+r.width/2-hr.left-ix);maxD=Math.max(maxD,d);const rot=(Math.random()-.5)*50;
-  l.animate([{transform:'none',opacity:1},{transform:`translate(${(Math.random()-.5)*14}px,.5em) rotate(${rot}deg)`,opacity:0}],{duration:300,delay:Math.min(d*.35,160),easing:'cubic-bezier(.5,0,.75,0)',fill:'forwards'})});
+  l.animate([{transform:'none',opacity:1},{transform:`translate(${(Math.random()-.5)*14}px,.5em) rotate(${rot}deg)`,opacity:0}],{duration:420,delay:Math.min(d*.5,240),easing:'cubic-bezier(.5,0,.75,0)',fill:'forwards'})});
  setTimeout(()=>{renderWords(next);const h2=hero.getBoundingClientRect();hlv.querySelectorAll('.l').forEach(l=>{const r=l.getBoundingClientRect(),d=Math.abs(r.left+r.width/2-h2.left-ix);
-  l.animate([{transform:`translateY(-.55em) rotate(${(Math.random()-.5)*36}deg)`,opacity:0},{transform:'none',opacity:1}],{duration:600,delay:Math.min(d*.3,180),easing:'cubic-bezier(.2,1.35,.4,1)',fill:'backwards'})});
-  setTimeout(()=>{turning=0},500)},300+Math.min(maxD*.35,160))}
+  l.animate([{transform:`translateY(-.55em) rotate(${(Math.random()-.5)*36}deg)`,opacity:0},{transform:'none',opacity:1}],{duration:800,delay:Math.min(d*.4,260),easing:'cubic-bezier(.2,1.35,.4,1)',fill:'backwards'})});
+  setTimeout(()=>{turning=0},800)},420+Math.min(maxD*.5,240))}
 
 /* webgl painting with wind */
 let gl=null,texOK=0,U={};
@@ -1269,9 +1270,10 @@ hero.addEventListener('pointermove',e=>{if(reduce)return;const h=hero.getBoundin
  if(pmx!=null&&inCanopy(x,y)){const sp=Math.hypot(x-pmx,y-pmy)/Math.max(1,t-pmt)*1000;if(sp>250){shake=Math.min(1.6,shake+.12);if(t-lastShake>200){lastShake=t;if(mixS>.5&&Math.random()<.6)spawnClump(x,y+6);else spawnLeaf(x,y+8,true)}}}pmx=x;pmy=y;pmt=t});
 hero.addEventListener('pointerleave',()=>{pmx=null});
 hero.addEventListener('click',e=>{if(e.target.closest('a,button'))return;const h=hero.getBoundingClientRect(),x=e.clientX-h.left,y=e.clientY-h.top;
- if(reduce){if(e.target.closest('#hl'))turnWords();return}
+ if(reduce){if(e.target.closest('#hl'))turnWords(null,1);return}
+ if(e.target.closest('#hl')){turnWords(x,1);return}
  if(mixS>.5&&snowHit(x,y))return;
- if(inCanopy(x,y)){shake=1.6;for(let i=0;i<5;i++)spawnLeaf(x+(Math.random()-.5)*60,y+(Math.random()-.5)*30,true);if(mixS>.3){spawnClump(x,y,true);spawnClump(x+(Math.random()-.5)*80,y+10)}}else if(e.target.closest('#hl'))turnWords(x)});
+ if(inCanopy(x,y)){shake=1.6;for(let i=0;i<5;i++)spawnLeaf(x+(Math.random()-.5)*60,y+(Math.random()-.5)*30,true);if(mixS>.3){spawnClump(x,y,true);spawnClump(x+(Math.random()-.5)*80,y+10)}}});
 let hvis=true,hlt=performance.now();new IntersectionObserver(es=>{hvis=es[0].isIntersecting},{threshold:0}).observe(hero);
 function hframe(n){const dt=Math.min(.05,(n-hlt)/1000);hlt=n;if(hvis&&!document.hidden&&!reduce){fc.setTransform(DPR,0,0,DPR,0,0);fc.globalAlpha=1;fc.globalCompositeOperation='source-over';try{heroStep(dt)}catch(e){fc.clearRect(0,0,HW,HH)}}requestAnimationFrame(hframe)}
 renderWords(PHR[0]);initGL();layout();addEventListener('resize',layout);document.fonts&&document.fonts.ready.then(layout);
@@ -1312,7 +1314,7 @@ let rx=-20,ry=25,vrx=0,vry=0,tgt=null,face=1,lastIn=0,shown=false;
 let th=0,om=0,len=10,lv=0,dd=null;const Lb=()=>innerWidth<700?Math.min(innerHeight*.08,56):innerWidth<1100?Math.min(innerHeight*.14,120):Math.min(innerHeight*.28,230);
 const cap=v=>Math.max(-520,Math.min(520,v));
 function land(){face=1+Math.floor(Math.random()*6);const [ax,ay]=SHOW[face];tgt={x:Math.round((rx-ax)/360)*360+ax,y:Math.round((ry-ay)/360)*360+ay};dieB.setAttribute('aria-label',`GB die showing ${face}. Click to roll, drag to pull`)}
-function roll(){turnWords();vrx=cap(vrx+380+Math.random()*200);vry=cap(vry+260+Math.random()*160);tgt=null;lastIn=performance.now();om+=(Math.random()-.5)*1.2}
+function roll(){turnWords(null,1);vrx=cap(vrx+380+Math.random()*200);vry=cap(vry+260+Math.random()*160);tgt=null;lastIn=performance.now();om+=(Math.random()-.5)*1.2}
 addEventListener('wheel',e=>{if(!shown||reduce)return;const k=Math.max(-40,Math.min(40,e.deltaY));vrx=cap(vrx+k*1.1);vry=cap(vry+k*.7);tgt=null;lastIn=performance.now()},{passive:true});
 addEventListener('scroll',()=>{const d=scrollY-lastSY;lastSY=scrollY;if(shown&&!reduce){vrx=cap(vrx+d*.45);vry=cap(vry+d*.3);tgt=null;lastIn=performance.now();om+=Math.max(-.6,Math.min(.6,d*.0025));lv+=d*.6}
  hangs.forEach(h=>h.w+=d*.00008*(h.el.dataset.i%2?1:-1))},{passive:true});
@@ -1322,7 +1324,7 @@ function dLocal(e){const r=dw.getBoundingClientRect();return{x:e.clientX-r.left-
 dieB.addEventListener('pointerdown',e=>{if(reduce)return;e.preventDefault();dieB.setPointerCapture(e.pointerId);const q=dLocal(e);dd={sx:e.clientX,sy:e.clientY,moved:false,lx:q.x,ly:q.y,t:performance.now(),vx:0,vy:0,gy:q.y-(len*Math.cos(th)+DS/2),gx:q.x-len*Math.sin(th)}});
 dieB.addEventListener('pointermove',e=>{if(!dd)return;if(Math.hypot(e.clientX-dd.sx,e.clientY-dd.sy)>5)dd.moved=true;if(!dd.moved)return;const q=dLocal(e),now=performance.now(),dt=Math.max(.008,(now-dd.t)/1000);
  dd.vx=(q.x-dd.lx)/dt;dd.vy=(q.y-dd.ly)/dt;dd.lx=q.x;dd.ly=q.y;dd.t=now;const x=q.x-dd.gx,y=Math.max(20,q.y-dd.gy-DS/2);th=Math.atan2(x,y);const want=Math.hypot(x,y),Lmax=Lb()+170;len=want>Lmax?Lmax+(want-Lmax)*.15:Math.max(30,want);vrx=cap(vrx+dd.vy*.02);vry=cap(vry+dd.vx*.02);tgt=null;lastIn=now});
-const dUp=()=>{if(!dd)return;if(dd.moved){turnWords();om=Math.max(-6,Math.min(6,(dd.vx*Math.cos(th)-dd.vy*Math.sin(th))/Math.max(60,len)));lv=0}else roll();dd=null};
+const dUp=()=>{if(!dd)return;if(dd.moved){turnWords(null,1);om=Math.max(-6,Math.min(6,(dd.vx*Math.cos(th)-dd.vy*Math.sin(th))/Math.max(60,len)));lv=0}else roll();dd=null};
 dieB.addEventListener('pointerup',dUp);dieB.addEventListener('pointercancel',dUp);
 dieB.addEventListener('click',e=>{if(e.detail===0){if(reduce){land();rx=tgt.x;ry=tgt.y}else roll()}});
 function stepDie(dt){const L0=Lb();
