@@ -7,7 +7,7 @@
 <meta name="claude:search" content="A personal designer portfolio website with a meadow day theme and a starlit night theme. A tag on a rope wipes the hero headline, then follows the page as a hanging die that spins on scroll. Case studies sit in isometric 3D folders, company ID cards hang on lanyards and expand into experience details, plus a contribution grid, testimonials, a cork pin board where photos fall when unpinned, and a grassy hillside footer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#f6f0e1,#0a1a3a);--bg2:light-dark(#ecf0e2,#0e2350);--bg3:light-dark(#e2e8d2,#163063);
@@ -369,6 +369,69 @@ nav .logo{white-space:nowrap}
 @media (max-width:900px){nav .links{display:none}}
 .dbar .ctl button{white-space:nowrap}
 @media (max-width:600px){.dbar span{font-size:12px;max-width:42vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dbar{padding:10px 14px}.dbar .ctl{gap:6px}}
+/* sketchbook */
+#work .whead{margin-bottom:18px}
+.bwrap{position:relative;max-width:1120px;margin:0 auto;padding:10px 0 40px}
+.book{position:relative;width:min(100%,calc((100svh - 200px)*1.62));margin:0 auto;aspect-ratio:1.62;min-height:500px;perspective:2400px;outline:none;touch-action:pan-y;user-select:none;-webkit-user-select:none;color:#2c2a22;--paper:#fbf6e8;--paper2:#f3ecd9}
+:root[data-mode=dark] .book{--paper:#e9e1cb;--paper2:#ddd3b8}
+.book::before{content:"";position:absolute;inset:-14px -16px -18px -16px;border-radius:14px;background:linear-gradient(160deg,light-dark(#3f5a36,#2a3b52),light-dark(#2c4227,#1a2840));box-shadow:0 40px 70px -30px rgba(10,20,10,.55),inset 0 0 0 2px rgba(255,255,255,.06)}
+.book::after{content:"";position:absolute;left:50%;top:-14px;bottom:-18px;width:26px;margin-left:-13px;background:linear-gradient(90deg,rgba(0,0,0,.25),rgba(255,255,255,.08) 50%,rgba(0,0,0,.25));border-radius:6px;z-index:0}
+.book:focus-visible{outline:2px solid var(--acc);outline-offset:22px;border-radius:14px}
+.pg,.leaf{position:absolute;top:0;bottom:0;width:50%;z-index:1}
+.pg{background:var(--paper)}
+.pl{left:0;border-radius:6px 0 0 6px;box-shadow:-4px 4px 0 -1px var(--paper2),-8px 8px 0 -2px #e6dcc4}
+.pr{left:50%;border-radius:0 6px 6px 0;box-shadow:4px 4px 0 -1px var(--paper2),8px 8px 0 -2px #e6dcc4}
+.pg::after,.face::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background-image:linear-gradient(rgba(60,90,140,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(60,90,140,.05) 1px,transparent 1px);background-size:26px 26px}
+.pl::before,.leaf.back .f::before,.leaf.fwd .b::before{content:"";position:absolute;top:0;bottom:0;right:0;width:60px;background:linear-gradient(90deg,transparent,rgba(80,60,20,.16));pointer-events:none;z-index:2}
+.pr::before,.leaf.fwd .f::before,.leaf.back .b::before{content:"";position:absolute;top:0;bottom:0;left:0;width:60px;background:linear-gradient(270deg,transparent,rgba(80,60,20,.18));pointer-events:none;z-index:2}
+.leaf{transform-style:preserve-3d;z-index:5;will-change:transform}
+.leaf .face{box-shadow:0 var(--lift,0px) 24px -6px rgba(30,20,0,.25)}
+.leaf.fwd{left:50%;transform-origin:0 50%}
+.leaf.back{left:0;transform-origin:100% 50%}
+.leaf.one{left:0;width:100%;transform-origin:0 50%}
+.face{position:absolute;inset:0;background:var(--paper);backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.leaf.fwd .f,.leaf.back .b{border-radius:0 6px 6px 0}.leaf.fwd .b,.leaf.back .f{border-radius:6px 0 0 6px}
+.face.b{transform:rotateY(180deg)}
+.face .sh{position:absolute;inset:0;background:linear-gradient(90deg,rgba(40,30,10,.5),rgba(40,30,10,0) 70%);opacity:0;pointer-events:none;z-index:3}
+.pc{position:relative;height:100%;box-sizing:border-box;padding:clamp(22px,4%,46px) clamp(22px,7%,58px);display:flex;flex-direction:column;gap:12px;overflow:hidden}
+.pno{font:600 12px/1 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#7a705a}
+.pc h3{margin:0;font:800 clamp(28px,3.4vw,50px)/.95 var(--disp);font-stretch:66%;text-transform:uppercase;color:#23331f}
+.psum{margin:0;font:400 clamp(15px,1.35vw,18px)/1.5 var(--serif);color:#3a372c}
+.pmeta{display:flex;flex-wrap:wrap;gap:8px 22px;margin:2px 0 0}
+.pmeta div{min-width:0}.pmeta dt{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#8a806a}.pmeta dd{margin:2px 0 0;font-size:14px;font-weight:600;color:#2c2a22}
+.sticky{align-self:flex-start;margin-top:auto;max-width:260px;padding:14px 16px 18px;background:var(--sc);color:#2a2a1c;font:600 21px/1.15 "Caveat",cursive;transform:rotate(-2.2deg);box-shadow:0 12px 18px -12px rgba(0,0,0,.4)}
+.pread{align-self:flex-start;min-height:44px;padding:0 20px;border:0;border-radius:99px;background:#23331f;color:#fbf6e8;font:600 15px Inter,sans-serif;cursor:pointer;transition:transform .4s var(--ss),background .3s}
+.pread:hover{transform:translateX(4px);background:var(--acc);color:var(--acc-ink)}
+.pread span{display:inline-block;transition:transform .4s var(--ss)}.pread:hover span{transform:translateX(4px)}
+.pfoot{position:absolute;bottom:14px;left:0;right:0;text-align:center;font:500 14px "Caveat",cursive;color:#9a8f76}
+.pcr{justify-content:center;align-items:center}
+.sk{width:100%;max-height:72%;color:#3b3a33;font-family:"Caveat",cursive}
+.sk text{opacity:1}
+.sk.draw path{stroke-dasharray:1;stroke-dashoffset:1;animation:skdraw .7s cubic-bezier(.4,0,.2,1) forwards;animation-delay:calc(var(--i)*14ms)}
+.sk.draw text{opacity:0;animation:skfade .5s ease forwards;animation-delay:calc(var(--i)*14ms)}
+@keyframes skdraw{to{stroke-dashoffset:0}}@keyframes skfade{to{opacity:1}}
+.cap{margin:6px 0 0;font:600 20px "Caveat",cursive;color:#6c634e;transform:rotate(-1.5deg)}
+.tape{position:absolute;top:22px;left:50%;width:110px;height:26px;margin-left:-55px;background:rgba(236,214,150,.65);transform:rotate(-3deg);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.btabs{position:absolute;right:-50px;top:40px;display:grid;gap:6px;z-index:0}
+.btabs button{width:44px;height:40px;border:0;border-radius:0 8px 8px 0;padding:0 0 0 10px;background:var(--tc);color:var(--tt);font:700 13px Inter,sans-serif;cursor:pointer;text-align:center;transform:translateX(-10px);transition:transform .4s var(--ss);box-shadow:2px 4px 8px -4px rgba(0,0,0,.35)}
+.btabs button:hover,.btabs button.on{transform:none}
+.bctl{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:34px}
+.bctl button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--fg);font-size:18px;cursor:pointer;transition:transform .3s var(--ss)}
+.bctl button:hover{transform:scale(1.08)}
+.bctl span{font:600 22px "Caveat",cursive;min-width:80px;text-align:center}
+.bhint{text-align:center;margin:10px 0 0;font-size:13px;color:var(--mute)}
+.bdeco{position:absolute;pointer-events:none;z-index:6}
+.pencil{right:-10px;bottom:-6px;width:min(260px,26%);transform:rotate(-18deg)}
+.bleaf{width:42px;color:light-dark(#8fae4a,#4f7a63)}
+.book.one .pg.pl{width:100%;border-radius:6px}.book.one .pr{display:none}.book.one::after{display:none}
+.book.one{width:100%;aspect-ratio:auto;min-height:0;height:clamp(640px,150vw,860px)}
+.book.one .sk{max-height:34%}
+@media (max-width:719px){.btabs{display:none}.pencil{display:none}.bwrap{padding-bottom:10px}.book::before{inset:-8px -8px -12px -8px}}
+.book.dragging{cursor:grabbing}
+
+@media (max-width:999px){.btabs{display:none}}
+#work .bhint{text-align:center;max-width:none}
+.pencil{bottom:64px}
 </style>
 <script>try{const m=localStorage.getItem('gb-theme');if(m){document.documentElement.dataset.theme=m;document.documentElement.dataset.mode=m}}catch(e){}</script>
 </head>
@@ -398,10 +461,19 @@ nav .logo{white-space:nowrap}
 
 <section id="work">
  <div class="wrap">
-  <div class="whead"><h2>Selected work</h2><p class="sub">Six projects across mobility, dashboards and product concepts. <span class="hv">Hover a title for a peek.</span> Open any project to read the full story.</p></div>
-  <ol class="elist" id="elist"></ol>
+  <div class="whead"><h2>From the sketchbook</h2><p class="sub">The notebook from under the tree. Each spread is one project: flip the pages, then open the full story.</p></div>
+  <div class="bwrap">
+   <div class="book" id="book" tabindex="0" role="region" aria-roledescription="sketchbook" aria-label="Case study sketchbook. Use left and right arrow keys to turn pages.">
+    <div class="pg pl" id="pgL"></div><div class="pg pr" id="pgR"></div>
+    <div class="btabs" id="btabs"></div>
+   </div>
+   <svg class="bdeco pencil" viewBox="0 0 260 30" aria-hidden="true"><rect x="30" y="6" width="190" height="18" rx="3" style="fill:light-dark(#e9b949,#c89b38)"/><rect x="30" y="6" width="190" height="6" fill="rgba(255,255,255,.25)"/><rect x="214" y="6" width="26" height="18" fill="#b9b9b0"/><rect x="238" y="6" width="18" height="18" rx="4" fill="#e58a8a"/><path d="M30 6 L4 15 L30 24 Z" fill="#e8cfa2"/><path d="M12 12 L4 15 L12 18 Z" fill="#3a3a33"/></svg>
+   <svg class="bdeco bleaf" style="left:-14px;top:-26px;transform:rotate(-30deg)" viewBox="0 0 40 24" aria-hidden="true"><path d="M2 12 C10 0 30 0 38 12 C30 24 10 24 2 12Z" fill="currentColor"/><path d="M2 12 L36 12" stroke="rgba(0,0,0,.25)" fill="none"/></svg>
+   <svg class="bdeco bleaf" style="right:18%;top:-30px;transform:rotate(24deg);width:32px" viewBox="0 0 40 24" aria-hidden="true"><path d="M2 12 C10 0 30 0 38 12 C30 24 10 24 2 12Z" fill="currentColor"/><path d="M2 12 L36 12" stroke="rgba(0,0,0,.25)" fill="none"/></svg>
+   <div class="bctl"><button id="bprev" aria-label="Previous page">←</button><span id="bnum" aria-live="polite">01 / 06</span><button id="bnext" aria-label="Next page">→</button></div>
+   <p class="bhint">Drag or swipe a page corner to turn it, or use the arrows.</p>
+  </div>
  </div>
- <div class="cprev" id="cprev" aria-hidden="true"><div class="cbox" id="cbox"><div class="cpin" id="cpin"></div></div></div>
 </section>
 
 <section id="experience">
@@ -566,21 +638,80 @@ function thumb(kind){
  else{h+=r(34,12,32,76,.25,99)+r(44,30,12,40,1,8)}
  return h}
 
-/* ---------- editorial work list ---------- */
+/* ---------- sketchbook case studies ---------- */
 const folders=[],setOpen=()=>{};
-const elist=$('#elist'),cprev=$('#cprev'),cbox=$('#cbox'),cpin=$('#cpin'),pad2=n=>String(n+1).padStart(2,'0');
-elist.innerHTML=C.map((c,i)=>{const f=F[c.f];return `<li><button class="erow" data-c="${i}" aria-label="Read case study: ${esc(c.t)}"><span class="en">${pad2(i)}</span><span class="et">${esc(c.t)}</span><span class="em"><b>${esc(c.y)}</b>${esc(c.role)}<i>${f.n}</i></span><span class="ea" aria-hidden="true">→</span></button></li>`}).join('');
-cpin.innerHTML=C.map(c=>{const f=F[c.f];return `<div class="pv" style="--c1:${f.c[0]};--c2:${f.c[1]};--tx:${f.tx}"><span class="pk">${f.n}</span><div class="scr"><span class="th">${thumb(c.kind)}</span></div><span class="pt">${esc(c.dur)}</span></div>`}).join('');
-const fine=matchMedia('(hover:hover) and (pointer:fine)');let pvOn=0,pvI=-1,pvx=0,pvy=0,ptx2=0,pty2=0,prot=0,pside=1;
-function pvShow(i){if(pvI!==i){if(pvI<0){cpin.style.transition='none';requestAnimationFrame(()=>cpin.style.transition='')}pvI=i;cpin.style.transform=`translateY(${-i*100}%)`}if(!pvOn){pvOn=1;cprev.classList.add('on')}}
-function pvHide(){pvOn=0;cprev.classList.remove('on')}
-elist.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||!fine.matches)return;if(!pvOn){pvx=e.clientX;pvy=e.clientY}ptx2=e.clientX;pty2=e.clientY;const r=e.target.closest('.erow');if(r)pvShow(+r.dataset.c)});
-elist.addEventListener('pointerleave',pvHide);
-addEventListener('scroll',()=>{if(!pvOn)return;const el=document.elementFromPoint(ptx2,pty2),r=el&&el.closest('.erow');r?pvShow(+r.dataset.c):pvHide()},{passive:true});
-function stepPrev(dt){if(!pvOn&&!cprev.classList.contains('on')&&!cbox.getAnimations().length)return;const k=reduce?1:1-Math.exp(-dt*12),nx=pvx+(ptx2-pvx)*k,vx=(nx-pvx)/Math.max(dt,.001);pvx=nx;pvy+=(pty2-pvy)*k;
- const W=cprev.offsetWidth;if(ptx2>innerWidth-W-60)pside=-1;else if(ptx2<innerWidth-W*1.6)pside=1;prot+=((reduce?0:Math.max(-9,Math.min(9,vx*.012)))-prot)*Math.min(1,dt*10);
- const ox=pside>0?28:-W-28;cprev.style.transform=`translate(${(pvx+ox).toFixed(1)}px,${(pvy-W*.375).toFixed(1)}px) rotate(${prot.toFixed(2)}deg)`}
-elist.addEventListener('click',e=>{const r=e.target.closest('.erow');if(!r)return;const i=+r.dataset.c;const rect=pvOn&&pvI===i?cbox.getBoundingClientRect():r.getBoundingClientRect();pvHide();if(reduce){openDoc(i,r);return}openDoc(i,r,rect)});
+const book=$('#book'),pgL=$('#pgL'),pgR=$('#pgR'),bnum=$('#bnum'),btabs=$('#btabs');let bi=0,bbusy=false;
+const single=()=>book.clientWidth<720;
+/* rough pencil helpers */
+let seed=1;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647},jit=(v,a)=>v+(rnd()-.5)*a;
+function rl(x1,y1,x2,y2,w=1.6){const mx=(x1+x2)/2,my=(y1+y2)/2,d=Math.hypot(x2-x1,y2-y1)*.03+1.2;let s='';for(let k=0;k<2;k++)s+=`<path pathLength="1" style="--i:${PI++}" stroke-width="${(k?w*.55:w).toFixed(2)}" d="M${jit(x1,2).toFixed(1)} ${jit(y1,2).toFixed(1)} Q${jit(mx,d).toFixed(1)} ${jit(my,d).toFixed(1)} ${jit(x2,2).toFixed(1)} ${jit(y2,2).toFixed(1)}"/>`;return s}
+function rr(x,y,w,h,sw){return rl(x,y,x+w,y,sw)+rl(x+w,y,x+w,y+h,sw)+rl(x+w,y+h,x,y+h,sw)+rl(x,y+h,x,y,sw)}
+function rc(cx,cy,r,sw=1.4){let d='';for(let k=0;k<=24;k++){const a=k/24*Math.PI*2.08,rr2=r+(rnd()-.5)*r*.12;d+=(k?'L':'M')+(cx+Math.cos(a)*rr2).toFixed(1)+' '+(cy+Math.sin(a)*rr2).toFixed(1)}return `<path pathLength="1" style="--i:${PI++}" stroke-width="${sw}" d="${d}"/>`}
+function hatch(x,y,w,h,g=7){let s='';for(let k=-h;k<w;k+=g)s+=rl(Math.max(x,x+k),y+Math.max(0,-k),Math.min(x+w,x+k+h),y+Math.min(h,w-k),.7);return s}
+function note(x,y,t,r=-4,sz=19){return `<text x="${x}" y="${y}" fill="currentColor" stroke="none" transform="rotate(${r} ${x} ${y})" font-size="${sz}" style="--i:${PI++}">${esc(t)}</text>`}
+function arrow(x1,y1,x2,y2){const a=Math.atan2(y2-y1,x2-x1),h=9;return rl(x1,y1,x2,y2,1.2)+rl(x2,y2,x2-h*Math.cos(a-.5),y2-h*Math.sin(a-.5),1.2)+rl(x2,y2,x2-h*Math.cos(a+.5),y2-h*Math.sin(a+.5),1.2)}
+let PI=0;
+function phone(x,y,w=78,h=150){return rr(x,y,w,h,1.8)+rl(x+w*.35,y+9,x+w*.65,y+9,1.2)}
+function sketch(kind,i){seed=7+i*101;PI=0;let s='';
+ if(kind==='flow'){s+=phone(30,60)+phone(160,48)+phone(290,60);s+=rr(40,90,58,40)+rl(40,145,98,145)+rl(40,156,86,156)+rr(44,176,50,18);
+  s+=rc(199,105,22)+rl(199,105,214,95)+rl(172,150,226,150)+rl(172,162,212,162)+rr(176,176,46,16);
+  s+=rr(300,90,58,52)+hatch(300,90,58,52)+rc(329,116,6,2)+rl(300,160,358,160)+rr(304,180,50,18);
+  s+=arrow(112,130,154,124)+arrow(242,124,284,130)+note(30,40,'pickup point',-5)+note(250,240,'SOS always in reach',-3)+arrow(285,238,320,205)}
+ else if(kind==='tokens'){s+=phone(36,50,96,180)+phone(250,50,96,180);for(let k=0;k<4;k++)s+=rr(46,84+k*34,76,26)+rl(52,92+k*34,90,92+k*34,.9);
+  for(let r=0;r<6;r++)for(let c=0;c<4;c++){const x=262+c*19+(c>1?8:0),y=84+r*21;s+=rr(x,y,13,14,1);if((r*3+c)%5===0)s+=hatch(x,y,13,14,4)}
+  s+=arrow(150,140,240,140)+note(152,128,'pick a seat',-4)+note(60,262,'one clear column',-2)+note(240,262,'no hidden fees',3)}
+ else if(kind==='table'){s+=rr(20,40,360,220,1.8)+rl(20,62,380,62)+rc(32,51,3,1)+rc(42,51,3,1)+rl(90,62,90,260);for(let k=0;k<6;k++)s+=rl(30,80+k*22,76,80+k*22,1);
+  s+=rr(102,76,130,74)+`<path pathLength="1" style="--i:${PI++}" stroke-width="1.6" d="M108 140 L130 122 L150 128 L172 100 L196 108 L224 86"/>`;
+  for(let r=0;r<4;r++)for(let c=0;c<5;c++){const cx=262+c*20+(r%2)*10,cy=86+r*17;s+=`<path pathLength="1" style="--i:${PI++}" stroke-width="1" d="M${cx} ${cy-8} l7 4 0 8 -7 4 -7 -4 0 -8z"/>`;if((r+c)%3===0)s+=hatch(cx-6,cy-6,12,12,4)}
+  for(let k=0;k<4;k++)s+=rl(102,170+k*20,370,170+k*20,.9);s+=note(250,30,'live heat map',-3)+arrow(300,34,300,62)+note(110,290,'trips in one timeline',-2)}
+ else if(kind==='motion'){s+=rr(20,30,360,230,1.6);s+=`<path pathLength="1" style="--i:${PI++}" stroke-width="1.4" stroke-dasharray=".02 .02" d="M60 220 C120 200 110 120 190 130 S300 80 340 60"/>`;
+  s+=rc(60,220,9,2)+rc(340,60,9,2)+rl(30,170,150,150,.8)+rl(200,250,370,180,.8)+rl(120,40,180,250,.7)+note(30,250,'first mile',-4)+note(280,100,'last mile',-6)+rr(160,105,60,40)+hatch(160,105,60,40)+note(150,98,'hand-off',-3,16)}
+ else if(kind==='components'){s+=rr(20,40,360,220,1.8);for(let k=0;k<5;k++){s+=rc(60+k*70,80,12,1.6);if(k<4)s+=rl(72+k*70,80,118+k*70,80,1)}s+=hatch(48,68,24,24,5)+hatch(118,68,24,24,5);
+  for(let k=0;k<4;k++)s+=rr(44,120+k*30,14,14,1)+rl(68,127+k*30,220,127+k*30,1)+(k<2?rl(46,127+k*30,51,132+k*30,1.6)+rl(51,132+k*30,58,120+k*30,1.6):'');
+  s+=rr(250,120,110,110)+rc(305,165,26,1.4)+note(258,250,'40% done',-4)+note(40,30,'every step, one place',-2)}
+ else{s+=rr(20,40,170,60)+note(36,80,'Aa',0,34)+rl(90,62,170,62,1)+rl(90,78,150,78,1);for(let k=0;k<5;k++)s+=rr(210+k*34,44,26,26)+(k<2?hatch(210+k*34,44,26,26,4):'');
+  s+=rr(20,120,110,36)+rr(144,120,110,36)+hatch(144,120,110,36,6)+rr(270,124,56,28)+rc(312,138,10,1.4)+rr(20,176,234,40)+rl(30,196,120,196,.9)+rr(270,176,110,84)+rl(282,200,368,200,.8)+rl(282,220,350,220,.8);
+  s+=note(30,250,'tokens → components → docs',-2)}
+ return `<svg class="sk" viewBox="0 0 400 300" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">${s}</g></svg>`}
+function leftHTML(i){const c=C[i],f=F[c.f];return `<div class="pc"><span class="pno">No. ${pad2(i)} · ${f.n}</span><h3>${esc(c.t)}</h3><p class="psum">${esc(c.sum)}</p>
+ <dl class="pmeta"><div><dt>Role</dt><dd>${esc(c.role)}</dd></div><div><dt>At</dt><dd>${esc(c.y)}</dd></div><div><dt>Status</dt><dd>${esc(c.dur)}</dd></div></dl>
+ <div class="sticky" style="--sc:${f.c[0]}">${esc(c.out[0])}</div><button class="pread" data-read="${i}">Read the full story <span aria-hidden="true">→</span></button><span class="pfoot">${i*2+1}</span></div>`}
+function rightHTML(i){const c=C[i];return `<div class="pc pcr"><span class="tape"></span>${sketch(c.kind,i)}<p class="cap">${esc(c.t)}, early sketches</p><span class="pfoot">${i*2+2}</span></div>`}
+function singleHTML(i){const c=C[i],f=F[c.f];return `<div class="pc"><span class="pno">No. ${pad2(i)} · ${f.n}</span><h3>${esc(c.t)}</h3>${sketch(c.kind,i)}<p class="psum">${esc(c.sum)}</p><dl class="pmeta"><div><dt>Role</dt><dd>${esc(c.role)}</dd></div><div><dt>At</dt><dd>${esc(c.y)}</dd></div></dl><div class="sticky" style="--sc:${f.c[0]}">${esc(c.out[0])}</div><button class="pread" data-read="${i}">Read the full story <span aria-hidden="true">→</span></button><span class="pfoot">${i+1}</span></div>`}
+const pad2=n=>String(n+1).padStart(2,'0');
+function drawIn(el){if(reduce)return;el.querySelectorAll('.sk').forEach(s=>{s.classList.remove('draw');void s.offsetWidth;s.classList.add('draw')})}
+function bRender(){book.classList.toggle('one',single());if(single()){pgL.innerHTML=singleHTML(bi);pgR.innerHTML=''}else{pgL.innerHTML=leftHTML(bi);pgR.innerHTML=rightHTML(bi)}
+ bnum.textContent=`${pad2(bi)} / ${String(C.length).padStart(2,'0')}`;btabs.querySelectorAll('button').forEach((b,k)=>{b.classList.toggle('on',k===bi);b.setAttribute('aria-current',k===bi?'true':'false')});drawIn(single()?pgL:pgR)}
+btabs.innerHTML=C.map((c,k)=>`<button style="--tc:${F[c.f].c[1]};--tt:${F[c.f].tx};--k:${k}" aria-label="Go to ${esc(c.t)}">${pad2(k)}</button>`).join('');
+/* page leaf */
+function mkLeaf(dir){const one=single(),L=document.createElement('div');L.className='leaf'+(dir>0?' fwd':' back')+(one?' one':'');
+ const j=bi+dir;let fr,bk;if(one){fr=dir>0?singleHTML(bi):singleHTML(j);bk=''}else{fr=dir>0?rightHTML(bi):leftHTML(bi);bk=dir>0?leftHTML(j):rightHTML(j)}
+ L.innerHTML=`<div class="face f">${fr}<i class="sh"></i></div><div class="face b">${bk}<i class="sh"></i></div>`;
+ if(one){if(dir>0){pgL.innerHTML=singleHTML(j)}}else{if(dir>0)pgR.innerHTML=rightHTML(j);else pgL.innerHTML=leftHTML(j)}
+ book.appendChild(L);return {L,j,dir,one}}
+function setLeaf(o,a){/* a: 0..1 progress */const deg=o.one?(o.dir>0?-a*180:-(1-a)*180):(o.dir>0?-a*180:a*180);o.L.style.transform=`rotateY(${deg}deg)`;const sh=Math.sin(a*Math.PI);o.L.querySelectorAll('.sh').forEach(s=>s.style.opacity=(sh*.45).toFixed(3));o.L.style.setProperty('--lift',(sh*14).toFixed(1)+'px')}
+function finishLeaf(o,from,to,done){const t0=performance.now(),dur=Math.max(160,Math.abs(to-from)*(reduce?1:820));const ease=x=>1-Math.pow(1-x,3);
+ const st=n=>{const k=Math.min(1,(n-t0)/dur),a=from+(to-from)*ease(k);setLeaf(o,a);if(k<1)requestAnimationFrame(st);else done()};requestAnimationFrame(st)}
+function startFlip(dir){if(bbusy)return null;const j=bi+dir;if(j<0||j>=C.length)return null;bbusy=true;const o=mkLeaf(dir);if(o.one&&dir<0){/* incoming page */}setLeaf(o,0);return o}
+function endFlip(o,ok){finishLeaf(o,o.cur||0,ok?1:0,()=>{o.L.remove();if(ok){bi=o.j}bRender();bbusy=false})}
+function flip(dir){if(reduce){const j=bi+dir;if(j<0||j>=C.length)return;bi=j;bRender();return}const o=startFlip(dir);if(!o)return;o.cur=0;endFlip(o,true)}
+function goTo(k){if(k===bi||bbusy)return;if(reduce||Math.abs(k-bi)>1){const dir=k>bi?1:-1;if(reduce){bi=k;bRender();return}bi=k-dir;bRender();}flip(k>bi?1:-1)}
+$('#bprev').onclick=()=>flip(-1);$('#bnext').onclick=()=>flip(1);
+btabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)goTo([...btabs.children].indexOf(b))});
+book.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();flip(1)}else if(e.key==='ArrowLeft'){e.preventDefault();flip(-1)}});
+book.addEventListener('click',e=>{const r=e.target.closest('[data-read]');if(r){if(bbusy)return;const i=+r.dataset.read;openDoc(i,r,reduce?null:book.getBoundingClientRect())}});
+/* drag / swipe to turn */
+let bd=null;
+book.addEventListener('pointerdown',e=>{if(reduce||bbusy||e.button>0||e.target.closest('button,a'))return;const r=book.getBoundingClientRect(),x=e.clientX-r.left;const one=single();
+ const dir=one?(x>r.width*.5?1:-1):(x>r.width*.5?1:-1);bd={x0:e.clientX,y0:e.clientY,dir,o:null,w:one?r.width:r.width/2,id:e.pointerId,t:performance.now()}});
+book.addEventListener('pointermove',e=>{if(!bd)return;const dx=e.clientX-bd.x0,dy=e.clientY-bd.y0;
+ if(!bd.o){if(Math.abs(dx)<8||Math.abs(dx)<Math.abs(dy))return;if((bd.dir>0&&dx>0)||(bd.dir<0&&dx<0)){bd=null;return}bd.o=startFlip(bd.dir);if(!bd.o){bd=null;return}try{book.setPointerCapture(bd.id)}catch(_){}book.classList.add('dragging')}
+ const a=Math.max(0,Math.min(1,(-dx*bd.dir)/(bd.w*1.6)));bd.o.cur=a;setLeaf(bd.o,a);bd.v=(-dx*bd.dir)/Math.max(1,performance.now()-bd.t)});
+const bUp=e=>{if(!bd)return;const o=bd.o;book.classList.remove('dragging');if(o){endFlip(o,o.cur>.35||(bd.v||0)>.6)}bd=null};
+book.addEventListener('pointerup',bUp);book.addEventListener('pointercancel',bUp);
+let lastOne=null;new ResizeObserver(()=>{const s=single();if(s!==lastOne&&!bbusy){lastOne=s;bRender()}}).observe(book);
+new IntersectionObserver(es=>{if(es[0].isIntersecting){drawIn(single()?pgL:pgR)}},{threshold:.35}).observe(book);
+bRender();
 
 /* ---------- overlay ---------- */
 const ov=$('#ov'),panel=$('#panel'),cin=$('#cin');let cur=-1,origin=null,mode2='case';
@@ -959,7 +1090,7 @@ let acc=0,prev=performance.now();
 function loop(now){const dt=Math.min(.05,(now-prev)/1000);prev=now;
  if(!reduce){
   stepHangs(dt);stepBoard(dt);stepScene(dt)}
- stepDie(dt);stepPrev(dt);requestAnimationFrame(loop)}
+ stepDie(dt);requestAnimationFrame(loop)}
 requestAnimationFrame(loop);
 setTimeout(()=>hangs.forEach((h,i)=>h.w+=(i%2?1:-1)*.02),400);
 }
