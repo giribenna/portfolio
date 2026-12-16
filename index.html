@@ -253,8 +253,9 @@ transition:transform var(--sd) var(--se) calc(var(--d,0ms) + var(--i)*70ms)}
 .board{position:relative;height:620px;margin-top:28px;border-radius:20px;background:light-dark(#d9bb8e,#3a3550);
 background-image:radial-gradient(light-dark(rgba(120,80,40,.25),rgba(255,255,255,.08)) 1px,transparent 1.4px),radial-gradient(light-dark(rgba(255,255,255,.18),rgba(0,0,0,.2)) 1px,transparent 1.4px);background-size:7px 7px,11px 11px;background-position:0 0,3px 5px;box-shadow:inset 0 0 0 12px var(--bark),inset 0 0 0 14px color-mix(in srgb,var(--bark) 70%,#000),0 20px 40px -24px var(--shadow);overflow:hidden;touch-action:pan-y;user-select:none}
 .ph{position:absolute;left:0;top:0;width:min(var(--w),40vw);border:0;padding:10px 10px 0;background:light-dark(#fff,#f4f3ef);color:#1a1a1a;box-shadow:0 14px 24px -14px rgba(0,0,0,.45),0 0 0 1px rgba(0,0,0,.06);border-radius:2px;cursor:grab;touch-action:none;will-change:transform}
-.ph svg{display:block;width:100%;height:auto;background:#d9d9d6}
-.ph figcaption{font:500 17px/1 var(--serif);font-style:italic;padding:9px 2px 12px;text-align:center}
+.ph img{display:block;width:100%;height:auto;background:#d9d9d6;pointer-events:none;user-select:none;-webkit-user-drag:none}
+@media(max-width:700px){.ph{width:min(var(--w),30vw)!important;padding:6px 6px 0}.ph figcaption{font-size:15px;padding:5px 1px 7px}}
+.ph figcaption{font:600 21px/1 'Caveat',cursive;padding:8px 2px 10px;text-align:center}
 .pin{position:absolute;left:50%;top:-8px;width:22px;height:22px;margin-left:-11px;border-radius:50%;border:0;padding:0;cursor:pointer;background:radial-gradient(circle at 35% 30%,#888 0 15%,#1a1a1a 55%);box-shadow:0 4px 6px -2px rgba(0,0,0,.5);transition:transform .35s var(--se),opacity .25s}
 .pin::before{content:"";position:absolute;inset:-12px}
 .pin:hover{transform:scale(1.2)}
@@ -632,7 +633,7 @@ nav .logo{white-space:nowrap}
   <h2>Life outside the box</h2>
   <p class="sub">Click a pin and the photo drops. Drag it back onto the board to pin it again.</p>
   <div class="board" id="board"></div>
-  <div class="bhint"><span>Placeholder photos, swap in your own.</span><button id="repin">Pin everything back</button></div>
+  <div class="bhint"><span>Moments from outside work: trips, races, family and a lot of coffee.</span><button id="repin">Pin everything back</button></div>
  </div>
 </section>
 
@@ -1033,7 +1034,7 @@ $('#tg').innerHTML=T.map(t=>`<figure class="tc" style="margin:0"><div class="pol
 
 /* ---------- pin board ---------- */
 const board=$('#board');
-const PH=[['Travel','m'],['Sketchbook','s'],['Coffee runs','c'],['Long rides','b'],['Weekends','t'],['Places','city']];
+const PH=[['On the edge',1,'p'],['Race day',2,'p'],['Little co-pilot',3,'l'],['Helmet squad',4,'l'],['Charminar nights',5,'p'],['Lakeside walks',6,'l'],['By the sea',7,'l'],['Coffee, always',8,'p'],['Storyboards',10,'p'],['One more coffee',9,'p'],['Wireframes on paper',11,'p']];
 function pic(k){const g='#9b9b97',d='#5d5d59',l='#c9c9c5';
  const S={m:`<rect width="160" height="120" fill="${l}"/><circle cx="118" cy="32" r="12" fill="#eee"/><path d="M0 120 L50 46 L80 84 L104 58 L160 120Z" fill="${d}"/><path d="M50 46 L60 60 L44 64Z" fill="#eee"/>`,
  s:`<rect width="160" height="120" fill="${l}"/><rect x="34" y="18" width="92" height="86" rx="4" fill="#f4f4f1"/><path d="M48 80 C62 40 78 96 96 52 S116 60 112 40" stroke="${d}" stroke-width="3" fill="none"/><path d="M118 24 L136 8" stroke="#222" stroke-width="5"/>`,
@@ -1042,10 +1043,12 @@ function pic(k){const g='#9b9b97',d='#5d5d59',l='#c9c9c5';
  t:`<rect width="160" height="120" fill="${g}"/><path d="M0 120 V84 C40 70 120 70 160 84 V120Z" fill="${d}"/><path d="M80 82 V40" stroke="#333" stroke-width="5"/><circle cx="80" cy="34" r="24" fill="${l}"/><circle cx="66" cy="44" r="16" fill="#e4e4e0"/>`,
  city:`<rect width="160" height="120" fill="${l}"/><path d="M0 120 V70 h22 V50 h18 v70 M40 120 V36 h26 v84 M66 120 V60 h20 v60 M86 120 V28 h24 v92 M110 120 V66 h22 v-14 h28 v68Z" fill="${d}"/><path d="M46 46h4M56 46h4M46 58h4M56 58h4M92 40h4M100 40h4M92 54h4M100 54h4" stroke="#eee" stroke-width="3"/>`};
  return `<svg viewBox="0 0 160 120">${S[k]}</svg>`}
-board.innerHTML=PH.map((p,i)=>`<figure class="ph" data-i="${i}" style="--w:${170+(i%3)*14}px;margin:0">${pic(p[1])}<figcaption>${p[0]}</figcaption><button class="pin" aria-label="Unpin the ${p[0]} photo"></button></figure>`).join('');
+board.innerHTML=PH.map((p,i)=>`<figure class="ph ${p[2]}" data-i="${i}" style="--w:${(p[2]==='l'?200:158)+(i%3)*10}px;margin:0"><img src="life/l${p[1]}.jpg" alt="${p[0]}" draggable="false" loading="lazy"><figcaption>${p[0]}</figcaption><button class="pin" aria-label="Unpin the ${p[0]} photo"></button></figure>`).join('');
 const P=$$('.ph').map((el,i)=>({el,i,x:0,y:0,a:0,vx:0,vy:0,va:0,pin:true,hx:0,hy:0,drag:null,rest:(i%2?1:-1)*(2+i)}));
-function layoutBoard(){const W=board.clientWidth,cols=W<640?2:3;P.forEach((p,i)=>{const c=i%cols,r=Math.floor(i/cols);const cw=W/cols;
- p.hx=c*cw+cw/2-p.el.offsetWidth/2+((i*37)%30-15);p.hy=30+r*(W<640?196:250)+((i*23)%28);if(p.pin){p.x=p.hx;p.y=p.hy;p.a=p.rest}})}
+function layoutBoard(){const W=board.clientWidth,cols=W<560?3:W<900?3:W<1100?4:6,rows=Math.ceil(P.length/cols);
+ const hs=P.map(p=>p.el.offsetHeight),step=Math.max(...hs)*(cols>=6?.9:.86);board.style.height=Math.round(40+(rows-1)*step+Math.max(...hs)+70)+'px';
+ P.forEach((p,i)=>{const r=Math.floor(i/cols),inRow=Math.min(cols,P.length-r*cols),c=i%cols,cw=(W-40)/inRow;
+ p.hx=20+c*cw+cw/2-p.el.offsetWidth/2+((i*37)%24-12);p.hy=28+r*step+((i*23)%26)+(c%2?step*.05:0);if(p.pin){p.x=p.hx;p.y=p.hy;p.a=p.rest}})}
 function drawP(p){p.el.style.transform=`translate(${p.x.toFixed(1)}px,${p.y.toFixed(1)}px) rotate(${p.a.toFixed(2)}deg)`}
 board.addEventListener('click',e=>{const b=e.target.closest('.pin');if(!b)return;const p=P[+b.parentNode.dataset.i];unpin(p)});
 function unpin(p){p.pin=false;p.el.classList.add('loose');p.vx=(Math.random()-.5)*120;p.vy=-80;p.va=(Math.random()-.5)*200;if(reduce){p.y=board.clientHeight-p.el.offsetHeight-26;p.a=(Math.random()-.5)*20;drawP(p)}}
@@ -1068,6 +1071,7 @@ function stepBoard(dt){const H=board.clientHeight,W=board.clientWidth;P.forEach(
  if(p.y>floor){p.y=floor;p.vy*=-.28;p.va*=.5;p.vx*=.7}
  if(p.x<10){p.x=10;p.vx*=-.4}if(p.x>W-pw-10){p.x=W-pw-10;p.vx*=-.4}drawP(p)})}
 const rob=new ResizeObserver(()=>{layoutBoard();P.forEach(drawP)});rob.observe(board);
+$$('.ph img').forEach(im=>{if(!im.complete)im.addEventListener('load',()=>{layoutBoard();P.forEach(drawP)},{once:true})});
 
 /* ---------- footer scene ---------- */
 const fx=$('#fx'),sc=$('#scene'),ctx=fx.getContext('2d');let FW=0,FH=0,DPR=1,map={s:1,ox:0,oy:0};const IW=1914,IH=822;
