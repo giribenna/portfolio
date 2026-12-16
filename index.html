@@ -250,7 +250,7 @@ transition:transform var(--sd) var(--se) calc(var(--d,0ms) + var(--i)*70ms)}
 
 /* pin board */
 #life{background:transparent}
-.board{position:relative;height:620px;margin-top:28px;border-radius:20px;background:light-dark(#d9bb8e,#3a3550);
+.board{position:relative;z-index:0;isolation:isolate;contain:paint;height:620px;margin-top:28px;border-radius:20px;background:light-dark(#d9bb8e,#3a3550);
 background-image:radial-gradient(light-dark(rgba(120,80,40,.25),rgba(255,255,255,.08)) 1px,transparent 1.4px),radial-gradient(light-dark(rgba(255,255,255,.18),rgba(0,0,0,.2)) 1px,transparent 1.4px);background-size:7px 7px,11px 11px;background-position:0 0,3px 5px;box-shadow:inset 0 0 0 12px var(--bark),inset 0 0 0 14px color-mix(in srgb,var(--bark) 70%,#000),0 20px 40px -24px var(--shadow);overflow:hidden;touch-action:pan-y;user-select:none}
 .ph{position:absolute;left:0;top:0;width:min(var(--w),40vw);border:0;padding:10px 10px 0;background:light-dark(#fff,#f4f3ef);color:#1a1a1a;box-shadow:0 14px 24px -14px rgba(0,0,0,.45),0 0 0 1px rgba(0,0,0,.06);border-radius:2px;cursor:grab;touch-action:none;will-change:transform}
 .ph img{display:block;width:100%;height:auto;background:#d9d9d6;pointer-events:none;user-select:none;-webkit-user-drag:none}
