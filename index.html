@@ -118,6 +118,18 @@ nav .links a:hover{color:var(--fg);background:var(--bg3)}
 @media (max-width:600px){.htext{top:34%}.htext .hsub{font-size:14px}#hero{height:clamp(560px,calc(100svh - 64px),760px)}}
 .die .face{background:var(--fg);color:var(--bg)}
 
+/* glass wave theme switch: the new theme washes over the page from the button */
+@property --vr{syntax:'<length>';inherits:true;initial-value:0px}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-new(root){-webkit-mask-image:radial-gradient(circle at var(--gx) var(--gy),#000 calc(var(--vr) - 140px),transparent var(--vr));mask-image:radial-gradient(circle at var(--gx) var(--gy),#000 calc(var(--vr) - 140px),transparent var(--vr))}
+::view-transition-group(gbwave){animation:none}
+::view-transition-old(gbwave),::view-transition-new(gbwave){animation:none}
+#gbwave{position:fixed;inset:0;z-index:99;pointer-events:none;view-transition-name:gbwave;
+ background:radial-gradient(circle at var(--gx) var(--gy),transparent calc(var(--vr) - 230px),var(--w1) calc(var(--vr) - 160px),var(--w2) calc(var(--vr) - 90px),var(--w3) calc(var(--vr) - 30px),transparent calc(var(--vr) + 40px));filter:blur(14px) saturate(1.3)}
+#gbwave{--w1:rgba(150,240,170,.55);--w2:rgba(110,170,255,.6);--w3:rgba(200,130,255,.55)}
+#gbwave.dk{--w1:rgba(60,200,190,.45);--w2:rgba(110,80,255,.6);--w3:rgba(230,70,220,.55)}
+#gbwave.sn{--w1:rgba(220,240,255,.7);--w2:rgba(150,200,255,.6);--w3:rgba(200,180,255,.5)}
+
 /* die */
 #dieWrap{position:fixed;top:0;right:clamp(10px,3vw,36px);z-index:25;width:56px;height:1px;pointer-events:none;opacity:0;transition:opacity .3s}
 #dieWrap.on{opacity:1}
@@ -626,8 +638,21 @@ const tBtns=[...document.querySelectorAll('.tsw [data-t]')],snowB=document.query
 const isSnow=()=>root.dataset.snow==='1';
 function applyMode(){root.dataset.mode=mode();tBtns.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.t===root.dataset.mode)));snowB&&snowB.setAttribute('aria-pressed',String(isSnow()))}
 applyMode();sysDark.addEventListener('change',applyMode);
-tBtns.forEach(b=>b.onclick=()=>{const m=b.dataset.t;root.dataset.theme=m;applyMode();try{localStorage.setItem('gb-theme',m)}catch(e){}});
-snowB.onclick=()=>{root.dataset.snow=isSnow()?'0':'1';applyMode();try{localStorage.setItem('gb-snow',root.dataset.snow)}catch(e){}};
+/* glass wave: clicking the theme switch makes the whole page react, the new theme sweeps out from the button like liquid glass */
+function glassSwitch(btn,apply){
+ if(reduce||!document.startViewTransition){apply();return}
+ const r=btn.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y))+260;
+ root.style.setProperty('--gx',x+'px');root.style.setProperty('--gy',y+'px');root.style.setProperty('--vr','0px');
+ let vt;try{vt=document.startViewTransition(()=>{apply();const w=document.createElement('div');w.id='gbwave';w.className=root.dataset.snow==='1'?'sn':root.dataset.mode==='dark'?'dk':'';document.body.appendChild(w)})}catch(e){apply();return}
+ const D=1300,E='cubic-bezier(.55,.06,.25,1)';
+ vt.ready.then(()=>{
+  root.animate({'--vr':['0px',R+'px']},{duration:D,easing:E,fill:'forwards'});
+  root.animate({filter:['none','blur(5px) saturate(1.5) hue-rotate(-12deg)'],transform:['none','scale(1.035)']},{duration:D,easing:E,pseudoElement:'::view-transition-old(root)',fill:'forwards'});
+  root.animate({transform:['scale(.97)','none']},{duration:D,easing:'cubic-bezier(.2,.9,.3,1)',pseudoElement:'::view-transition-new(root)'});
+ }).catch(()=>{});
+ vt.finished.finally(()=>{const w=document.getElementById('gbwave');w&&w.remove();root.getAnimations().forEach(a=>{if(a.effect&&a.effect.pseudoElement==null&&a.effect.getKeyframes().some(k=>'--vr' in k))a.cancel()});root.style.removeProperty('--vr')})}
+tBtns.forEach(b=>b.onclick=()=>{const m=b.dataset.t;if(root.dataset.mode===m&&root.dataset.theme===m)return;glassSwitch(b,()=>{root.dataset.theme=m;applyMode()});try{localStorage.setItem('gb-theme',m)}catch(e){}});
+snowB.onclick=()=>{const v=isSnow()?'0':'1';glassSwitch(snowB,()=>{root.dataset.snow=v;applyMode()});try{localStorage.setItem('gb-snow',v)}catch(e){}};
 new MutationObserver(applyMode).observe(root,{attributes:true,attributeFilter:['data-theme']});
 
 /* spring easing */
