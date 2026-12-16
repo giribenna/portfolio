@@ -7,7 +7,7 @@
 <meta name="claude:search" content="A personal designer portfolio website with a meadow day theme and a starlit night theme. A tag on a rope wipes the hero headline, then follows the page as a hanging die that spins on scroll. Case studies sit in isometric 3D folders, company ID cards hang on lanyards and expand into experience details, plus a contribution grid, testimonials, a cork pin board where photos fall when unpinned, and a grassy hillside footer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Caveat:wght@500;600;700&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#f6f0e1,#0a1a3a);--bg2:light-dark(#ecf0e2,#0e2350);--bg3:light-dark(#e2e8d2,#163063);
@@ -242,7 +242,11 @@ transition:transform var(--sd) var(--se) calc(var(--d,0ms) + var(--i)*70ms)}
 .pol svg{width:100%;height:100%;display:block;background:#f6f5f1}
 .tc .who{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--mute);margin-bottom:10px}
 .tc .who b{color:var(--fg);font-weight:600}
-.tc q{font:400 19px/1.5 var(--serif);quotes:none;display:block}
+.tc q{font:400 16.5px/1.7 'Poppins',system-ui,sans-serif;quotes:none;display:block;letter-spacing:-.003em}
+.tc .who{padding-right:46px}
+.tc .li{position:absolute;top:16px;right:16px;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:var(--mute);background:var(--bg);border:1px solid var(--line);transition:color .25s,background .25s,transform .4s var(--se)}
+.tc .li svg{width:17px;height:17px}
+.tc .li:hover,.tc .li:focus-visible{color:#fff;background:#0a66c2;border-color:#0a66c2;transform:translateY(-2px) rotate(-6deg)}
 
 /* pin board */
 #life{background:transparent}
@@ -711,12 +715,12 @@ const XP=[
  {co:'Yell Adworks',lg:'yell',bc:'#2ea3f2',yr:2010,sub:'Yell Adworks India Pvt Ltd',role:'Graphic Designer',pts:['Where the journey began: creative marketing and advertising design aligned with brand identity','Worked with clients on targeted visual content for print and digital media','Coordinated with production vendors for quality and timely delivery']}
 ];
 const T=[
- {n:'Sanjeev Dhurwey',r:'Manager, Information Developer at Rockwell Automation · managed Girish directly',q:"Girish is an exceptional UX/UI designer, showcasing creativity, attention to detail, and dedication. With expertise in design tools and a profound understanding of user experience principles, he's a valuable asset to any team, highly recommended for UX/UI projects.",rot:'-4deg',v:0},
- {n:'Naresh Perala',r:'Ex Skillsoft Sr User Experience Designer · same team',q:'Benna has a keen eye for detail and a knack for turning complex concepts into elegant, user-friendly solutions. He approaches each project with creativity and enthusiasm, always striving to push the boundaries of design innovation.',rot:'3deg',v:1},
- {n:'Rajesh Kollipara',r:'Head of Delivery, Tata Consultancy Services · managed Girish directly',q:'One of the finest co-workers and best team members worked so far. I would strongly recommend his technical capabilities and he will be an asset to any team.',rot:'-2deg',v:2},
- {n:'Teja S',r:'Senior Frontend Engineer · same team at SignalX',q:'I had the absolute pleasure of building several products with Girish at signalX. Girish is an AWESOME guy, plain and simple. As a designer, he is open minded and usually does what is best for the team and the user experience.',rot:'2deg',v:0},
- {n:'Lipika Mangaraj',r:'Founder & CEO, The Kindle Studio · managed Girish directly',q:'Girish is one of the friendliest, down to earth person I have ever worked with. It was inspiring to work with someone that shared his passion for design and user experience.',rot:'-3deg',v:1},
- {n:'Sunil Kattukuri',r:'Senior Product & UX/UI Designer · same team',q:'His visual design skills, coupled with his user experience design abilities make him a very well rounded interaction designer.',rot:'4deg',v:2}
+ {n:'Sanjeev Dhurwey',li:'https://www.linkedin.com/in/sanjeev-dhurwey-79b6143a/',r:'Manager, Information Developer at Rockwell Automation · managed Girish directly',q:"Girish is an exceptional UX/UI designer, showcasing creativity, attention to detail, and dedication. With expertise in design tools and a profound understanding of user experience principles, he's a valuable asset to any team, highly recommended for UX/UI projects.",rot:'-4deg',v:0},
+ {n:'Naresh Perala',li:'https://www.linkedin.com/in/nareshperala/',r:'Ex Skillsoft Sr User Experience Designer · same team',q:'Benna has a keen eye for detail and a knack for turning complex concepts into elegant, user-friendly solutions. He approaches each project with creativity and enthusiasm, always striving to push the boundaries of design innovation.',rot:'3deg',v:1},
+ {n:'Rajesh Kollipara',li:'https://www.linkedin.com/in/rajesh-kollipara-26087220/',r:'Head of Delivery, Tata Consultancy Services · managed Girish directly',q:'One of the finest co-workers and best team members worked so far. I would strongly recommend his technical capabilities and he will be an asset to any team.',rot:'-2deg',v:2},
+ {n:'Teja S',li:'https://www.linkedin.com/in/teja-s-945998245/',r:'Senior Frontend Engineer · same team at SignalX',q:'I had the absolute pleasure of building several products with Girish at signalX. Girish is an AWESOME guy, plain and simple. As a designer, he is open minded and usually does what is best for the team and the user experience.',rot:'2deg',v:0},
+ {n:'Lipika Mangaraj',li:'https://www.linkedin.com/in/lipika-mangaraj-30897698/',r:'Founder & CEO, The Kindle Studio · managed Girish directly',q:'Girish is one of the friendliest, down to earth person I have ever worked with. It was inspiring to work with someone that shared his passion for design and user experience.',rot:'-3deg',v:1},
+ {n:'Sunil Kattukuri',li:'https://www.linkedin.com/in/sunil-kattukuri-a2a87551/',r:'Senior Product & UX/UI Designer · same team',q:'His visual design skills, coupled with his user experience design abilities make him a very well rounded interaction designer.',rot:'4deg',v:2}
 ];
 
 /* thumbnails (grayscale) */
@@ -991,7 +995,7 @@ let lastSY=scrollY;
 const doodle=v=>{const hair=['M30 40 C30 18 70 14 72 40 C66 30 40 28 30 40Z','M28 44 C24 12 78 12 72 44 L72 70 C68 60 68 48 66 40 C54 34 40 34 34 42 C32 52 32 62 28 72Z','M32 36 C36 20 64 20 68 36 C60 30 40 30 32 36Z M30 34 l-4 -6 M70 34 l4 -6'][v];
  const ex=['<path d="M40 50 h6 M54 50 h6" stroke-width="3"/>','<circle cx="43" cy="50" r="2.4" fill="#111"/><circle cx="57" cy="50" r="2.4" fill="#111"/>','<rect x="36" y="45" width="12" height="9" rx="3"/><rect x="52" y="45" width="12" height="9" rx="3"/><path d="M48 49 h4"/>'][v];
  return `<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 100 C20 80 34 74 50 74 C66 74 80 80 82 100" fill="#111"/><path d="M42 66 v10 M58 66 v10"/><ellipse cx="50" cy="50" rx="21" ry="24" fill="#fff"/><path d="${hair}" fill="#111"/>${ex}<path d="M44 62 q6 5 12 0"/></svg>`};
-$('#tg').innerHTML=T.map(t=>`<figure class="tc" style="margin:0"><div class="pol" style="--rot:${t.rot}">${doodle(t.v)}</div><div class="who"><b>${esc(t.n)}</b><span>${esc(t.r)}</span></div><q>${esc(t.q)}</q></figure>`).join('');
+$('#tg').innerHTML=T.map(t=>`<figure class="tc" style="margin:0"><div class="pol" style="--rot:${t.rot}">${doodle(t.v)}</div>${t.li?`<a class="li" href="${esc(t.li)}" target="_blank" rel="noopener" aria-label="${esc(t.n)} on LinkedIn" title="${esc(t.n)} on LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg></a>`:''}<div class="who"><b>${esc(t.n)}</b><span>${esc(t.r)}</span></div><q>${esc(t.q)}</q></figure>`).join('');
 
 /* ---------- pin board ---------- */
 const board=$('#board');
