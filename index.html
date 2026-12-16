@@ -609,7 +609,7 @@ nav .logo{white-space:nowrap}
   <h2>Building in public</h2>
   <p class="sub">Side projects, experiments and design-to-code work, one commit at a time.</p>
   <div class="gh">
-   <div class="ghh"><span id="ghTotal"></span><a href="https://github.com/giribenna">View GitHub ↗</a></div>
+   <div class="ghh"><span id="ghTotal"></span><a href="https://github.com/giribenna" target="_blank" rel="noopener">View GitHub ↗</a></div>
    <div class="ghs"><div class="ghg" id="ghg"></div></div>
    <div class="ghf"><span id="ghSel">Select a day to explore</span><span class="lg">Less <i style="background:var(--l0)"></i><i style="background:var(--l1)"></i><i style="background:var(--l2)"></i><i style="background:var(--l3)"></i><i style="background:var(--l4)"></i> More</span></div>
    <div class="ghk" id="ghk"></div>
@@ -643,10 +643,9 @@ nav .logo{white-space:nowrap}
    <a class="pri" href="mailto:giribenna@gmail.com">Email me</a>
    <button id="copyMail">Copy email</button>
    <button data-resume>Download resume</button>
-   <a href="https://www.linkedin.com/in/girish-benna-27962329/">LinkedIn ↗</a>
-   <a href="https://www.behance.net/girishbenna">Behance ↗</a>
-   <a href="https://github.com/giribenna">GitHub ↗</a>
-   <small id="mailTxt">giribenna@gmail.com</small>
+   <a href="https://www.linkedin.com/in/girish-benna-27962329/" target="_blank" rel="noopener">LinkedIn ↗</a>
+   <a href="https://www.behance.net/girishbenna" target="_blank" rel="noopener">Behance ↗</a>
+   <a href="https://github.com/giribenna" target="_blank" rel="noopener">GitHub ↗</a>
   </div>
  </div>
  <div class="scene" id="scene" aria-hidden="true">
@@ -1121,7 +1120,7 @@ function fSnow(dt,night){if(fS<.01){FSF.length=0;FSP.length=0;return}
 
 const toast=$('#toast');let tt;function say(h){toast.innerHTML=h;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),4200)}
 document.addEventListener('click',e=>{if(e.target.closest('[data-resume]'))say('My resume is being refreshed. Email <a href="mailto:giribenna@gmail.com?subject=Resume">giribenna@gmail.com</a> and I\'ll send the latest copy.')});
-$('#copyMail').onclick=async e=>{try{await navigator.clipboard.writeText('giribenna@gmail.com');e.target.textContent='Copied'}catch(_){e.target.textContent='Copy the address beside'}setTimeout(()=>e.target.textContent='Copy email',1800)};
+$('#copyMail').onclick=async e=>{try{await navigator.clipboard.writeText('giribenna@gmail.com');e.target.textContent='Copied'}catch(_){e.target.textContent='Copy failed'}setTimeout(()=>e.target.textContent='Copy email',1800)};
 
 /* soft glow sprites: plain alpha, no blend modes */
 const GLOWS={};function glowSprite(col){if(GLOWS[col])return GLOWS[col];const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,`rgba(${col},1)`);g.addColorStop(.35,`rgba(${col},.45)`);g.addColorStop(1,`rgba(${col},0)`);x.fillStyle=g;x.fillRect(0,0,128,128);return GLOWS[col]=c}
