@@ -531,6 +531,65 @@ nav .logo{white-space:nowrap}
 .msw:focus-visible,#musB:focus-visible,.mvol input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 @media(max-width:700px){.musp{right:-100px}}
 @media(max-width:420px){#musB{width:38px;height:38px}.musp{position:fixed;left:12px;right:12px;top:68px;width:auto}}
+
+/* full case study pages (rich) */
+.rhero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center;padding:clamp(28px,5vw,60px) clamp(18px,4vw,48px) 36px}
+.rk{display:block;font-size:13px;font-weight:600;color:var(--acc);margin-bottom:12px}
+.rhero h3{font:900 clamp(40px,6vw,84px)/.92 var(--disp);font-stretch:62%;text-transform:uppercase;margin:0 0 18px}
+.rlede{font:400 clamp(16px,1.5vw,18.5px)/1.6 'Poppins',system-ui,sans-serif;margin:0;max-width:56ch}
+.rtags{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}.rtags span{padding:6px 11px;border-radius:99px;background:var(--bg2);font-size:13px;color:var(--fg)}
+.rh-img .rfig{margin:0}
+.rmeta{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px;margin:8px 0 0;padding:18px 0 0;border-top:1px solid var(--line)}
+.rmeta dt{font-size:12px;font-weight:600;color:var(--mute);margin-bottom:4px}.rmeta dd{margin:0;font-weight:600;font-size:15px}.rmeta small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.rnote{grid-column:1/-1;font-size:13px!important;color:var(--mute);margin:10px 0 0!important}
+.rbody p{font-size:16px;line-height:1.65;max-width:66ch;margin:0 0 12px}
+.rs h4{font-size:clamp(24px,2.6vw,34px);margin-bottom:16px;max-width:24ch}
+.rnum{display:block;font-size:13px;font-weight:600;color:var(--acc);margin-bottom:8px}
+.rbody h5{font:600 15px/1.3 Inter,system-ui,sans-serif;margin:0 0 6px;color:var(--fg)}
+.r2{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start;margin-top:6px}
+.r2.even{grid-template-columns:1fr 1fr}
+.rside{display:grid;gap:14px;padding:18px;border-radius:14px;background:var(--bg2)}.rside p{font-size:14.5px!important;margin:0!important;color:var(--mute)}
+.rsh{font-size:13px!important;color:var(--mute)!important;margin-bottom:8px!important}
+.r3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;margin-top:18px}
+.rcard{padding:16px 18px;border-radius:14px;background:var(--bg2);margin-bottom:12px}.rcard p{font-size:14.5px!important;margin:0!important;color:var(--mute)}
+.rcard.hl{background:var(--acc)}.rcard.hl h5,.rcard.hl p{color:var(--acc-ink)!important}
+.rkpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:10px;margin-top:16px}
+.rkpi div{padding:14px;border-radius:14px;background:var(--bg2)}.rkpi b{display:block;font:900 clamp(30px,3.4vw,44px)/1 var(--disp);font-stretch:70%;color:var(--acc)}.rkpi span{font-size:13px;color:var(--mute)}
+.rkpi.big{margin:18px 0 26px}.rkpi.big b{font-size:clamp(40px,5vw,64px)}
+.r5{list-style:none;padding:0;margin:18px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px;counter-reset:p}
+.r5 li,.rmods li{counter-increment:p;padding:16px;border-radius:14px;background:var(--bg2)}.r5 li::before,.rmods li::before{content:counter(p,decimal-leading-zero);display:block;font:900 22px/1 var(--disp);color:var(--acc);margin-bottom:10px}
+.r5 p,.rmods p{font-size:14px!important;margin:0!important;color:var(--mute)}
+.rband{display:grid;grid-template-columns:1fr 1.3fr;gap:20px;padding:22px;border-radius:16px;background:var(--fg);color:var(--bg)}
+.rband h5{color:var(--bg)!important;opacity:.7;font-size:13px!important}.rband p{color:var(--bg)!important;margin:0!important;font-size:15.5px!important}.rband .rq{font:500 clamp(17px,1.7vw,21px)/1.45 'Poppins',system-ui,sans-serif!important}
+.rmove{margin-top:14px;padding:16px 18px;border-left:4px solid var(--acc);background:var(--bg2);border-radius:0 14px 14px 0}.rmove p{margin:0!important;font-size:15px!important}
+.rph{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;counter-reset:ph}
+.rph li{counter-increment:ph;position:relative;padding:14px;border-radius:14px;border:1px solid var(--line)}.rph li::before{content:counter(ph);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--acc);color:var(--acc-ink);font-weight:700;font-size:13px;margin-bottom:8px}
+.rph b{display:block;font-size:15px}.rph span{font-size:13.5px;color:var(--mute);line-height:1.45}
+.rmods{list-style:none;padding:0;margin:18px 0 6px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;counter-reset:p}
+.rmods li.off{background:none;border:1px dashed var(--line)}.rmods li.off::before{content:"—"}
+.rmod{padding:28px 0;border-top:1px dashed var(--line)}.rmod:first-of-type{border-top:0;padding-top:8px}
+.rmh{font:800 clamp(22px,2.4vw,30px)/1.1 var(--disp)!important;font-stretch:76%!important;text-transform:uppercase;margin:0 0 16px!important;max-width:26ch}
+.rfig{margin:0 0 18px}.rfig figcaption{font-size:13px;color:var(--mute);margin-top:8px}
+.rzoom{display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#0b0b0b;cursor:zoom-in}
+.rzoom img{display:block;width:100%;height:auto;transition:transform .6s var(--ss)}.rzoom:hover img{transform:scale(1.015)}
+.rfeat{padding:0;margin:14px 0 0;list-style:none;counter-reset:f;display:grid;gap:10px}
+.rfeat li{counter-increment:f;position:relative;padding-left:38px;font-size:15px;line-height:1.55;color:var(--mute)}.rfeat li b{color:var(--fg)}
+.rfeat li::before{content:counter(f);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;background:var(--acc);color:var(--acc-ink);display:grid;place-items:center;font-size:12.5px;font-weight:700}
+.rres{padding:18px;border-radius:14px;background:var(--bg2)}.rres h5{font-size:13px!important;color:var(--mute)!important}
+.rbig b{display:block;font:900 clamp(40px,4.6vw,58px)/1 var(--disp);font-stretch:70%;color:var(--acc)}.rbig span{font-size:14px;font-weight:600}
+.rres ul{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}.rres li{display:flex;gap:10px;font-size:14px;line-height:1.45}
+.rres li i{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:12px;background:var(--card);color:var(--acc)}
+.rtab{width:100%;border-collapse:collapse;margin:16px 0;font-size:14.5px}.rtab th{text-align:left;font-size:12px;color:var(--mute);font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line)}.rtab td{padding:10px;border-bottom:1px solid var(--line)}.rtab td:first-child{font-weight:600}
+.rsw{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}.rsw i{display:block;height:44px;border-radius:10px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}.rsw span{display:block;font-size:12px;color:var(--mute);margin-top:6px;overflow-wrap:anywhere}
+.rhard{padding:16px;border-radius:12px;background:var(--fg)}.rhard h5{color:var(--bg)!important;opacity:.7;font-size:12.5px!important}.rhard p{color:var(--bg)!important;font-size:15px!important}
+.rbars{display:grid;gap:12px}.rbars>div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 14px;align-items:center}
+.rbl{font-weight:600;font-size:14px}.rbt{height:10px;border-radius:99px;background:var(--bg2);overflow:hidden}.rbt i{display:block;height:100%;border-radius:inherit;background:var(--acc)}
+.rbv{grid-column:2;font-size:13px;color:var(--mute)}
+.rline{margin:22px 0 12px;padding:24px;border-radius:16px;background:var(--acc);color:var(--acc-ink);font:500 clamp(18px,2vw,24px)/1.45 'Poppins',system-ui,sans-serif}
+.rline span{display:block;font:600 12.5px Inter,system-ui,sans-serif;opacity:.75;margin-bottom:8px}
+#zoomv{position:fixed;inset:0;z-index:80;background:rgba(6,10,20,.86);display:grid;place-items:center;padding:clamp(10px,3vw,40px);cursor:zoom-out;animation:mpop .3s var(--ss)}
+#zoomv[hidden]{display:none}#zoomv img{max-width:100%;max-height:100%;border-radius:10px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+@media(max-width:900px){.rhero,.r2,.r2.even,.rband{grid-template-columns:1fr}.rph{grid-template-columns:repeat(2,minmax(0,1fr))}.rmods{grid-template-columns:repeat(2,minmax(0,1fr))}.rsw{grid-template-columns:repeat(3,minmax(0,1fr))}.rbars>div{grid-template-columns:1fr}.rbv{grid-column:1}}
 </style>
 <script>try{const m=localStorage.getItem('gb-theme');if(m){document.documentElement.dataset.theme=m;document.documentElement.dataset.mode=m}const sn=localStorage.getItem('gb-snow');if(sn)document.documentElement.dataset.snow=sn}catch(e){}</script>
 </head>
@@ -660,7 +719,7 @@ nav .logo{white-space:nowrap}
  <footer><span>© 2026 Girish Benna</span><span>Designed and built with folders, springs and gravity</span></footer>
 </section>
 
-<div id="doc" hidden><div class="dscrim" id="dscrim"></div><article class="dsheet" id="dsheet" role="dialog" aria-modal="true" aria-labelledby="dt"><div id="din"></div></article></div>
+<div id="doc" hidden><div class="dscrim" id="dscrim"></div><article class="dsheet" id="dsheet" role="dialog" aria-modal="true" aria-labelledby="dt"><div id="din"></div></article><div id="zoomv" hidden><img alt=""></div></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <div id="ov" hidden><div id="scrim"></div><article id="panel" role="dialog" aria-modal="true" aria-labelledby="ct"><div class="in" id="cin"></div></article></div>
 
@@ -719,11 +778,11 @@ const C=[
   ch:'Intercity travellers jump between platforms, deal with unclear boarding points and hidden costs, and get anxious about seat maps and refunds.',
   st:['Studied 20+ rider feedback threads to find intercity concerns','Framed three goals: clarity, trust and control','Wireframed the eight-step flow from search to ticket','Validated high-fidelity prototypes with 8 users in Hyderabad and Vizag'],
   out:['71% found the single-column bus list more scannable','Defaulting to wallet made checkout 1.3x faster','SOS, map links and seat colours raised trust at key moments']},
- {f:1,t:'Volta central admin dashboard',y:'Volta',role:'Product designer',team:'Two-person design team, PM, engineers',dur:'Multi-module rebuild',kind:'table',
-  sum:'Rebuilt the internal portal used to run the platform, from region onboarding and driver onboarding to live tracking, trips and heat maps.',
-  ch:'The platform outgrew an old, slow internal tool. Teams tracked drivers by phone, pieced trip history together from several tools and leaned on engineers for simple config.',
-  st:['Broke a huge requirements doc into small mapped chunks','Built on Material UI for consistent, maintainable screens','Designed guided flows with geo-fences drawn on a map','Added live driver map, trip timeline and hex-bin heat maps'],
-  out:['Driver onboarding 40% faster','Tenant setup time improved by 35%','Trip monitoring time dropped by 50%']},
+ {f:1,t:'Volta Central Dashboard',y:'Volta',role:'Product designer, 1 of 2',team:'Two-person design team, PMs, engineers',dur:'2025 · Internal web app',kind:'table',rich:1,
+  sum:'Rebuilt the dashboard that runs Volta: seven modular workspaces replacing a stack of disconnected tools for drivers, tenants, trips and service areas.',
+  ch:'Operations teams entered the same data twice, phoned drivers for locations and waited on engineering to open a new country.',
+  st:['Broke a sprawling requirements doc into task-based chunks','Grouped them into seven modules, one per operational job','Built on Material UI with shared patterns','Validated with internal admins and support teams'],
+  out:['Driver onboarding 40% faster','Live tracking accuracy up 70%','Tenant setup 35% faster']},
  {f:1,t:'First mile to last mile',y:'Volta',role:'Product designer',team:'Internal project',dur:'In progress',kind:'motion',
   sum:'An internal project connecting the first and last legs of a journey across Volta services.',
   ch:'Full write-up still to come from Notion.',
@@ -930,9 +989,113 @@ function openOv(m,i,from){mode2=m;origin=from;fromFolder=-1;fill(i);ov.hidden=fa
  $('#scrim').animate([{opacity:0},{opacity:1}],{duration:300,easing:'ease-out'});
  requestAnimationFrame(()=>requestAnimationFrame(()=>panel.classList.add('show')));cin.querySelector('[data-a=cx]').focus({preventScroll:true})}
 const openCase=(i,from)=>openDoc(i,from);
+/* ---------- full case study: Volta Central Dashboard (from Girish's case study PDF) ---------- */
+const VCD={img:'cs/volta-central/',
+ kick:'Enterprise product design',
+ title:'Rebuilding the dashboard that runs Volta',
+ lede:"Volta's operations team ran drivers, tenants, trips and service areas across disconnected systems. We replaced them with one modular admin platform, cutting driver onboarding time by 40% and improving live tracking accuracy by 70%.",
+ tags:['UX research','Information architecture','User flows','Design system','Usability testing'],
+ meta:[['Role','Product Designer','1 of 2 designers'],['Year','2025',''],['Platform','Internal web app','Multi-city, multi-tenant'],['Client','Your Volta Services Pvt. Ltd','India']],
+ note:'Some flows are omitted for confidentiality. Login, role management and the global dashboard were handled by a third-party system and were not part of my scope.',
+ kpis:[['40%','faster driver onboarding'],['70%','better live tracking accuracy'],['35%','faster tenant setup'],['55%','better operational planning']],
+ glance:{h:'One platform replacing a stack of disconnected tools',p:["As Volta grew across cities, the internal portal didn't grow with it. Operations teams were entering the same data twice, calling drivers for location updates, and waiting on engineering to open a new country.","We rebuilt the admin dashboard from scratch as seven modular workspaces on a shared component library. Each one is built around a task an operator actually performs, rather than around how the back office stores the data."],
+  side:[['What I owned','Information architecture, user flows and interaction design across all seven modules; wireframes through to high-fidelity screens; the shared component patterns.'],['How I worked','Two-person design team. Partnered with a Senior UX Designer on direction and critique, Product Managers on scope, and engineers on build accuracy.'],['Out of scope','Login, roles and permissions, and the global dashboard, all handled by a third-party system.'],['Key constraint','Material UI as the base system, chosen deliberately to keep engineering fast and the component set maintainable.']]},
+ context:{h:"The platform scaled. The tool to run it didn't.",p:["As Volta's user and driver base grew, the internal portal stayed where it started: outdated, slow, and difficult to use, in the way internal tools usually are when nobody owns them.","I joined as one of the early product designers, and redesigning this dashboard became my main responsibility. It mattered because it sat directly underneath every operational decision the company made: who gets onboarded, which areas get served, where drivers are sent, and how quickly a customer complaint can be answered.","The decision was to rebuild from scratch rather than patch, and to adopt Material UI as the foundation so engineering could move quickly and the component set would stay consistent and maintainable as the number of screens grew."],
+  side:[['The company','Volta is an India-based ride-hailing platform built on a zero-commission model: drivers keep their earnings, riders get transparent, surge-free pricing.'],['The services','Autos, bikes, cars, EV rides and parcel delivery, operating across multiple cities and expanding into new countries.'],['The users','Not riders or drivers: fleet managers, admins, operations and support teams. Internal staff using this tool for hours every day.']],
+  cards:[["Who it's for",'Fleet managers, admins, operations and support teams across every city Volta runs in.'],['What it controls','Driver onboarding, live tracking, trip analytics, tenant management and service configuration.'],['The goal','A data-intelligent, modular, scalable dashboard that simplifies complex transportation workflows and improves operational decision-making.']]},
+ problem:{h:'Five systems, one operations team, no single view',p:"Volta's operations team managed drivers, partners and trip data in separate, disconnected tools. That fragmentation produced inefficient monitoring, redundant data entry, and decisions that arrived too late to matter.",
+  items:[['Disconnected tools','Trip, driver and tenant operations each lived in a different system, with the same data re-entered in each.'],['No live driver view','Teams phoned drivers for position updates. Across peak hours and multiple cities, this did not scale.'],['Manual onboarding','Driver verification was long and manual. Data went missing, errors crept in, activations were delayed.'],['No demand visibility','Ride demand and performance had no visualisation. One person built spreadsheets and charts by hand.'],['Rigid service areas','Managing service areas and multi-city operations was difficult, and new regions needed engineering time.']],
+  cost:'Planning was reactive instead of proactive. Teams were reconstructing what had already happened rather than acting on what was happening now.',
+  hmw:'How might we give an operations team a single, live view of the platform, and let them configure it themselves, without waiting on engineering?'},
+ approach:{h:'Design thinking, applied to an information problem',p:["The hard part of this project was never visual. It was structural: understanding a sprawling set of requirements well enough to decide what belonged together and what didn't.","The Product Manager shared a single document containing every page and feature the portal needed. It was overwhelming on first read. The work that unlocked the project was breaking it into small, self-contained chunks and mapping the structure step by step until the shape of the system became visible."],
+  move:'Rather than designing screen by screen in the order the document listed them, I grouped requirements by the operational task they served. Seven modules fell out of that grouping, and each one could then be designed, reviewed and built as a coherent unit.',
+  methods:[['Internal team interviews','With the operations and support staff who used the existing portal daily: the people whose workarounds revealed the real problems.'],['Process audits','Walking the existing workflows end to end to find where data was re-entered, lost, or waiting on someone else.'],['Competitor analysis','Reviewing how comparable mobility platforms structure fleet and trip operations.'],['Usability checks','Run with internal admins and support teams against working flows, feeding directly back into iteration.']],
+  phases:[['Empathize','Identified pain points through internal team interviews and process audits.'],['Define','Mapped the key workflows: tenants, drivers, rides, tracking.'],['Ideate','Created user flows and information architecture to establish clarity.'],['Design','Developed a modular design system with consistent components.'],['Validate','Ran usability checks with internal admins and support teams.']]},
+ ia:{h:'Seven modules, each built around one operational job',p:'The structure is the design decision. Every module answers a question an operator asks, and everything needed to answer it lives inside that module.',
+  mods:[['Tenant Management','Which regions are we live in, and what runs in each?'],['Driver Onboarding','How do we get a driver verified and activated?'],['Driver Profile','Everything known about one driver, in one place.'],['Driver Live Location','Where is everyone, right now?'],['Trip Management','What happened on this ride, and what went wrong?'],['Serviceable Countries','How do we open a new market without engineering?'],['Heatmap Analytics','Where is demand, and where are we failing it?']],
+  out:'Login, roles and permissions, and the global dashboard: third-party.',
+  rules:[['Consistent across all seven','A shared shell (left navigation, city selector, global search) so moving between modules never costs re-orientation.'],['Task-based, not data-based','Modules are named for what an operator is trying to do, not for the database table underneath them.'],['Configurable by operators','Anything that previously required a developer (regions, services, country formats) became a screen.']]},
+ modules:[
+  {n:'Tenant Management',h:'Onboarding a region without touching live operations',img:'tenants',cap:'Tenant list, detail, service mapping and final summary.',
+   p:["A central place to view and manage every tenant: which regions are active, what services and vehicle types are mapped to each, and overall status at a glance. Admins create vehicle types, assign services and set geo-fences from the same place.","We built it to make new region onboarding faster without disrupting operations, and to let each area's services be tailored to local need."],
+   f:[['Step-by-step onboarding','One task at a time: basic details, then vehicles, then services. A clear path prevents missed steps and reduces setup errors.'],['Interactive geo-fence map','Admins draw service areas directly on a map instead of typing coordinates. Faster, and far more accurate.'],['Final review screen','A summary of everything entered before submitting, so errors are caught while they are still cheap to fix.'],['One home for every tenant','Services, vehicles and status in a single dashboard with filtering, instant search, and total and active counts.']],
+   big:['35%','faster tenant setup'],r:[['up','Geo-fence creation became easier and more precise'],['down','Guided onboarding significantly reduced setup errors'],['up','Improved data accuracy through visual verification']]},
+  {n:'Driver Onboarding',h:'A guided path through compliance',img:'onboarding',cap:'Multi-step onboarding with document verification.',
+   p:['Driver onboarding collects IDs, licences, vehicle information and payment setup. Done manually, data goes missing, mistakes happen, and activation is delayed. This module makes the process guided, secure and consistent across every region.'],
+   f:[['Document upload and verification','Admins upload Aadhaar and PAN, see instant previews, and verify validity immediately.'],['Licence and vehicle details','Captured with inline validation, so no required field can be skipped.'],['Bank and UPI setup','Secure payment details collected up front to enable smooth payouts.'],['Save and Next progression','A completion tracker and progressive save, so a long form can be finished in more than one sitting.'],['Final review before activation','Everything on one summary screen, so mistakes are corrected before a driver goes live.']],
+   big:['40%','improvement in onboarding speed'],r:[['down','Validation reduced data errors'],['up','Visual previews increased document accuracy']]},
+  {n:'Driver Profile',h:'Everything about one driver, on one page',img:'profile',cap:'Personal, vehicle and document sections with location context.',
+   p:['A consolidated profile bringing personal, vehicle and document data into a single organised view, removing the hunt across systems that verification used to require.'],
+   f:[['Split-card layout','Clear hierarchy across personal info, vehicle info and documents, so the eye lands in the right place first.'],['Document previews','Driver photo, licence and ID uploads shown inline, reducing dependency on physical document checks.'],['Embedded map',"The driver's last known location, giving real-world context without leaving the profile."],['Editable in place','Sections update directly, so a correction does not mean restarting a form.']],
+   big:['60%','less verification and data retrieval time'],r:[['up','Enhanced trust through visual transparency'],['down','Reduced dependency on physical document checks']]},
+  {n:'Driver Live Location',h:'Replacing the phone call',img:'live',cap:'Search and live map view with trip routes.',
+   p:['Operations teams struggled to track drivers in real time, especially during peak hours and across multiple cities. Calling drivers for updates slowed everything down. This screen brings live locations, trip routes and driver activity into one view.'],
+   f:[['Smart search','Find any driver by name, phone number or vehicle type: critical when what you need is one driver among thousands.'],['Live map with trip polylines','Driver positions and active routes rendered in real time, giving a clear picture of movement patterns.'],['KPI summary cards','Active drivers, ongoing trips and region distribution at the top, so the map is read with context already in place.'],['Deliberately sparse','A monitoring screen is glanced at continuously. Everything inessential was removed.']],
+   big:['70%','improvement in tracking accuracy'],r:[['down','Time to locate drivers and resolve queries cut significantly'],['up','Better operational clarity and driver accountability']]},
+  {n:'Trip Management',h:"One place where a ride's whole story lives",img:'trips',cap:'Bookings dashboard, trip detail, timeline and route map.',
+   p:['Previously there was no single place to see full trip history or the status of a ride. Information was scattered, making it hard to know whether a trip completed, what went wrong, or how to support a driver or customer quickly, and it complicated payment verification and dispute resolution.'],
+   f:[['Trip timeline','Every step with timestamps, from acceptance to delivery, so "what happened and when" is answerable at a glance.'],['Everything in the detail view','Customer and driver, timings, payment method, route, fare breakdown and delivery proof images together.'],['Cancellation insights','Reason and who cancelled, surfaced as data so teams spot patterns rather than individual incidents.'],['Live route map','The actual path taken, for verifying routes, spotting detours and settling disputes with evidence.']],
+   big:['50%','drop in trip monitoring time'],r:[['down','Complaints reduced: details and delivery proof are visible'],['up','Support understands trip history instantly'],['up','Route tracking improved driver accountability']]},
+  {n:'Serviceable Countries',h:'Taking engineering out of market launch',img:'countries',cap:'Country configuration list and inline edit modal.',
+   p:['As Volta expanded, each country needed its own phone formats, codes and flag settings, and those changes required a developer, which slowed launches and created avoidable back-and-forth.','Making this a screen rather than a ticket is the smallest module in the project and one of the most strategically useful: it turned a recurring engineering dependency into a self-service task that takes minutes.'],
+   f:[['Country list view','Supported countries with phone codes, number length, flag icons, status and last-updated date: active markets at a glance.'],['Inline edit modal','Name, phone code, length and flag updated without navigating away; enable or disable a country in one click.'],['Audit trail','Date and user recorded against each change, because configuration this consequential needs accountability.']],
+   big:null,r:[['up','New countries onboarded significantly faster'],['down','Reduced dependency on engineering teams'],['up','Better consistency in global formats and data handling']]},
+  {n:'Heatmap Analytics',h:'From spreadsheets to a live map',img:'heatmap',cap:'Hex bin clustering and demand-intensity heatmap.',
+   p:['Teams previously relied on manual reports to understand city-wide activity. One person collected data, built charts and shared them: slow, and it still left teams guessing where demand was rising or where trips were failing. With heatmaps that becomes instant.'],
+   f:[['Hex bin view','Hexagon clusters group nearby trips cleanly and are natively supported by Google Maps. Each hexagon carries trip count, completed trips, cancellations and active drivers.'],['Heatmap view','Colour-based intensity: green low, yellow medium, red high. Red zones mark where more drivers or support are needed.'],['Filters that match how teams think','Service type, vehicle, partner, date, time, or a specific area.']],
+   big:['55%','better operational planning and forecasting'],r:[['up','High-demand areas identified within seconds'],['up','Quicker response to hotspots with high cancellations'],['down','Reduced idle driver time through smarter allocation']]}],
+ system:{h:'A modular system, not a set of screens',p:'With seven modules and a large screen count, consistency had to be structural rather than maintained by hand. We built on Material UI, a deliberate choice to keep engineering fast, avoid unnecessary backend struggle, and produce screens that stay maintainable as the platform grows.',
+  pat:[['Step form + progress tracker','Tenant setup, driver onboarding'],['Interactive map surface','Geo-fencing, live location, trips, heatmaps'],['KPI summary cards','Tenants, live location, trips, heatmaps'],['List → detail → edit','Every module'],['Final review screen','Tenant setup, driver onboarding'],['Inline validation + preview','All document and config uploads']],
+  sw:[['primary','#1c4f9c'],['primary/wash','#e6edf8'],['ink','#16181d'],['ink/muted','#6b7280'],['status/active','#2e9e5b'],['status/alert','#e0623a']],
+  val:[['Usability checks with internal admins','Run with the operations and support teams who would use the system daily: the advantage of an internal tool is that your users sit in the same building.'],['Continuous iteration on density','Every screen carried a lot of information, and organising it clearly was harder than expected. Structure was reached through repeated rounds of feedback rather than arrived at first time.'],['Engineering review','Worked directly with engineers to make sure the built output matched the design: the reason the component set stayed consistent in production rather than only in Figma.']],
+  hard:'Not what to show, but what to leave out. Each screen had far more available data than an operator could use at once, and every module required deciding which questions it was genuinely for.'},
+ impact:{h:'What changed for the operations team',p:'Across the redesigned modules, the gains were operational: less time spent finding things, fewer errors introduced at entry, and planning that could happen before the fact rather than after it.',
+  kpis:[['40%','faster driver onboarding'],['70%','improvement in live driver tracking'],['60%','less verification and retrieval time'],['55%','better operational forecasting']],
+  by:[['Tenant Management','35% faster setup; fewer setup errors',35],['Driver Onboarding','40% faster; fewer data errors',40],['Driver Profile','60% less verification and retrieval time',60],['Driver Live Location','70% better tracking accuracy',70],['Trip Management','50% less trip monitoring time',50],['Heatmap Analytics','55% better planning efficiency',55]],
+  q:[['A unified experience across operations','One shell, one set of patterns, one place to look.'],['Faster customer support','Real-time trip visibility means a question can be answered on the call rather than after it.'],['Decisions made on visual evidence','Maps and heatmaps replaced hand-built spreadsheets.'],['Ready to scale','New regions and countries can be opened by the operations team without engineering involvement.']]},
+ reflect:{took:[['Organising information was harder than designing it',"Every screen carried a large amount of data, and structuring it clearly turned out to be the real work, much more so than visual design. It took continuous iteration and feedback to reach something genuinely usable, and I'd now budget for that explicitly rather than treating it as polish at the end."],['My first full dashboard',"A large project with many pages, flows and edge cases, and the first time I'd designed a complete dashboard system. The scale is what taught me to work in modules: designing screen by screen would not have held together."],['Internal users are a gift, with a catch','Having the people who use the tool daily in the same building made feedback cheap and continuous. The catch is that they adapt to bad design quickly, so what they have stopped complaining about still needs questioning.']],
+  fwd:[['Break the brief down before designing','Chunking a sprawling requirements document into task-based modules was the decision the whole project rested on.'],['Design the configuration, not just the screens','Turning engineering dependencies into self-service screens delivered value out of proportion to its design effort.'],['Guided flows beat dense forms','Step-by-step progression with validation and a final review reduced errors everywhere it was applied.'],['Build on a system from day one','Material UI as a base kept seven modules coherent and let engineering move at pace.']],
+  line:"The value wasn't in any single screen. It was in deciding what belonged together, so an operations team could stop reconstructing the past and start acting on the present."}};
+function richHTML(i){const R=VCD,c=C[i],f=F[c.f],e=esc,im=(n,cap)=>`<figure class="rfig"><button class="rzoom" data-zoom="${R.img}${n}.jpg" aria-label="Enlarge: ${e(cap)}"><img src="${R.img}${n}.jpg" alt="${e(cap)}" loading="lazy"></button><figcaption>${e(cap)}</figcaption></figure>`;
+ const ar=d=>d==='up'?'↑':'↓';
+ const toc=[['r-glance','At a glance'],['r-context','Context'],['r-problem','The problem'],['r-approach','Approach'],['r-ia','Information architecture'],['r-modules','The seven modules'],['r-system','System and validation'],['r-impact','Impact'],['r-reflect','Reflection']];
+ return [`<div class="dbar"><span>${f.n} · Case ${i+1} of ${C.length}</span><div class="ctl"><button data-d="pv" aria-label="Previous case study">←</button><button data-d="nx" aria-label="Next case study">→</button><button class="put" data-d="cx">Back to work</button></div></div>`,
+ `<header class="rhero"><div class="rh-t"><span class="rk">Case study · ${e(R.kick)}</span><h3 id="dt">${e(R.title)}</h3><p class="rlede">${e(R.lede)}</p><div class="rtags">${R.tags.map(t=>`<span>${e(t)}</span>`).join('')}</div></div>
+  <div class="rh-img">${im('heatmap','Heatmap Analytics: hex bin clustering and demand heatmap.')}</div>
+  <dl class="rmeta">${R.meta.map(m=>`<div><dt>${m[0]}</dt><dd>${e(m[1])}${m[2]?`<small>${e(m[2])}</small>`:''}</dd></div>`).join('')}</dl><p class="rnote">${e(R.note)}</p></header>`,
+ `<div class="dbody"><nav class="dtoc" aria-label="Sections">${toc.map(t=>`<button data-toc="${t[0]}">${t[1]}</button>`).join('')}</nav><div class="rbody">
+ <section class="dsec rs" id="r-glance" style="border-top:0;padding-top:0"><span class="rnum">At a glance</span><h4>${e(R.glance.h)}</h4><div class="r2"><div>${R.glance.p.map(x=>`<p>${e(x)}</p>`).join('')}<div class="rkpi">${R.kpis.map(k=>`<div><b>${k[0]}</b><span>${e(k[1])}</span></div>`).join('')}</div></div><aside class="rside">${R.glance.side.map(s=>`<div><h5>${s[0]}</h5><p>${e(s[1])}</p></div>`).join('')}</aside></div></section>
+ <section class="dsec rs" id="r-context"><span class="rnum">01 · Context</span><h4>${e(R.context.h)}</h4><div class="r2"><div>${R.context.p.map(x=>`<p>${e(x)}</p>`).join('')}</div><aside class="rside">${R.context.side.map(s=>`<div><h5>${s[0]}</h5><p>${e(s[1])}</p></div>`).join('')}</aside></div>
+  <div class="r3">${R.context.cards.map((x,k)=>`<div class="rcard${k===2?' hl':''}"><h5>${e(x[0])}</h5><p>${e(x[1])}</p></div>`).join('')}</div></section>
+ <section class="dsec rs" id="r-problem"><span class="rnum">02 · The problem</span><h4>${e(R.problem.h)}</h4><p>${e(R.problem.p)}</p>
+  <ol class="r5">${R.problem.items.map(x=>`<li><h5>${e(x[0])}</h5><p>${e(x[1])}</p></li>`).join('')}</ol>
+  <div class="rband"><div><h5>What this actually cost</h5><p>${e(R.problem.cost)}</p></div><div><h5>So the design question was</h5><p class="rq">${e(R.problem.hmw)}</p></div></div></section>
+ <section class="dsec rs" id="r-approach"><span class="rnum">03 · Approach</span><h4>${e(R.approach.h)}</h4><div class="r2"><div>${R.approach.p.map(x=>`<p>${e(x)}</p>`).join('')}<div class="rmove"><h5>The move that made it tractable</h5><p>${e(R.approach.move)}</p></div></div>
+  <aside class="rside"><h5 class="rsh">Research and validation methods</h5>${R.approach.methods.map(s=>`<div><h5>${s[0]}</h5><p>${e(s[1])}</p></div>`).join('')}</aside></div>
+  <ol class="rph">${R.approach.phases.map(x=>`<li><b>${e(x[0])}</b><span>${e(x[1])}</span></li>`).join('')}</ol></section>
+ <section class="dsec rs" id="r-ia"><span class="rnum">04 · Information architecture</span><h4>${e(R.ia.h)}</h4><p>${e(R.ia.p)}</p>
+  <ol class="rmods">${R.ia.mods.map(x=>`<li><h5>${e(x[0])}</h5><p>${e(x[1])}</p></li>`).join('')}<li class="off"><h5>Not designed by me</h5><p>${e(R.ia.out)}</p></li></ol>
+  <div class="r3">${R.ia.rules.map(x=>`<div class="rcard"><h5>${e(x[0])}</h5><p>${e(x[1])}</p></div>`).join('')}</div></section>
+ <section class="dsec rs" id="r-modules"><span class="rnum">05 · The seven modules</span><h4>Seven modules, designed one job at a time</h4>
+  ${R.modules.map((m,k)=>`<article class="rmod${k%2?' flip':''}"><span class="rnum">Module ${String(k+1).padStart(2,'0')} · ${e(m.n)}</span><h5 class="rmh">${e(m.h)}</h5>${im(m.img,m.cap)}
+   <div class="r2"><div>${m.p.map(x=>`<p>${e(x)}</p>`).join('')}<ol class="rfeat">${m.f.map(x=>`<li><b>${e(x[0])}.</b> ${e(x[1])}</li>`).join('')}</ol></div>
+   <aside class="rres"><h5>Results</h5>${m.big?`<div class="rbig"><b>${m.big[0]}</b><span>${e(m.big[1])}</span></div>`:''}<ul>${m.r.map(x=>`<li><i>${ar(x[0])}</i>${e(x[1])}</li>`).join('')}</ul></aside></div></article>`).join('')}</section>
+ <section class="dsec rs" id="r-system"><span class="rnum">06 · System and validation</span><h4>${e(R.system.h)}</h4><div class="r2"><div><p>${e(R.system.p)}</p>
+  <table class="rtab"><thead><tr><th>Pattern</th><th>Used across</th></tr></thead><tbody>${R.system.pat.map(x=>`<tr><td>${e(x[0])}</td><td>${e(x[1])}</td></tr>`).join('')}</tbody></table>
+  <div class="rsw">${R.system.sw.map(x=>`<div><i style="background:${x[1]}"></i><span>${x[0]}</span></div>`).join('')}</div></div>
+  <aside class="rside"><h5 class="rsh">How it was validated</h5>${R.system.val.map(s=>`<div><h5>${s[0]}</h5><p>${e(s[1])}</p></div>`).join('')}<div class="rhard"><h5>The hardest design problem</h5><p>${e(R.system.hard)}</p></div></aside></div></section>
+ <section class="dsec rs" id="r-impact"><span class="rnum">07 · Impact</span><h4>${e(R.impact.h)}</h4><p>${e(R.impact.p)}</p>
+  <div class="rkpi big">${R.impact.kpis.map(k=>`<div><b>${k[0]}</b><span>${e(k[1])}</span></div>`).join('')}</div>
+  <div class="r2"><div><h5 class="rsh">By module</h5><div class="rbars">${R.impact.by.map(x=>`<div><span class="rbl">${e(x[0])}</span><span class="rbt"><i style="width:${x[2]}%"></i></span><span class="rbv">${e(x[1])}</span></div>`).join('')}</div></div>
+  <aside class="rside"><h5 class="rsh">Qualitative outcomes</h5>${R.impact.q.map(s=>`<div><h5>${s[0]}</h5><p>${e(s[1])}</p></div>`).join('')}</aside></div></section>
+ <section class="dsec rs" id="r-reflect"><span class="rnum">08 · Reflection</span><h4>What I took from it</h4><div class="r2 even"><div>${R.reflect.took.map(s=>`<div class="rcard"><h5>${s[0]}</h5><p>${e(s[1])}</p></div>`).join('')}</div>
+  <div><h5 class="rsh">What I'd carry forward</h5>${R.reflect.fwd.map(s=>`<div class="rcard"><h5>${s[0]}</h5><p>${e(s[1])}</p></div>`).join('')}</div></div>
+  <blockquote class="rline"><span>In one line</span>${e(R.reflect.line)}</blockquote>
+  <p class="rnote">Volta Central Dashboard · Your Volta Services Pvt. Ltd, India · 2025. Selected flows omitted for confidentiality.</p></section>
+ </div></div>`].join('')}
 /* ---------- case study document ---------- */
 const doc=$('#doc'),dsh=$('#dsheet'),din=$('#din');let dcur=-1,dorigin=null;
-function docHTML(i){const c=C[i],f=F[c.f];
+function docHTML(i){const c=C[i],f=F[c.f];if(c.rich)return richHTML(i);
  return [`<div class="dbar"><span>${f.n} · Case ${i+1} of ${C.length}</span><div class="ctl"><button data-d="pv" aria-label="Previous case study">←</button><button data-d="nx" aria-label="Next case study">→</button><button class="put" data-d="cx">Back to work</button></div></div>`,
  `<div class="dhero"><div><h3 id="dt">${esc(c.t)}</h3><p>${esc(c.sum)}</p><div class="chips"><span>Role <b>${esc(c.role)}</b></span><span>Team <b>${esc(c.team)}</b></span><span>Status <b>${esc(c.dur)}</b></span><span>At <b>${esc(c.y)}</b></span></div></div>
   <div class="dcover" style="--c1:${f.c[0]};--c2:${f.c[1]};--tx:${f.tx}"><span class="pk">${f.n}</span><div class="scr"><span class="th">${thumb(c.kind)}</span></div></div></div>`,
@@ -954,10 +1117,11 @@ function closeDoc(){if(doc.hidden)return;const done=()=>{doc.hidden=true;doc.cla
 function docSwap(d){const n=(dcur+d+C.length)%C.length;if(reduce){fillDoc(n);return}doc.classList.remove('show');
  const a=dsh.animate([{transform:'none',opacity:1},{transform:`translateX(${-d*60}px) rotate(${-d*1.5}deg)`,opacity:0}],{duration:220,easing:'ease-in',fill:'forwards'});
  a.onfinish=()=>{fillDoc(n);dsh.scrollTop=0;a.cancel();dsh.animate([{transform:`translateX(${d*60}px) rotate(${d*1.5}deg)`,opacity:0},{transform:'none',opacity:1}],{duration:SSD,easing:SS});requestAnimationFrame(()=>doc.classList.add('show'))}}
-din.addEventListener('click',e=>{const t=e.target.closest('[data-toc]');if(t){din.querySelector('#'+t.dataset.toc).scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});return}
+const zoomv=$('#zoomv');zoomv.onclick=()=>{zoomv.hidden=true};
+din.addEventListener('click',e=>{const z=e.target.closest('[data-zoom]');if(z){const im=zoomv.querySelector('img');im.src=z.dataset.zoom;im.alt=z.querySelector('img').alt;zoomv.hidden=false;return}const t=e.target.closest('[data-toc]');if(t){din.querySelector('#'+t.dataset.toc).scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});return}
  const b=e.target.closest('[data-d]');if(!b)return;const a=b.dataset.d;if(a==='cx')closeDoc();else docSwap(a==='nx'?1:-1)});
 $('#dscrim').onclick=closeDoc;
-document.addEventListener('keydown',e=>{if(doc.hidden)return;e.stopImmediatePropagation();if(e.key==='Escape')closeDoc();else if(e.key==='ArrowRight')docSwap(1);else if(e.key==='ArrowLeft')docSwap(-1);
+document.addEventListener('keydown',e=>{if(doc.hidden)return;e.stopImmediatePropagation();if(!zoomv.hidden){if(e.key==='Escape')zoomv.hidden=true;return}if(e.key==='Escape')closeDoc();else if(e.key==='ArrowRight')docSwap(1);else if(e.key==='ArrowLeft')docSwap(-1);
  else if(e.key==='Tab'){const fs=[...dsh.querySelectorAll('button')],a=fs[0],z=fs[fs.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}},true);
 function closeOv(){if(ov.hidden)return;const done=()=>{ov.hidden=true;document.body.style.overflow='';panel.classList.remove('show');if(origin){origin.focus({preventScroll:true});origin.dispatchEvent(new CustomEvent('returned'))}};
  if(reduce||!origin||!origin.isConnected){done();return}panel.classList.remove('show');
