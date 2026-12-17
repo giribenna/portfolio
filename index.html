@@ -700,7 +700,7 @@ nav .logo{white-space:nowrap}
 <nav>
  <a class="logo" href="#hero" aria-label="Girish Benna, back to top"><span aria-hidden="true">G<span class="x">irish&nbsp;</span>B<span class="x">enna</span></span></a>
  <div class="links"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#github">GitHub</a><a href="#words">Kind words</a><a href="#life">Life</a><a href="#contact">Contact</a></div>
- <button class="resume" data-resume><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span>Resume</span></button>
+ <a class="resume" href="Girish-Benna-Resume.pdf" target="_blank" rel="noopener" aria-label="Resume (PDF, opens in a new tab)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span>Resume</span></a>
  <div class="mus" id="mus">
   <button id="musB" aria-label="Ambient music" aria-expanded="false" aria-controls="musP" title="Ambient music"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></button>
   <div class="musp" id="musP" role="group" aria-label="Ambient music controls" hidden>
@@ -1746,7 +1746,6 @@ function fSnow(dt,night){if(fS<.01){FSF.length=0;FSP.length=0;return}
  ctx.globalAlpha=1}
 
 const toast=$('#toast');let tt;function say(h){toast.innerHTML=h;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),4200)}
-document.addEventListener('click',e=>{if(e.target.closest('[data-resume]'))say('My resume is being refreshed. Email <a href="mailto:giribenna@gmail.com?subject=Resume">giribenna@gmail.com</a> and I\'ll send the latest copy.')});
 $('#copyMail').onclick=async e=>{try{await navigator.clipboard.writeText('giribenna@gmail.com');e.target.textContent='Copied'}catch(_){e.target.textContent='Copy failed'}setTimeout(()=>e.target.textContent='Copy email',1800)};
 
 /* soft glow sprites: plain alpha, no blend modes */
