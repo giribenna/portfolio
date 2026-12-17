@@ -602,6 +602,43 @@ nav .logo{white-space:nowrap}
 #zoomv{position:fixed;inset:0;z-index:80;background:rgba(6,10,20,.86);display:grid;place-items:center;padding:clamp(10px,3vw,40px);cursor:zoom-out;animation:mpop .3s var(--ss)}
 #zoomv[hidden]{display:none}#zoomv img{max-width:100%;max-height:100%;border-radius:10px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
 @media(max-width:900px){.rhero,.r2,.r2.even,.rband{grid-template-columns:1fr}.rph{grid-template-columns:repeat(2,minmax(0,1fr))}.rmods{grid-template-columns:repeat(2,minmax(0,1fr))}.rsw{grid-template-columns:repeat(3,minmax(0,1fr))}.rbars>div{grid-template-columns:1fr}.rbv{grid-column:1}}
+
+/* GitHub projects, two options to compare */
+.ghopt{margin-top:44px}
+.ghoh{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-bottom:16px}
+.ghoh h3{margin:0;font:800 24px/1.1 var(--disp);font-stretch:76%;text-transform:uppercase}
+.ghoh p{margin:0;flex-basis:100%;color:var(--mute);font-size:15px;max-width:62ch}
+.optb{padding:4px 10px;border-radius:99px;background:var(--acc);color:var(--acc-ink);font-size:12.5px;font-weight:700}
+.gha{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.gca{display:flex;flex-direction:column;gap:12px;padding:18px;border-radius:14px;background:var(--card);border:1px solid var(--line);color:var(--fg);text-decoration:none;transition:transform .35s var(--se),box-shadow .3s,border-color .3s}
+.gca:hover,.gca:focus-visible{transform:translateY(-3px);border-color:var(--acc);box-shadow:0 16px 30px -18px var(--shadow)}
+.gtop{display:flex;align-items:center;gap:8px;min-width:0}.gtop>svg:first-child{width:16px;height:16px;flex:none;color:var(--mute)}
+.gtop b{font-size:15px;color:var(--acc);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pub{flex:none;font-size:11.5px;padding:1px 8px;border-radius:99px;border:1px solid var(--line);color:var(--mute)}
+.gtop>svg:last-child{width:18px;height:18px;margin-left:auto;flex:none;color:var(--mute);transition:transform .3s,color .3s}
+.gca:hover .gtop>svg:last-child{transform:translate(2px,-2px);color:var(--acc)}
+.gca .gd{font-size:14.5px;line-height:1.55;color:var(--mute);flex:1}
+.gmeta,.gfoot{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;font-size:13px;color:var(--mute)}
+.gmeta i,.gfoot i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+.live{padding:2px 9px;border-radius:99px;background:color-mix(in srgb,#2fb37a 18%,transparent);color:light-dark(#1d7a4f,#7fe0b0);font-weight:600}
+.ghnav{margin-left:auto;display:flex;gap:6px}.ghnav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer;font-size:17px}
+.ghnav button:hover{border-color:var(--acc)}
+.ghb{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 18px;scrollbar-width:thin;outline:none}
+.gcb{flex:0 0 min(330px,82vw);scroll-snap-align:start;display:flex;flex-direction:column;border-radius:18px;overflow:hidden;background:var(--card);border:1px solid var(--line);color:var(--fg);text-decoration:none;transition:transform .4s var(--se),box-shadow .3s}
+.gcb:hover,.gcb:focus-visible{transform:translateY(-4px) rotate(-.4deg);box-shadow:0 22px 40px -22px var(--shadow)}
+.gwin{display:block;background:linear-gradient(150deg,var(--g1),var(--g2));padding:12px 14px 0}
+.gwin .dots{display:flex;align-items:center;gap:5px;padding:7px 10px;border-radius:9px 9px 0 0;background:rgba(255,255,255,.22)}
+.gwin .dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.75)}
+.gwin em{font-style:normal;font-size:11.5px;color:#fff;margin-left:6px;opacity:.9;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gwin svg{display:block;width:100%;height:auto;aspect-ratio:16/10;background:rgba(255,255,255,.12);transition:transform .6s var(--se)}
+.gcb:hover .gwin svg{transform:scale(1.04)}
+.gbody{display:flex;flex-direction:column;gap:8px;padding:16px 18px 18px;flex:1}
+.gno{font:900 13px/1 var(--disp);color:var(--acc)}
+.gbody b{font:800 22px/1.1 var(--disp);font-stretch:80%;text-transform:uppercase}
+.gcb .gd{font-size:14.5px;line-height:1.55;color:var(--mute);flex:1}
+.gtags{display:flex;flex-wrap:wrap;gap:6px}.gtags span{font-size:12.5px;padding:3px 9px;border-radius:99px;background:var(--bg2)}
+.gfoot{justify-content:space-between;margin-top:4px}.go{display:inline-flex;align-items:center;gap:4px;font-weight:600;color:var(--fg)}.go svg{width:16px;height:16px}
+.gcb:hover .go{color:var(--acc)}
 </style>
 <script>try{const m=localStorage.getItem('gb-theme');if(m){document.documentElement.dataset.theme=m;document.documentElement.dataset.mode=m}const sn=localStorage.getItem('gb-snow');if(sn)document.documentElement.dataset.snow=sn}catch(e){}</script>
 </head>
@@ -686,6 +723,14 @@ nav .logo{white-space:nowrap}
    <div class="ghf"><span id="ghSel">Select a day to explore</span><span class="lg">Less <i style="background:var(--l0)"></i><i style="background:var(--l1)"></i><i style="background:var(--l2)"></i><i style="background:var(--l3)"></i><i style="background:var(--l4)"></i> More</span></div>
    <div class="ghk" id="ghk"></div>
    <p class="note" id="ghNote"></p>
+  </div>
+  <div class="ghopt">
+   <div class="ghoh"><span class="optb">Option A</span><h3>Repository cards</h3><p>Close to GitHub's own look: name, short description, language and last update. Quick to scan.</p></div>
+   <div class="gha" id="ghA"></div>
+  </div>
+  <div class="ghopt">
+   <div class="ghoh"><span class="optb">Option B</span><h3>Project shelf</h3><p>Bigger cards with a small illustration of each project, swipe or use the arrows to browse.</p><div class="ghnav"><button id="ghBp" aria-label="Previous projects">←</button><button id="ghBn" aria-label="Next projects">→</button></div></div>
+   <div class="ghb" id="ghB" tabindex="0" aria-label="Projects, scroll sideways"></div>
   </div>
  </div>
 </section>
@@ -1201,6 +1246,41 @@ let lastSY=scrollY;
  try{const c=new AbortController();setTimeout(()=>c.abort(),6000);
   fetch('https://github-contributions-api.jogruber.de/v4/giribenna?y=last',{signal:c.signal}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!Array.isArray(j.contributions)||!j.contributions.length)return;const m={};j.contributions.forEach(x=>{const n=+x.count;if(n>0&&/^\d{4}-\d\d-\d\d$/.test(x.date))m[x.date]=n});draw(m,j.contributions[j.contributions.length-1].date,true)}).catch(()=>{})}catch(_){}
  $('#ghg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('#ghg .sel').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');const n=+b.dataset.n;$('#ghSel').textContent=`${n?n:'No'} contribution${n===1?'':'s'} on ${b.dataset.d}`});}
+
+/* ---------- GitHub projects: two layouts to compare ---------- */
+{const GHP=[
+ {n:'DesignGuard',repo:'designguard-ai-public',lang:'TypeScript',lc:'#3178c6',up:'2026-12-06',kind:'audit',c:['#1f6f5c','#9fe0c4'],
+  d:'An offline design audit and comparison app that runs entirely in the browser. WCAG 2.2 and heuristic checks, before/after diffs and usability-risk scores.',tags:['Accessibility','Design QA','Offline']},
+ {n:'Twinly',repo:'twinly',live:'https://giribenna.github.io/twinly/',lang:'JavaScript',lc:'#f1e05a',up:'2026-12-14',kind:'photos',c:['#6a3fc8','#f3b8ff'],
+  d:'Finds duplicate and look-alike photos, sorts them into categories on-device and gathers everything into one tidy library. Nothing leaves your computer.',tags:['Desktop app','On-device AI','Privacy']},
+ {n:'India Through Time',repo:'India-Pre-Post-Independence',lang:'HTML',lc:'#e34c26',up:'2026-12-02',kind:'map',c:['#b8541e','#ffd08a'],
+  d:'An interactive map of India from 1600 to 2026. Drag the timeline to watch empires, provinces and states redraw; tap any area for its story.',tags:['Data story','Maps','Timeline']},
+ {n:'Stickman vs Figma',repo:'stickman-vs-figma',lang:'HTML',lc:'#e34c26',up:'2026-12-04',kind:'game',c:['#1c1c28','#ff5f57'],
+  d:'A browser game where a stick figure with a jetpack wrecks a Figma file made of breakable panels, while rogue cursors and comment pins fight back.',tags:['Game','Canvas','Synth audio']},
+ {n:'Portfolio',repo:'portfolio',lang:'HTML',lc:'#e34c26',up:'2026-12-15',kind:'site',c:['#2f5d34','#cfe5a8'],
+  d:'This website: painted day, night and snow scenes, a page-turning sketchbook, hanging ID cards and a cork board, all hand-built.',tags:['WebGL','Motion','Personal site']}];
+ const url=p=>`https://github.com/giribenna/${p.repo}`;
+ const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+ const upd=s=>{const [y,m,d]=s.split('-').map(Number);return `Updated ${d} ${M[m-1]} ${y}`};
+ const ext='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>';
+ const repoI='<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.71 1.71.75.75 0 0 1-1.07 1.05A2.5 2.5 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.71A2.5 2.5 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.09a.25.25 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"/></svg>';
+ /* little drawings for option B, one per project */
+ const art={
+  audit:`<rect x="20" y="18" width="120" height="84" rx="6" fill="#fff" opacity=".92"/><rect x="30" y="30" width="60" height="8" rx="4" fill="#1f6f5c"/><rect x="30" y="46" width="90" height="6" rx="3" fill="#cfe9df"/><rect x="30" y="58" width="76" height="6" rx="3" fill="#cfe9df"/><circle cx="118" cy="82" r="22" fill="none" stroke="#1f6f5c" stroke-width="6"/><path d="M134 98l14 14" stroke="#1f6f5c" stroke-width="7" stroke-linecap="round"/><path d="M108 82l7 7 13-14" stroke="#2fb37a" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,
+  photos:`<rect x="26" y="26" width="64" height="52" rx="5" fill="#fff" transform="rotate(-8 58 52)"/><rect x="70" y="30" width="64" height="52" rx="5" fill="#fff" transform="rotate(6 102 56)"/><circle cx="56" cy="46" r="7" fill="#ffd36b" transform="rotate(-8 58 52)"/><path d="M34 72l16-16 12 10 10-8 14 14z" fill="#8b6ad8" transform="rotate(-8 58 52)"/><circle cx="100" cy="50" r="7" fill="#ffd36b" transform="rotate(6 102 56)"/><path d="M78 76l16-16 12 10 10-8 14 14z" fill="#8b6ad8" transform="rotate(6 102 56)"/><rect x="56" y="88" width="48" height="16" rx="8" fill="#fff"/><text x="80" y="100" font-size="10" font-weight="700" text-anchor="middle" fill="#6a3fc8">98% match</text>`,
+  map:`<path d="M70 14c10 4 22 2 28 12s-4 18 4 26 18 6 18 18-14 10-20 20-8 20-18 22-6-14-14-20-18-4-20-16 10-14 8-24-8-14 0-26 6-14 14-12z" fill="#fff" opacity=".92"/><circle cx="84" cy="56" r="5" fill="#b8541e"/><rect x="24" y="104" width="112" height="6" rx="3" fill="#fff" opacity=".6"/><circle cx="104" cy="107" r="8" fill="#fff"/><circle cx="104" cy="107" r="4" fill="#b8541e"/>`,
+  game:`<rect x="16" y="20" width="128" height="88" rx="6" fill="#2b2b3c"/><rect x="24" y="30" width="34" height="70" rx="3" fill="#3a3a52"/><rect x="102" y="30" width="34" height="70" rx="3" fill="#3a3a52"/><circle cx="80" cy="44" r="7" fill="none" stroke="#fff" stroke-width="3"/><path d="M80 51v20m0-12-10 6m10-6 10-4m-10 16-8 12m8-12 8 12" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M90 55h22" stroke="#ff5f57" stroke-width="3" stroke-linecap="round"/><circle cx="118" cy="55" r="6" fill="#ffbd2e"/><path d="M114 86l6-6 2 8 6-4" stroke="#ff5f57" stroke-width="3" fill="none"/>`,
+  site:`<path d="M0 98c30-14 60-10 90-2s50 6 70-2v26H0z" fill="#fff" opacity=".85"/><path d="M38 96c0-24 4-40 8-52" stroke="#5b3a1e" stroke-width="7" stroke-linecap="round"/><circle cx="48" cy="38" r="22" fill="#5f8f3d"/><circle cx="34" cy="48" r="14" fill="#7bab4f"/><circle cx="62" cy="50" r="14" fill="#7bab4f"/><circle cx="124" cy="34" r="12" fill="#fff6c8"/><rect x="92" y="60" width="44" height="30" rx="3" fill="#fff"/><path d="M114 60v30" stroke="#cfe5a8" stroke-width="2"/>`};
+ $('#ghA').innerHTML=GHP.map(p=>`<a class="gca" href="${url(p)}" target="_blank" rel="noopener" aria-label="${esc(p.n)} on GitHub, opens in a new tab">
+  <span class="gtop">${repoI}<b>${esc(p.repo)}</b><span class="pub">Public</span>${ext}</span>
+  <span class="gd">${esc(p.d)}</span>
+  <span class="gmeta"><span><i style="background:${p.lc}"></i>${p.lang}</span><span>${upd(p.up)}</span>${p.live?'<span class="live">Live demo</span>':''}</span></a>`).join('');
+ $('#ghB').innerHTML=GHP.map((p,k)=>`<a class="gcb" href="${url(p)}" target="_blank" rel="noopener" style="--g1:${p.c[0]};--g2:${p.c[1]}" aria-label="${esc(p.n)} on GitHub, opens in a new tab">
+  <span class="gwin"><span class="dots"><i></i><i></i><i></i><em>${esc(p.repo)}</em></span><svg viewBox="0 0 160 120" aria-hidden="true">${art[p.kind]}</svg></span>
+  <span class="gbody"><span class="gno">${String(k+1).padStart(2,'0')}</span><b>${esc(p.n)}</b><span class="gd">${esc(p.d)}</span><span class="gtags">${p.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</span>
+  <span class="gfoot"><span><i style="background:${p.lc}"></i>${p.lang}</span><span class="go">Open on GitHub ${ext}</span></span></span></a>`).join('');
+ const sc=$('#ghB'),pv=$('#ghBp'),nx=$('#ghBn');const by=d=>sc.scrollBy({left:d*Math.min(sc.clientWidth*.8,360),behavior:reduce?'auto':'smooth'});
+ pv.onclick=()=>by(-1);nx.onclick=()=>by(1);sc.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();by(1)}else if(e.key==='ArrowLeft'){e.preventDefault();by(-1)}});}
 
 /* ---------- testimonials ---------- */
 const doodle=v=>{const hair=['M30 40 C30 18 70 14 72 40 C66 30 40 28 30 40Z','M28 44 C24 12 78 12 72 44 L72 70 C68 60 68 48 66 40 C54 34 40 34 34 42 C32 52 32 62 28 72Z','M32 36 C36 20 64 20 68 36 C60 30 40 30 32 36Z M30 34 l-4 -6 M70 34 l4 -6'][v];
