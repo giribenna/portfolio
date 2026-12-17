@@ -279,7 +279,8 @@ background-image:radial-gradient(light-dark(rgba(120,80,40,.25),rgba(255,255,255
 .cl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
 .cl a,.cl button{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 18px;border-radius:99px;border:1px solid rgba(255,255,255,.6);background:rgba(255,255,255,.55);backdrop-filter:blur(8px);text-decoration:none;font-weight:600;font-size:14px;cursor:pointer;color:#1d2a3a}
 :root[data-mode=dark] .cl a,:root[data-mode=dark] .cl button{background:rgba(11,19,36,.45);border-color:rgba(255,255,255,.22);color:#f3f1e8}
-.cl .pri,:root[data-mode=dark] .cl .pri{background:var(--acc);color:var(--acc-ink);border-color:transparent}
+.cl .pri,:root[data-mode=dark] .cl .bi{flex:none;margin-left:-2px;transition:transform .3s var(--se)}.cl a:hover .bi{transform:scale(1.12) rotate(-6deg)}
+.cl .pri{background:var(--acc);color:var(--acc-ink);border-color:transparent}
 .cl small{font-size:13px;color:#2a3a4c;width:100%}
 :root[data-mode=dark] .cl small{color:#c6cde0}
 footer{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:16px clamp(16px,4vw,40px);font-size:13px;color:rgba(255,255,255,.85);text-shadow:0 1px 8px rgba(0,0,0,.5)}
@@ -748,9 +749,9 @@ nav .logo{white-space:nowrap}
    <a class="pri" href="mailto:giribenna@gmail.com">Email me</a>
    <button id="copyMail">Copy email</button>
    <button data-resume>Download resume</button>
-   <a href="https://www.linkedin.com/in/girish-benna-27962329/" target="_blank" rel="noopener">LinkedIn ↗</a>
-   <a href="https://www.behance.net/girishbenna" target="_blank" rel="noopener">Behance ↗</a>
-   <a href="https://github.com/giribenna" target="_blank" rel="noopener">GitHub ↗</a>
+   <a href="https://www.linkedin.com/in/girish-benna-27962329/" target="_blank" rel="noopener"><svg class="bi" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a>
+   <a href="https://www.behance.net/girishbenna" target="_blank" rel="noopener"><svg class="bi" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="currentColor"><path d="M6.94 5.5c.75 0 1.43.06 2.05.2.62.13 1.14.35 1.58.65.44.3.78.7 1.02 1.2.24.5.36 1.12.36 1.85 0 .79-.18 1.45-.54 1.98-.36.53-.89.96-1.6 1.3.97.28 1.69.77 2.17 1.47.48.7.71 1.54.71 2.53 0 .8-.15 1.49-.46 2.07-.31.58-.72 1.06-1.24 1.43-.52.37-1.12.64-1.79.82-.67.17-1.36.26-2.07.26H0V5.5h6.94zm-.42 6.2c.62 0 1.13-.15 1.53-.44.4-.3.6-.78.6-1.44 0-.37-.07-.67-.2-.91a1.5 1.5 0 0 0-.54-.56c-.22-.13-.48-.23-.77-.28-.29-.05-.6-.07-.91-.07H3.27v3.7h3.25zm.18 6.5c.34 0 .67-.03.98-.1.31-.07.59-.18.82-.34.24-.16.43-.37.57-.64.14-.27.21-.62.21-1.03 0-.82-.23-1.4-.69-1.75-.46-.35-1.07-.52-1.83-.52H3.27v4.38H6.7zm9.97-.07c.43.42 1.05.63 1.86.63.58 0 1.08-.15 1.5-.44.42-.29.67-.6.77-.92h2.55c-.41 1.27-1.03 2.17-1.88 2.72-.84.55-1.86.82-3.05.82-.83 0-1.57-.13-2.24-.4a4.67 4.67 0 0 1-1.69-1.13 5.1 5.1 0 0 1-1.07-1.75 6.43 6.43 0 0 1-.38-2.24c0-.79.13-1.53.39-2.21a5.2 5.2 0 0 1 2.86-2.97c.66-.28 1.39-.42 2.19-.42.89 0 1.67.17 2.33.52.66.35 1.21.81 1.64 1.4.43.58.74 1.25.93 2 .19.75.26 1.53.2 2.35h-7.6c.04.92.28 1.6.71 2.03zm3.28-5.44c-.34-.38-.87-.57-1.58-.57-.46 0-.84.08-1.14.23-.3.16-.55.35-.73.57-.18.23-.31.47-.38.72-.07.25-.12.48-.13.68h4.7c-.07-.73-.33-1.26-.67-1.63zM15.4 6.3h5.88v1.43H15.4z"/></svg>Behance</a>
+   <a href="https://github.com/giribenna" target="_blank" rel="noopener"><svg class="bi" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.11-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6.01 0c2.29-1.55 3.3-1.23 3.3-1.23.65 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.81 5.62-5.48 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.21.7.82.58A12 12 0 0 0 12 .3"/></svg>GitHub</a>
   </div>
  </div>
  <div class="scene" id="scene" aria-hidden="true">
