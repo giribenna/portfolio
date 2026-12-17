@@ -235,14 +235,14 @@ transition:transform var(--sd) var(--se) calc(var(--d,0ms) + var(--i)*70ms)}
 .ghk span{font-size:13px;color:var(--mute)}
 
 /* testimonials */
-.tg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:56px 28px;margin-top:70px}
+.tg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:84px 28px;margin-top:70px}
 .tc{position:relative;background:var(--bg2);border-radius:14px;padding:66px 28px 28px}
 .pol{position:absolute;left:24px;top:-56px;width:104px;height:104px;background:light-dark(#fff,#f3f2ee);padding:8px 8px 14px;border-radius:3px;box-shadow:0 8px 20px -10px var(--shadow),0 0 0 1px var(--line);transform:rotate(var(--rot));transition:transform .6s var(--se)}
 .tc:hover .pol{transform:rotate(calc(var(--rot)*-1)) translateY(-6px) scale(1.04)}
 .pol svg{width:100%;height:100%;display:block;background:#f6f5f1}
 .tc .who{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--mute);margin-bottom:10px}
 .tc .who b{color:var(--fg);font-weight:600}
-.tc q{font:400 16.5px/1.7 'Poppins',system-ui,sans-serif;quotes:none;display:block;letter-spacing:-.003em}
+.tc q{font:400 15px/1.65 'Poppins',system-ui,sans-serif;quotes:none;display:block;letter-spacing:-.003em}
 .tc .who{padding-right:46px}
 .tc .li{position:absolute;top:16px;right:16px;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:var(--mute);background:var(--bg);border:1px solid var(--line);transition:color .25s,background .25s,transform .4s var(--se)}
 .tc .li svg{width:17px;height:17px}
@@ -250,8 +250,9 @@ transition:transform var(--sd) var(--se) calc(var(--d,0ms) + var(--i)*70ms)}
 .tc .who{color:color-mix(in srgb,var(--fg) 80%,var(--card));font-size:13px}
 .tc .who b{font-size:14px;font-weight:700}
 .tc q{color:var(--fg)}
-.tc .li{color:#fff;background:#0a66c2;border-color:#0a66c2;box-shadow:0 4px 10px -4px rgba(10,102,194,.6)}
-.tc .li:hover{color:#fff;background:#004182;border-color:#004182;transform:translateY(-2px) rotate(-6deg)}
+.tc .li{--lb:light-dark(#0a66c2,#7cb8f5);color:var(--lb);background:transparent;border:1.5px solid var(--lb);box-shadow:none}
+.tc .li:focus-visible{color:#fff;background:#0a66c2;border-color:#0a66c2;box-shadow:0 4px 10px -4px rgba(10,102,194,.6)}
+.tc .li:hover{color:#fff;background:#0a66c2;border-color:#0a66c2;box-shadow:0 4px 10px -4px rgba(10,102,194,.6);transform:translateY(-2px) rotate(-6deg)}
 .tc .li:hover,.tc .li:focus-visible{color:#fff;background:#0a66c2;border-color:#0a66c2;transform:translateY(-2px) rotate(-6deg)}
 
 /* pin board */
