@@ -715,13 +715,6 @@ nav .logo{white-space:nowrap}
  <div class="wrap">
   <h2>Building in public</h2>
   <p class="sub">Side projects, experiments and design-to-code work, one commit at a time.</p>
-  <div class="gh">
-   <div class="ghh"><span id="ghTotal"></span><a href="https://github.com/giribenna" target="_blank" rel="noopener">View GitHub ↗</a></div>
-   <div class="ghs"><div class="ghg" id="ghg"></div></div>
-   <div class="ghf"><span id="ghSel">Select a day to explore</span><span class="lg">Less <i style="background:var(--l0)"></i><i style="background:var(--l1)"></i><i style="background:var(--l2)"></i><i style="background:var(--l3)"></i><i style="background:var(--l4)"></i> More</span></div>
-   <div class="ghk" id="ghk"></div>
-   <p class="note" id="ghNote"></p>
-  </div>
   <div class="ghopt">
    <div class="ghoh"><h3>Projects</h3><p>Things I've built outside work. Each card opens the project on GitHub.</p></div>
    <div class="ghb" id="ghB"></div>
@@ -1219,30 +1212,7 @@ const CW=138;function measureHangs(){hangs.forEach(h=>{h.ax=h.el.offsetLeft+h.el
 measureHangs();new ResizeObserver(measureHangs).observe(ly);
 let lastSY=scrollY;
 
-/* ---------- github contributions: real data for giribenna ----------
-   GHSNAP is a snapshot taken from GitHub on GHDATE. Where the page may reach the network
-   (for example on GitHub Pages) it refreshes itself from a public contributions API. */
-{const GHSNAP={"2026-12-02":2,"2026-12-04":2,"2026-12-06":5,"2026-12-14":11,"2026-12-15":3},GHDATE='2026-12-16';
- const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
- const key=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
- const parse=k=>{const [y,m,dd]=k.split('-').map(Number);return new Date(y,m-1,dd)};
- function draw(map,endKey,live){
-  const end=parse(endKey);const start=new Date(end);start.setDate(start.getDate()-364-start.getDay());
-  const days=[];for(let d=new Date(start);d<=end;d.setDate(d.getDate()+1))days.push({d:new Date(d),n:map[key(d)]||0});
-  const mx=Math.max(1,...days.map(x=>x.n));const lv=n=>n===0?0:Math.min(4,Math.ceil(n/mx*4));
-  let h='',lastM=-1,total=0,best=0,streak=0,cs=0;
-  for(let w=0;w*7<days.length;w++){const wd=days.slice(w*7,w*7+7);const m=wd[0].d.getMonth();h+=`<span class="m" style="grid-column:${w+1}">${m!==lastM&&wd[0].d.getDate()<=7?M[m]:''}</span>`;if(wd[0].d.getDate()<=7)lastM=m;
-   wd.forEach((x,k)=>{total+=x.n;best=Math.max(best,x.n);cs=x.n?cs+1:0;streak=Math.max(streak,cs);h+=`<button style="grid-column:${w+1};grid-row:${k+2};background:var(--l${lv(x.n)})" data-n="${x.n}" data-d="${x.d.toDateString()}" aria-label="${x.n} contributions on ${x.d.toDateString()}"></button>`})}
-  $('#ghg').innerHTML=h;$('#ghTotal').textContent=`${total.toLocaleString()} contribution${total===1?'':'s'} in the last year`;
-  $('#ghk').innerHTML=`<div><b>${total.toLocaleString()}</b><span>Contributions</span></div><div><b>${streak}</b><span>Longest streak, days</span></div><div><b>${best}</b><span>Busiest day</span></div>`;
-  const e=parse(endKey);$('#ghNote').textContent=live?'Live from GitHub: public contributions of @giribenna.':`From GitHub: public contributions of @giribenna as of ${e.getDate()} ${M[e.getMonth()]} ${e.getFullYear()}.`;
-  const sc=$('#ghg').parentElement;sc.scrollLeft=sc.scrollWidth}
- draw(GHSNAP,GHDATE,false);
- try{const c=new AbortController();setTimeout(()=>c.abort(),6000);
-  fetch('https://github-contributions-api.jogruber.de/v4/giribenna?y=last',{signal:c.signal}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!Array.isArray(j.contributions)||!j.contributions.length)return;const m={};j.contributions.forEach(x=>{const n=+x.count;if(n>0&&/^\d{4}-\d\d-\d\d$/.test(x.date))m[x.date]=n});draw(m,j.contributions[j.contributions.length-1].date,true)}).catch(()=>{})}catch(_){}
- $('#ghg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('#ghg .sel').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');const n=+b.dataset.n;$('#ghSel').textContent=`${n?n:'No'} contribution${n===1?'':'s'} on ${b.dataset.d}`});}
-
-/* ---------- GitHub projects: two layouts to compare ---------- */
+/* ---------- GitHub projects grid ---------- */
 {const GHP=[
  {n:'DesignGuard',repo:'designguard-ai-public',lang:'TypeScript',lc:'#3178c6',up:'2026-12-06',kind:'audit',c:['#1f6f5c','#9fe0c4'],
   d:'An offline design audit and comparison app that runs entirely in the browser. WCAG 2.2 and heuristic checks, before/after diffs and usability-risk scores.',tags:['Accessibility','Design QA','Offline']},
