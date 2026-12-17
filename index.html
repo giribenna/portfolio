@@ -812,7 +812,7 @@ nav .logo{white-space:nowrap}
   <img class="snight" src="footer-snow-night.jpg" alt="">
   <canvas id="fx"></canvas>
  </div>
- <footer><span>© 2026 Girish Benna</span><span>Designed and built with folders, springs and gravity</span></footer>
+ <footer><span>© 2026 Girish Benna</span></footer>
 </section>
 
 <div id="doc" hidden><div class="dscrim" id="dscrim"></div><article class="dsheet" id="dsheet" role="dialog" aria-modal="true" aria-labelledby="dt"><div id="din"></div></article><div id="zoomv" hidden><img alt=""></div></div>
@@ -1894,7 +1894,7 @@ function heroStep(dt){ht+=dt;const night=isNight();mixN+=((night?1:0)-mixN)*Math
  fc.globalCompositeOperation='source-over';
 
  fc.globalAlpha=1;
- nextBird-=dt;if(nextBird<=0){spawnBirds();nextBird=(night?18:5)+Math.random()*4}
+ nextBird-=dt;if(nextBird<=0){if(!night)spawnBirds();nextBird=5+Math.random()*4}
  fc.lineCap='round';fc.lineWidth=1.6;fc.strokeStyle=night?'rgba(200,210,235,.55)':'rgba(46,52,40,.78)';
  for(let i=BD.length-1;i>=0;i--){const b=BD[i];b.x+=b.v*dt;b.y+=Math.sin(ht*1.3+b.ph)*.15;const f=Math.sin(ht*9+b.ph),s=b.s;fc.beginPath();fc.moveTo(b.x-s,b.y-f*s*.6);fc.quadraticCurveTo(b.x-s*.4,b.y-s*.2,b.x,b.y);fc.quadraticCurveTo(b.x+s*.4,b.y-s*.2,b.x+s,b.y-f*s*.6);fc.stroke();if(b.x<-60||b.x>HW+60)BD.splice(i,1)}
  nextLeaf-=dt*(.6+gust+shake)*(1-.75*mixS);if(nextLeaf<=0){spawnLeaf();nextLeaf=1.3+Math.random()*1.2}
