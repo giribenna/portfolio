@@ -246,6 +246,12 @@ transition:transform var(--sd) var(--se) calc(var(--d,0ms) + var(--i)*70ms)}
 .tc .who{padding-right:46px}
 .tc .li{position:absolute;top:16px;right:16px;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:var(--mute);background:var(--bg);border:1px solid var(--line);transition:color .25s,background .25s,transform .4s var(--se)}
 .tc .li svg{width:17px;height:17px}
+.tc{background:var(--card);border:1px solid color-mix(in srgb,var(--fg) 14%,transparent);box-shadow:0 1px 2px color-mix(in srgb,var(--shadow) 60%,transparent),0 14px 34px -18px var(--shadow)}
+.tc .who{color:color-mix(in srgb,var(--fg) 80%,var(--card));font-size:13px}
+.tc .who b{font-size:14px;font-weight:700}
+.tc q{color:var(--fg)}
+.tc .li{color:#fff;background:#0a66c2;border-color:#0a66c2;box-shadow:0 4px 10px -4px rgba(10,102,194,.6)}
+.tc .li:hover{color:#fff;background:#004182;border-color:#004182;transform:translateY(-2px) rotate(-6deg)}
 .tc .li:hover,.tc .li:focus-visible{color:#fff;background:#0a66c2;border-color:#0a66c2;transform:translateY(-2px) rotate(-6deg)}
 
 /* pin board */
