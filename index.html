@@ -692,7 +692,7 @@ nav .logo{white-space:nowrap}
 @media(max-width:1000px){.ghb{grid-template-columns:repeat(2,minmax(0,1fr))}.gcb.feat{grid-column:auto;flex-direction:column}.gcb.feat .gwin{flex:none;padding:10px 12px 0}.gcb.feat .gwin .dots{border-radius:8px 8px 0 0}.gcb.feat .gwin svg{aspect-ratio:16/8;min-height:0;border-radius:0}.gcb.feat .gbody{padding:14px 16px 16px}.gcb.feat .gbody b{font-size:20px}.gcb.feat .gd{font-size:14px}}
 @media(max-width:640px){.ghb{grid-template-columns:1fr}.gcb.feat{grid-column:auto;flex-direction:column}.gcb.feat .gwin{flex:none;padding:10px 12px 0}.gcb.feat .gwin .dots{border-radius:8px 8px 0 0}.gcb.feat .gwin svg{aspect-ratio:16/8;min-height:0;border-radius:0}.gcb.feat .gbody{padding:14px 16px 16px}.gcb.feat .gbody b{font-size:20px}}
 </style>
-<script>try{const m=localStorage.getItem('gb-theme');if(m){document.documentElement.dataset.theme=m;document.documentElement.dataset.mode=m}const sn=localStorage.getItem('gb-snow');if(sn)document.documentElement.dataset.snow=sn}catch(e){}</script>
+<script>try{localStorage.removeItem('gb-theme');const h=new Date().getHours(),m=sessionStorage.getItem('gb-theme')||(h>=18||h<6?'dark':'light');if(m){document.documentElement.dataset.theme=m;document.documentElement.dataset.mode=m}const sn=localStorage.getItem('gb-snow');if(sn)document.documentElement.dataset.snow=sn}catch(e){}</script>
 </head>
 <body>
 <canvas id="amb" aria-hidden="true"></canvas>
@@ -827,7 +827,9 @@ const root=document.documentElement;
 
 /* theme */
 const sysDark=matchMedia('(prefers-color-scheme: dark)');
-function mode(){return root.dataset.theme||(sysDark.matches?'dark':'light')}
+/* default follows the visitor's clock: night from 6 PM to 6 AM; a manual pick lasts for this visit */
+const byClock=()=>{const h=new Date().getHours();return h>=18||h<6?'dark':'light'};
+function mode(){return root.dataset.theme||byClock()}
 const tBtns=[...document.querySelectorAll('.tsw [data-t]')],snowB=document.querySelector('.tsw [data-snow]');
 const isSnow=()=>root.dataset.snow==='1';
 function applyMode(){root.dataset.mode=mode();tBtns.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.t===root.dataset.mode)));snowB&&snowB.setAttribute('aria-pressed',String(isSnow()))}
@@ -845,7 +847,7 @@ function glassSwitch(btn,apply){
   root.animate({transform:['scale(.97)','none']},{duration:D,easing:'cubic-bezier(.2,.9,.3,1)',pseudoElement:'::view-transition-new(root)'});
  }).catch(()=>{});
  vt.finished.finally(()=>{const w=document.getElementById('gbwave');w&&w.remove();root.getAnimations().forEach(a=>{if(a.effect&&a.effect.pseudoElement==null&&a.effect.getKeyframes().some(k=>'--vr' in k))a.cancel()});root.style.removeProperty('--vr')})}
-tBtns.forEach(b=>b.onclick=()=>{const m=b.dataset.t;if(root.dataset.mode===m&&root.dataset.theme===m)return;glassSwitch(b,()=>{root.dataset.theme=m;applyMode()});try{localStorage.setItem('gb-theme',m)}catch(e){}});
+tBtns.forEach(b=>b.onclick=()=>{const m=b.dataset.t;if(root.dataset.mode===m&&root.dataset.theme===m)return;glassSwitch(b,()=>{root.dataset.theme=m;applyMode()});try{sessionStorage.setItem('gb-theme',m)}catch(e){}});
 snowB.onclick=()=>{const v=isSnow()?'0':'1';glassSwitch(snowB,()=>{root.dataset.snow=v;applyMode()});try{localStorage.setItem('gb-snow',v)}catch(e){}};
 new MutationObserver(applyMode).observe(root,{attributes:true,attributeFilter:['data-theme']});
 
@@ -1862,6 +1864,47 @@ function drawSat(dt,nA){if(SAT.t<0){SAT.wait-=dt;if(SAT.wait>0)return;const r=Ma
  const bl=(ht*1.1)%1<.12;if(bl){glow(x+W*.44,y,5,'255,90,80',A*.9);fc.globalCompositeOperation='source-over'}
  if(Math.sin(ht*.9+1)>.96){glow(x-W*.25,y,W*.35,'235,242,255',A*.5);fc.globalCompositeOperation='source-over'}
  fc.globalAlpha=1}
+/* night: a broom rider swooping past the moon (arcs, slow-in/out, follow-through, secondary motion) */
+const BRP=[[1.14,.29],[1.05,.245],[.917,.208],[.815,.228],[.715,.15],[.648,.02],[.61,-.16]];
+function crPt(k){const n=BRP.length-3,f=Math.max(0,Math.min(.9999,k))*n,i=Math.floor(f),t=f-i,[a,b,c,d]=[BRP[i],BRP[i+1],BRP[i+2],BRP[i+3]],t2=t*t,t3=t2*t;
+ const q=j=>.5*(2*b[j]+(-a[j]+c[j])*t+(2*a[j]-5*b[j]+4*c[j]-d[j])*t2+(-a[j]+3*b[j]-3*c[j]+d[j])*t3);return [q(0),q(1)]}
+const BRM={k:-1,wait:4,dur:12,rot:0,pv:null,dust:[]};window.__wr=BRM;
+function drawRider(T,lag,climb){const x=fc,w=(a,ph,sp)=>a*Math.sin(T*sp-ph);
+ x.fillStyle='#070b1c';x.strokeStyle='#070b1c';x.lineCap='round';x.lineJoin='round';
+ // bristles: fan behind the tie, each straw flutters with a travelling phase
+ x.lineWidth=1.3;for(let i=0;i<15;i++){const f=i/14,y0=4+f*3,ex=-74-6*Math.sin(f*Math.PI)+w(2,i*.8,11),ey=-8+f*28+w(1.6,i*.6,9)+lag*6;x.beginPath();x.moveTo(-40,y0);x.quadraticCurveTo(-56,y0+(ey-y0)*.4,ex,ey);x.stroke()}
+ x.beginPath();x.moveTo(-40,2);x.quadraticCurveTo(-60,-8+lag*3,-70,-6+w(1.5,0,10));x.lineTo(-74,20+w(1.5,1,9)+lag*6);x.quadraticCurveTo(-58,16,-40,9);x.closePath();x.globalAlpha*=.85;x.fill();x.globalAlpha/=.85;
+ x.lineWidth=3;x.beginPath();x.moveTo(-41,1);x.lineTo(-38,10);x.stroke();
+ // stick
+ x.lineWidth=2.6;x.beginPath();x.moveTo(-42,6);x.lineTo(54,-5);x.stroke();x.beginPath();x.arc(54,-5,1.9,0,7);x.fill();
+ // cape: four control points, wave travels from shoulder to tip (follow-through)
+ const c1=w(3,0,6.5)+lag*10,c2=w(4.5,1,6.5)+lag*14,c3=w(5.5,2,6.5)+lag*18;
+ x.beginPath();x.moveTo(2,-34);x.bezierCurveTo(-16,-38+c1,-32,-31+c2,-54,-30+c3);x.lineTo(-41,-20+c3*.8);x.lineTo(-47+w(2,2.6,6.5),-13+c3*.6);x.lineTo(-35,-14+c2*.6);x.lineTo(-38+w(1.5,2,6.5),-6+c2*.4);x.bezierCurveTo(-26,-9+c2*.3,-14,-14+c1*.3,-4,-16);x.closePath();x.fill();
+ // robe, seated on the stick; hem swings a beat behind the body
+ const sw=w(1.6,.9,2.4)+lag*4;x.beginPath();x.moveTo(-1,-34);x.quadraticCurveTo(-13,-20,-11,2);x.lineTo(-7,13+sw);x.quadraticCurveTo(4,19+sw,13,13+sw);x.lineTo(15,3);x.quadraticCurveTo(10,-5,10,-20);x.quadraticCurveTo(9,-31,4,-35);x.closePath();x.fill();
+ // dangling leg + pointed boot, overlapping action with the hem
+ const lg=w(2.2,1.4,2.4)+lag*5;x.lineWidth=4.2;x.beginPath();x.moveTo(9,9);x.quadraticCurveTo(12+lg*.4,16,14+lg,22);x.stroke();
+ x.beginPath();x.moveTo(12+lg,20);x.quadraticCurveTo(20+lg,22,23+lg,19);x.quadraticCurveTo(21+lg,25,13+lg,25);x.closePath();x.fill();
+ // arm reaching to the stick
+ x.lineWidth=4;x.beginPath();x.moveTo(5,-29);x.quadraticCurveTo(15,-22,24,-9);x.stroke();x.beginPath();x.arc(25,-8,2.6,0,7);x.fill();
+ // head + nose
+ x.beginPath();x.arc(7,-38,5.6,0,7);x.fill();x.beginPath();x.moveTo(11.5,-39);x.lineTo(16,-36.5);x.lineTo(11.8,-35.2);x.fill();
+ // hair: curly strands streaming back
+ x.lineWidth=1.6;for(let i=0;i<5;i++){const hy=-40+i*2.2,hw=w(2.4,i*.7+.5,7.5)+lag*8;x.beginPath();x.moveTo(3,hy);x.bezierCurveTo(-4,hy-2+hw*.4,-9,hy+3+hw*.7,-15-i,hy+1+hw);x.stroke()}
+ // hat: brim + cone whose tip lags (drag) and bends back
+ const tip=-6+w(1.8,2,3)-lag*10-climb*4;x.beginPath();x.ellipse(6,-43,12.5,2.6,-.12,0,7);x.fill();
+ x.beginPath();x.moveTo(0,-44);x.quadraticCurveTo(4,-55,tip+6,-62);x.quadraticCurveTo(tip+2,-64,tip-1,-61.5);x.quadraticCurveTo(tip+6,-60,9,-55);x.lineTo(13,-44);x.closePath();x.fill()}
+function drawWitch(dt,nA){if(BRM.k<0){BRM.wait-=dt;if(BRM.wait>0)return;BRM.k=0;BRM.pv=null;BRM.rot=0;BRM.dur=11+Math.random()*3}
+ const km=.36,rate=1-.42*Math.exp(-(((BRM.k-km)/.13)**2))+.35*Math.max(0,BRM.k-.62);BRM.k+=dt/BRM.dur*rate;
+ if(BRM.k>=1){BRM.k=-1;BRM.wait=35+Math.random()*30;return}
+ const [u,v]=crPt(BRM.k),[u2,v2]=crPt(BRM.k+.004),[px,py]=toS(u,v),[qx,qy]=toS(u2,v2),bob=Math.sin(ht*2.4)*CV.w*.004,x=px,y=py+bob;
+ const tgt=Math.atan2(qy-py,px-qx)*.75+.06*Math.sin(ht*2.4-.7);const prev=BRM.rot;BRM.rot+=(tgt-BRM.rot)*Math.min(1,dt*2.6);const lag=Math.max(-1,Math.min(1,(BRM.rot-prev)/Math.max(dt,.001)*.6)),climb=Math.max(0,-(qy-py)/Math.max(1,Math.abs(qx-px))-.3);
+ const sc=CV.w*.072/130,A=nA*Math.min(1,(1.1-u)/.05+.2);if(A<=0)return;
+ fc.save();fc.globalAlpha=Math.min(1,A);fc.translate(x,y);fc.scale(-sc,sc);fc.rotate(BRM.rot);fc.shadowColor='rgba(255,232,175,.45)';fc.shadowBlur=7;drawRider(ht,lag,climb);
+ const m=fc.getTransform();fc.restore();
+ // magic dust from the bristles, drifts down and fades
+ if(Math.random()<dt*40){const pt=m.transformPoint(new DOMPoint(-70,6+Math.random()*12));BRM.dust.push({x:pt.x/DPR,y:pt.y/DPR,vx:(Math.random()-.5)*14,vy:6+Math.random()*10,l:0,L:.9+Math.random()*.8})}
+ for(let i=BRM.dust.length-1;i>=0;i--){const d=BRM.dust[i];d.l+=dt;d.x+=d.vx*dt;d.y+=d.vy*dt;if(d.l>d.L){BRM.dust.splice(i,1);continue}const a=nA*(1-d.l/d.L);glow(d.x,d.y,4,'255,220,140',a*.8);fc.globalCompositeOperation='source-over'}}
 function drawSky(dt,nA,dA){
  if(dA>.02){const [sx,sy]=toS(.925,.265),R=Math.min(HW,HH)*.8;
   glow(sx,sy,R*.5,'255,226,160',dA*(.1+.03*Math.sin(ht*.7)));
@@ -1882,7 +1925,7 @@ function drawSky(dt,nA,dA){
    glow(m.x,m.y,16,'255,240,200',a);glow(m.x,m.y,5,'255,255,255',a);fc.globalCompositeOperation='source-over'}
   if(m.l>m.L)MET.splice(i,1)}
  drawSat(dt,nA);
- const [mx,my]=toS(.917,.215),mr=CV.w*.022,pul=1+.08*Math.sin(ht*.8);glow(mx,my,mr*6*pul,'250,236,190',nA*.18);glow(mx,my,mr*2.2*pul,'255,244,210',nA*.22);fc.globalCompositeOperation='source-over'}
+ const [mx,my]=toS(.917,.215),mr=CV.w*.022,pul=1+.08*Math.sin(ht*.8);glow(mx,my,mr*6*pul,'250,236,190',nA*.18);glow(mx,my,mr*2.2*pul,'255,244,210',nA*.22);fc.globalCompositeOperation='source-over';drawWitch(dt,nA)}
 function heroStep(dt){ht+=dt;const night=isNight();mixN+=((night?1:0)-mixN)*Math.min(1,dt*2.5);mixS+=((isSnow()?1:0)-mixS)*Math.min(1,dt*2.5);gust=.5+.5*Math.sin(ht*.31)*Math.sin(ht*.13+1);shake=Math.max(0,shake-dt*.9);
  if(gl&&texOK){gl.uniform1f(U.uT,ht);gl.uniform1f(U.uM,mixN);gl.uniform1f(U.uS,mixS);gl.uniform1f(U.uA,.6+.8*gust+shake);gl.uniform4f(U.uC,CV.ox*DPR,CV.oy*DPR,CV.w*DPR,CV.h*DPR);gl.uniform2f(U.uR,glc.width,glc.height);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
  fc.clearRect(0,0,HW,HH);const nA=mixN,dA=1-mixN;
