@@ -629,14 +629,14 @@ nav .logo{white-space:nowrap}
 .go{display:inline-flex;align-items:center;gap:4px;font-weight:600;color:var(--fg)}.go svg{width:15px;height:15px}
 .gcb:hover .go{color:var(--acc)}
 /* feature card: wide, picture beside the text */
-.gcb.feat{grid-column:span 2;flex-direction:row}
-.gcb.feat .gwin{flex:0 0 52%;display:flex;flex-direction:column;padding:14px 0 14px 14px}
+.gcb.feat{grid-column:1/-1;flex-direction:row}
+.gcb.feat .gwin{flex:0 0 42%;display:flex;flex-direction:column;padding:14px 0 14px 14px}
 .gcb.feat .gwin .dots{border-radius:8px 0 0 0}
-.gcb.feat .gwin svg{flex:1;aspect-ratio:auto;min-height:200px;border-radius:0 0 0 8px}
-.gcb.feat .gbody{padding:20px 22px}.gcb.feat .gbody b{font-size:26px}.gcb.feat .gd{font-size:15px}
+.gcb.feat .gwin svg{flex:1;aspect-ratio:auto;min-height:200px;max-height:270px;border-radius:0 0 0 8px}
+.gcb.feat .gbody{padding:24px 28px}.gcb.feat .gd{max-width:56ch}.gcb.feat .gbody b{font-size:26px}.gcb.feat .gd{font-size:15px}
 .ghmore[hidden]{display:none}.ghmore{display:block;margin:18px auto 0;min-height:44px;padding:0 20px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--fg);font-weight:600;cursor:pointer}
 .ghmore:hover{border-color:var(--acc)}
-@media(max-width:1000px){.ghb{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1000px){.ghb{grid-template-columns:repeat(2,minmax(0,1fr))}.gcb.feat{grid-column:auto;flex-direction:column}.gcb.feat .gwin{flex:none;padding:10px 12px 0}.gcb.feat .gwin .dots{border-radius:8px 8px 0 0}.gcb.feat .gwin svg{aspect-ratio:16/8;min-height:0;border-radius:0}.gcb.feat .gbody{padding:14px 16px 16px}.gcb.feat .gbody b{font-size:20px}.gcb.feat .gd{font-size:14px}}
 @media(max-width:640px){.ghb{grid-template-columns:1fr}.gcb.feat{grid-column:auto;flex-direction:column}.gcb.feat .gwin{flex:none;padding:10px 12px 0}.gcb.feat .gwin .dots{border-radius:8px 8px 0 0}.gcb.feat .gwin svg{aspect-ratio:16/8;min-height:0;border-radius:0}.gcb.feat .gbody{padding:14px 16px 16px}.gcb.feat .gbody b{font-size:20px}}
 </style>
 <script>try{const m=localStorage.getItem('gb-theme');if(m){document.documentElement.dataset.theme=m;document.documentElement.dataset.mode=m}const sn=localStorage.getItem('gb-snow');if(sn)document.documentElement.dataset.snow=sn}catch(e){}</script>
@@ -1222,9 +1222,7 @@ let lastSY=scrollY;
  {n:'India Through Time',repo:'India-Pre-Post-Independence',lang:'HTML',lc:'#e34c26',up:'2026-12-02',kind:'map',c:['#b8541e','#ffd08a'],
   d:'An interactive map of India from 1600 to 2026. Drag the timeline to watch empires, provinces and states redraw; tap any area for its story.',tags:['Data story','Maps','Timeline']},
  {n:'Stickman vs Figma',repo:'stickman-vs-figma',lang:'HTML',lc:'#e34c26',up:'2026-12-04',kind:'game',c:['#1c1c28','#ff5f57'],
-  d:'A browser game where a stick figure with a jetpack wrecks a Figma file made of breakable panels, while rogue cursors and comment pins fight back.',tags:['Game','Canvas','Synth audio']},
- {n:'Portfolio',repo:'portfolio',lang:'HTML',lc:'#e34c26',up:'2026-12-15',kind:'site',c:['#2f5d34','#cfe5a8'],
-  d:'This website: painted day, night and snow scenes, a page-turning sketchbook, hanging ID cards and a cork board, all hand-built.',tags:['WebGL','Motion','Personal site']}];
+  d:'A browser game where a stick figure with a jetpack wrecks a Figma file made of breakable panels, while rogue cursors and comment pins fight back.',tags:['Game','Canvas','Synth audio']}];
  const url=p=>`https://github.com/giribenna/${p.repo}`;
  const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
  const upd=s=>{const [y,m,d]=s.split('-').map(Number);return `Updated ${d} ${M[m-1]} ${y}`};
