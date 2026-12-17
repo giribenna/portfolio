@@ -496,17 +496,16 @@ nav .logo{white-space:nowrap}
 .bctl span{font:600 22px "Caveat",cursive;min-width:80px;text-align:center}
 .bhint{text-align:center;margin:10px 0 0;font-size:13px;color:var(--mute)}
 .bdeco{position:absolute;pointer-events:none;z-index:6}
-.pencil{right:-10px;bottom:-6px;width:min(260px,26%);transform:rotate(-18deg)}
 .bleaf{width:42px;color:light-dark(#8fae4a,#4f7a63)}
 .book.one .pg.pl{width:100%;border-radius:6px}.book.one .pr{display:none}.book.one::after{display:none}
 .book.one{width:100%;aspect-ratio:auto;min-height:0;height:clamp(640px,150vw,860px)}
 .book.one .sk{max-height:34%}
-@media (max-width:719px){.btabs{display:none}.pencil{display:none}.bwrap{padding-bottom:10px}.book::before{inset:-8px -8px -12px -8px}}
+@media (max-width:719px){.btabs{display:none}.bwrap{padding-bottom:10px}.book::before{inset:-8px -8px -12px -8px}}
 .book.dragging{cursor:grabbing}
 
 @media (max-width:999px){.btabs{display:none}}
 #work .bhint{text-align:center;max-width:none}
-.pencil{bottom:64px}
+
 
 .hscene .hx,.scene .fx-ext{display:none}
 .hscene.wide .hx,.scene.wide .fx-ext{display:block;object-fit:cover;filter:blur(36px) saturate(.9);transform:scale(1.15)}
@@ -719,7 +718,6 @@ nav .logo{white-space:nowrap}
     <div class="pg pl" id="pgL"></div><div class="pg pr" id="pgR"></div>
     <div class="btabs" id="btabs"></div>
    </div>
-   <svg class="bdeco pencil" viewBox="0 0 260 30" aria-hidden="true"><rect x="30" y="6" width="190" height="18" rx="3" style="fill:light-dark(#e9b949,#c89b38)"/><rect x="30" y="6" width="190" height="6" fill="rgba(255,255,255,.25)"/><rect x="214" y="6" width="26" height="18" fill="#b9b9b0"/><rect x="238" y="6" width="18" height="18" rx="4" fill="#e58a8a"/><path d="M30 6 L4 15 L30 24 Z" fill="#e8cfa2"/><path d="M12 12 L4 15 L12 18 Z" fill="#3a3a33"/></svg>
    <svg class="bdeco bleaf" style="left:-14px;top:-26px;transform:rotate(-30deg)" viewBox="0 0 40 24" aria-hidden="true"><path d="M2 12 C10 0 30 0 38 12 C30 24 10 24 2 12Z" fill="currentColor"/><path d="M2 12 L36 12" stroke="rgba(0,0,0,.25)" fill="none"/></svg>
    <svg class="bdeco bleaf" style="right:18%;top:-30px;transform:rotate(24deg);width:32px" viewBox="0 0 40 24" aria-hidden="true"><path d="M2 12 C10 0 30 0 38 12 C30 24 10 24 2 12Z" fill="currentColor"/><path d="M2 12 L36 12" stroke="rgba(0,0,0,.25)" fill="none"/></svg>
    <div class="bctl"><button id="bprev" aria-label="Previous page">←</button><span id="bnum" aria-live="polite">01 / 06</span><button id="bnext" aria-label="Next page">→</button></div>
@@ -1808,6 +1806,17 @@ const RAYS=[];function sunRays(k){if(RAYS[k])return RAYS[k];const c=document.cre
   const g=x.createRadialGradient(0,0,N*.03,0,0,L);g.addColorStop(0,'rgba(255,250,225,.85)');g.addColorStop(.35,'rgba(255,232,170,.45)');g.addColorStop(1,'rgba(255,220,150,0)');
   x.fillStyle=g;x.beginPath();x.moveTo(0,0);x.lineTo(Math.cos(a-w)*L,Math.sin(a-w)*L);x.lineTo(Math.cos(a+w)*L,Math.sin(a+w)*L);x.closePath();x.fill()}
  RAYS[k]=c;return c}
+/* day: soft painted clouds drifting slowly across the sky */
+const CLS=[];function cloudSprite(k){if(CLS[k])return CLS[k];let sd=k*977+31;const r=()=>(sd=(sd*16807)%2147483647)/2147483647;
+ const W=640,H=230,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');const base=H*.78,n=k%2?16:24;
+ for(let i=0;i<n;i++){const t=i/(n-1),cx=W*(.12+.76*t)+(r()-.5)*30,hump=Math.sin(Math.PI*t)*(.55+.45*r()),rad=H*(.13+.3*hump)*(k%2?.75:1),cy=base-rad*.55-hump*H*.18;
+  const g=x.createRadialGradient(cx,cy,0,cx,cy,rad);g.addColorStop(0,'rgba(255,255,255,.95)');g.addColorStop(.55,'rgba(255,255,255,.7)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.beginPath();x.arc(cx,cy,rad,0,7);x.fill()}
+ for(let i=0;i<10;i++){const cx=W*(.05+.9*r()),cy=base-4+r()*10,rx=W*(.08+.1*r());const g=x.createRadialGradient(cx,cy,0,cx,cy,rx);g.addColorStop(0,'rgba(255,255,255,.55)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.beginPath();x.ellipse(cx,cy,rx,rx*.18,0,0,7);x.fill()}
+ x.globalCompositeOperation='source-atop';const sh=x.createLinearGradient(0,H*.2,0,H);sh.addColorStop(0,'rgba(255,250,240,0)');sh.addColorStop(.6,'rgba(250,214,196,.35)');sh.addColorStop(1,'rgba(205,190,215,.55)');x.fillStyle=sh;x.fillRect(0,0,W,H);
+ return CLS[k]=c}
+const CLOUDS=[{u:.6,v:.1,s:.15,sp:.0042,k:0},{u:.86,v:.05,s:.1,sp:.0058,k:1},{u:1.02,v:.17,s:.13,sp:.0034,k:2},{u:.5,v:.27,s:.09,sp:.0065,k:3},{u:.74,v:.33,s:.11,sp:.0048,k:4}];
+function drawClouds(dt,dA){const a0=dA*(1-.45*mixS);for(const c of CLOUDS){c.u+=c.sp*dt;const ed=c.v<.22?.5:.38;if(c.u>1.18)c.u=ed-.04;const [x,y]=toS(c.u,c.v),w=CV.w*c.s,h=w*230/640,e=Math.min(1,(c.u-ed)/.1,(1.18-c.u)/.12);if(e<=0)continue;
+ fc.globalAlpha=a0*.75*e;fc.drawImage(cloudSprite(c.k),x-w/2,y-h/2,w,h)}fc.globalAlpha=1}
 function drawSky(dt,nA,dA){
  if(dA>.02){const [sx,sy]=toS(.925,.265),R=Math.min(HW,HH)*.8;
   glow(sx,sy,R*.5,'255,226,160',dA*(.1+.03*Math.sin(ht*.7)));
@@ -1815,8 +1824,7 @@ function drawSky(dt,nA,dA){
   fc.rotate(ht*.035);fc.globalAlpha=dA*(.5+.1*Math.sin(ht*.45));fc.drawImage(sunRays(0),-S/2,-S/2,S,S);
   fc.rotate(-ht*.058+.4);fc.globalAlpha=dA*(.32+.08*Math.sin(ht*.33+1));fc.drawImage(sunRays(1),-S*.42,-S*.42,S*.84,S*.84);
   fc.restore();fc.globalAlpha=1;
-
-  fc.globalCompositeOperation='source-over'}
+  fc.globalCompositeOperation='source-over';drawClouds(dt,dA)}
  if(nA<.02)return;
  for(const s of STARS){const [x,y]=toS(s.x,s.y);if(inWords(x,y,10))continue;const tw=.35+.65*Math.abs(Math.sin(ht*(s.big?.7:1.1)+s.p));
   if(s.big){glow(x,y,10+s.s*4,'210,225,255',nA*.35*tw);fc.globalCompositeOperation='source-over';fc.strokeStyle=`rgba(235,240,255,${Math.max(0,Math.min(1,nA*.55*tw)).toFixed(3)})`;fc.lineWidth=.8;fc.beginPath();fc.moveTo(x-7*tw,y);fc.lineTo(x+7*tw,y);fc.moveTo(x,y-7*tw);fc.lineTo(x,y+7*tw);fc.stroke()}
