@@ -587,6 +587,18 @@ nav .logo{white-space:nowrap}
 .rbv{grid-column:2;font-size:13px;color:var(--mute)}
 .rline{margin:22px 0 12px;padding:24px;border-radius:16px;background:var(--acc);color:var(--acc-ink);font:500 clamp(18px,2vw,24px)/1.45 'Poppins',system-ui,sans-serif}
 .rline span{display:block;font:600 12.5px Inter,system-ui,sans-serif;opacity:.75;margin-bottom:8px}
+
+/* case study pages use the calm paper palette of Girish's PDF in every theme */
+.dsheet.pdf{color-scheme:light;--card:#faf8f4;--bg:#faf8f4;--bg2:#f1ede5;--bg3:#e8e4dc;--fg:#15181d;--mute:#5b6068;--line:#e3ded4;--acc:#d9572d;--acc-ink:#fff;background:#faf8f4;color:#15181d}
+.dsheet.pdf .rkpi b,.dsheet.pdf .rbig b{color:#15181d}
+.dsheet.pdf .dhero p{font:400 clamp(16px,1.5vw,19px)/1.6 'Poppins',system-ui,sans-serif}
+.dsheet.pdf .rcard.hl,.dsheet.pdf .rline{background:#15181d;color:#faf8f4}
+.dsheet.pdf .rcard.hl h5,.dsheet.pdf .rcard.hl p{color:#faf8f4!important}
+.dsheet.pdf .rbt i{background:#15181d}
+.dsheet.pdf .rside,.dsheet.pdf .rres,.dsheet.pdf .rkpi div,.dsheet.pdf .r5 li,.dsheet.pdf .rmods li:not(.off),.dsheet.pdf .rcard:not(.hl){background:#fff;box-shadow:0 0 0 1px #ebe6dc}
+.dsheet.pdf .rres li i{background:#f1ede5}
+.dsheet.pdf .rtags span{background:#fff;box-shadow:0 0 0 1px #e3ded4}
+.dsheet.pdf .rzoom{border-color:#e3ded4}
 #zoomv{position:fixed;inset:0;z-index:80;background:rgba(6,10,20,.86);display:grid;place-items:center;padding:clamp(10px,3vw,40px);cursor:zoom-out;animation:mpop .3s var(--ss)}
 #zoomv[hidden]{display:none}#zoomv img{max-width:100%;max-height:100%;border-radius:10px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
 @media(max-width:900px){.rhero,.r2,.r2.even,.rband{grid-template-columns:1fr}.rph{grid-template-columns:repeat(2,minmax(0,1fr))}.rmods{grid-template-columns:repeat(2,minmax(0,1fr))}.rsw{grid-template-columns:repeat(3,minmax(0,1fr))}.rbars>div{grid-template-columns:1fr}.rbv{grid-column:1}}
@@ -1103,7 +1115,7 @@ function docHTML(i){const c=C[i],f=F[c.f];if(c.rich)return richHTML(i);
   <section class="dsec" id="s1" style="padding-top:0;border-top:0"><h4>The challenge</h4><p>${esc(c.ch)}</p></section>
   <section class="dsec" id="s2"><h4>Approach</h4><ol class="steps">${c.st.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></section>
   <section class="dsec" id="s3"><h4>Outcome</h4><div class="wins">${c.out.map(x=>`<div>${esc(x)}</div>`).join('')}</div></section></div></div>`].join('')}
-function fillDoc(i){dcur=i;din.innerHTML=docHTML(i);[...din.children].forEach((n,j)=>n.style.setProperty('--j',j))}
+function fillDoc(i){dcur=i;dsh.classList.add('pdf');din.innerHTML=docHTML(i);[...din.children].forEach((n,j)=>n.style.setProperty('--j',j))}
 function openDoc(i,from,rect){dorigin=from;fillDoc(i);doc.hidden=false;document.body.style.overflow='hidden';dsh.scrollTop=0;doc.classList.remove('show');
  if(reduce){doc.classList.add('show');din.querySelector('[data-d=cx]').focus();return}
  if(rect){const W=innerWidth,H=innerHeight;dsh.animate([{clipPath:`inset(${rect.top}px ${W-rect.right}px ${H-rect.bottom}px ${rect.left}px round 16px)`},{clipPath:'inset(0px 0px 0px 0px round 0px)'}],{duration:SSD+160,easing:'cubic-bezier(.7,0,.2,1)'})}
