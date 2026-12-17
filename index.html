@@ -598,6 +598,12 @@ nav .logo{white-space:nowrap}
 
 
 /* generic case study blocks (csHTML) */
+.rh-b{display:grid;gap:14px}.rh-b .r5{margin:0}
+.rsrcs{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding-bottom:30px}
+.rsrcs div{padding:16px;border-radius:14px;background:var(--fg);color:var(--bg)}.rsrcs b{display:block;font:800 22px/1.1 var(--disp);font-stretch:76%;text-transform:uppercase;margin-bottom:6px}.rsrcs span{font-size:13px;opacity:.8}
+.rsrcs div:nth-child(2){transform:translateY(10px) rotate(1.2deg)}.rsrcs div:nth-child(3){transform:rotate(-1.4deg)}
+.rsrcs em{position:absolute;left:50%;bottom:0;transform:translateX(-50%) rotate(-3deg);font:600 20px Caveat,cursive;color:var(--acc)}
+
 .r2.one{grid-template-columns:1fr}
 .rimgs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;align-items:start}
 .rimgs.two .rzoom{background:#000}.rimgs.two .rzoom img{max-height:320px;object-fit:contain}
@@ -868,11 +874,11 @@ const C=[
   ch:'New joiners chased HR and dug through emails to find out what to do next, with no clear picture of their progress.',
   st:['Researched preboarding versus onboarding needs','Built personas and a user journey','Sketched low-fidelity wireframes','Refined into a high-fidelity dashboard'],
   out:['One place for every onboarding task','Clear progress for new hires and HR','Less back-and-forth email']},
- {f:2,t:'Enterprise design system',y:'WSA',role:'Senior UX/UI designer',team:'Design system team',dur:'Current',kind:'a11y',
-  sum:'Current work on an enterprise-level design system: tokens, components, documentation and the governance that keeps product teams aligned.',
-  ch:'Details to be added once they can be shared.',
-  st:['Audit existing patterns','Define tokens and component APIs','Document usage and accessibility','Support adoption across teams'],
-  out:['Case study in progress']}
+ {f:2,t:'Design system governance',y:'Enterprise product org',role:'Senior UX/UI designer',team:'Design system team',dur:'Oct 2026 · In progress',kind:'a11y',rich:'dsg',
+  sum:'A component library documented in Figma, Storybook and Zeroheight had drifted apart. I audited the gap and rebuilt the documentation so it stops reopening.',
+  ch:'Designers, engineers and readers each trusted a different source, and the three no longer agreed as a stable release approached.',
+  st:['Ran a three-way audit with a second designer, one row per divergence','Turned the audit into a spec for what a component page should contain','Built the new documentation once, on the button, for approval','Proposed a token pipeline from Figma that raises pull requests'],
+  out:['Audit complete and shared for review','Button documentation page built as the template','Work in progress, so no outcome numbers yet']}
 ];
 const XP=[
  {co:'WSA',lg:'wsa',bc:'#7b2ff7',yr:2026,sub:'Wonderful Sound for All',role:'Senior Experience Designer',now:1,pts:['Senior Experience Designer at WS Audiology, which makes hearing aids and hearing health services used in 130 countries','Working on systems design and user interface prototyping for an enterprise design system']},
@@ -1365,6 +1371,65 @@ fmlm:{img:'cs/fmlm/',
   ['line','The lesson I took','Reframing the brief was worth more than any screen I drew. It arrived as “help drivers earn more” and the useful version was “find the demand they’re already driving past”.']]]
  ]},
 
+dsg:{img:'',
+ kick:'Design system governance',
+ title:'When the design system disagrees with itself',
+ lede:'A component library documented in three places had drifted apart. Auditing the gap, then rebuilding the documentation so it stops reopening.',
+ tags:['Design system audit','Documentation','Design tokens','Governance'],
+ meta:[['Client','Enterprise product org','Anonymised'],['Timeline','Oct 2026 – present','In progress'],['My role','Senior UX/UI Designer','Audit → documentation']],
+ heroB:[['srcs',[['Figma','The library designers draw'],['Storybook','The components engineers ship'],['Zeroheight','The site everyone reads']]],['nums',[['Broken links','References that no longer resolve.'],['Missing sections','Content present in one source and absent in another.'],['Mismatched measurements','Values that are wrong for the context they’re used in.']]]],
+ foot:'Design System Governance · client, colleagues and internal tooling anonymised. This project is active, so it is written as work in progress rather than as a result.',
+ secs:[
+ ['glance','At a glance','01 · At a glance','A design system is only as good as its weakest source of truth',[
+  ['two',[['p','The same component existed in three places: the Figma library, the built components in Storybook, and the public documentation site. Recent improvements had landed in some and not others, so the three no longer agreed.','That is an ordinary failure mode and a corrosive one. A designer specifies from Figma, an engineer builds from Storybook, and a reader checks the documentation site, and all three can be acting correctly while producing three different buttons. With a stable release approaching, the gap had to be measured before it could be closed.'],
+   ['move','What I’m doing about it','Audit all three sources against each other, then rebuild the documentation structure one component at a time, starting with the button as the template.']],
+   [['My role','Senior UX/UI Designer on the design system team. I ran the three-way audit with a second designer and designed the new documentation structure.'],['Who else','A design system lead who approves structural changes, a design manager who reviews documentation, and the engineers who consume the tokens and components.'],['Status','Audit complete and documented. The button documentation page is built and awaiting approval before the pattern rolls out to the remaining components.'],['What this page does not claim','No outcome metrics. The work is mid-flight and several decisions are still open. Where something is unresolved, this case study says so.']]],
+  ['dark','Why a senior designer owns this rather than a writer','The audit is not a proofreading pass. Deciding that a measurement “does not match the context” requires knowing which of the three sources should win, and that is a design judgement about intent, not a diff. The same applies to deciding what a documentation page should contain at all.']]],
+ ['problem','The problem','02 · The problem','Three sources of truth, kept in step by nothing',[
+  ['two',[['p','Each of the three has a legitimate claim to be authoritative, and each serves a different reader. Nothing in the workflow forced them to agree.'],
+   ['table',['Source','What it is for'],[['Figma library','What designers pull components from when they compose a screen. Changes here are immediate and invisible to everyone outside the file.'],['Storybook','The components as actually built. Closest to what a user receives, and the natural home for the new documentation sections.'],['Zeroheight','The public documentation site. The one most people will open once the stable release ships, and the furthest from where the work happens.']]],
+   ['move','The trigger','A stable release was approaching. Improvements had landed unevenly across the three, so a discrepancy that had been tolerable internally was about to become the first thing an external reader saw.']],
+   [['The question the audit had to answer','Not “are these different?” (they obviously were) but where, how badly, and which one is right. Without that, any fix is guesswork and the drift returns on the next release.'],['A deliberate difference, not a bug','Storybook and the documentation site are not meant to be identical. They serve different readers at different depths. The goal was never to make three copies of one page.'],['Which makes it harder','If the three were meant to be identical, this would be a sync problem with an engineering fix. Because they are not, somebody has to decide for every section which source owns it. That is the actual work.']]]]],
+ ['work','The work','03 · The work','Four workstreams running at once',[
+  ['p','Design system work is rarely one project. These four are live simultaneously. The audit and the documentation are the subject of this case study; the other two set the constraints.'],
+  ['nums',[['Design system audit','Live, and the focus here. Compare Figma, Storybook and the documentation site component by component, and record every divergence in a form the team can work through.'],['Documentation structure','Live, and the focus here. Decide what a component page should contain, build it once on the button, and roll it out once approved.'],['Degraded experience patterns','Research in progress. What the system should do when something fails: patterns the library does not yet cover.'],['Offline','Research in progress. What the product does with no connection at all. It shares most of its reasoning with degraded experience but has its own patterns.']]],
+  ['move','Why these four sit together','The first two are about the system describing itself accurately. The second two are about the system behaving well when conditions are bad. Both are governance problems: the cases nobody owns until someone writes them down, and where a design system quietly stops being trusted.']]],
+ ['method','The audit','04 · The audit, method','Compare everything against everything, and write it down',[
+  ['two',[['p','With a second designer, I worked through the three sources side by side rather than checking each against an assumed master. A three-way comparison is slower, but it is the only way to catch the case where the two you trust are both wrong.','Every divergence went into a single shared sheet, so the output is a worklist rather than an opinion: something the team can assign, argue with, and close.'],
+   ['feat',[['Broken links','References that no longer resolve: the cheapest damage to fix and the fastest to destroy confidence in a documentation site.'],['Missing sections','Content present in one source and absent in another. These are the gaps that send a reader to ask a person instead.'],['Measurements that don’t match the context','Values that are internally consistent but wrong for where they are used: the category that needs design judgement rather than a diff.']]]],
+   [['Why a spreadsheet and not a document','A prose write-up gets read once. A sheet with a row per divergence can be filtered, assigned and burnt down, and it survives the handover to people who were not in the audit.'],['Why two people, not one','Two designers disagree about what counts as a divergence, and the disagreements are the valuable part. They are where the implicit rules of the system get stated out loud for the first time.'],['The limit of the method','A manual comparison does not scale or stay current. It establishes the baseline; keeping it true needs tooling, which is why the token pipeline matters.']]]]],
+ ['output','Audit output','05 · The audit, output','What came out of it',[
+  ['p','The sheet captures broken links, missing sections, and mismatched measurements across all three sources, for every component reviewed.'],
+  ['band',['The finding that mattered most','Not any single divergence, but the realisation that the documentation site needed its content substantially redone rather than patched. Past a threshold, correcting gaps one at a time costs more than rebuilding to a structure that prevents them.'],['Which turned the audit into a design brief','The audit was commissioned as a measurement exercise. Its real output was a specification for what a component page should contain.']],
+  ['move','Shared, not filed','The audit and the documentation links went to the design manager for review of the structure. An audit nobody is asked to respond to is an audit that changes nothing.']]],
+ ['docs','Documentation','06 · Rebuilding the documentation','One component first, as the template for every other',[
+  ['two',[['p','Rather than redesign the documentation for forty components and discover the structure was wrong, I built the new sections and layout once, on the button, and put it up for approval before touching anything else.'],
+   ['cards',[['Approval before rollout, deliberately','The structure goes to the remaining components only once the lead approves the button page. Rolling out an unapproved structure across a library is how you do the work twice.'],['Working safely in a live library','A hidden duplicate of the button was used while the new documentation was built, so nothing in the live library moved under anyone’s feet.'],['Storybook as the source','The new sections are authored against Storybook, since it reflects what is built, while preserving the intended difference from the public site.']]]],
+   [['Why the button','It has the most variants, the most consumers and the most existing documentation. A structure that survives the button will survive anything simpler, and problems show up immediately rather than three components later.']]]]],
+ ['library','Library and migration','07 · Library and migration work','Templates and a typography migration',[
+  ['cards',[['Figma templates','A templates file so that new work starts from the system rather than arriving at it. Design complete; once reviewed, the whole file publishes as a library.'],['Typography and icon migration','Moving typography and icons onto the current system, raised as a pull request with a visual-regression build for the lead to check before merge.']]],
+  ['two',[['cards',[['Why this is a design task','Every place the old values don’t map cleanly onto the new scale is a place the scale is missing a step, or the usage was wrong. Both need a designer to decide, not a find-and-replace.'],['Why templates are governance','Adherence is far more about what is easy at the start of a file than what is enforced at the end of one. A good template prevents the divergence an audit would otherwise catch.']]]],
+   [['Review as the unit of progress','Nearly every item is gated on someone else’s review: the templates, the button page, the migration. That is correct for a shared system. Sequencing work so reviews can run in parallel matters more than working faster.']]]]],
+ ['skeleton','An open decision','08 · An open decision','Skeleton: a component, or a state?',[
+  ['p','Loading placeholders need to exist in the system. There are two ways to add them, they are not equivalent, and the choice is not finally mine: it depends on how engineers prefer to consume it. It is unresolved, and included because the reasoning is the interesting part.'],
+  ['cards',[['Option 01 · A standalone component','A simple component applied to a single shape, using the semantic radius tokens. For: one thing to maintain, trivially composable, inherits radius decisions. Against: the loading state of a card is not the shape of a card, so people rebuild layouts by hand, inconsistently.'],['Option 02 · A state on existing components','Every component knows how to render its own skeleton. For: loading appearance is correct by construction and stays correct. Against: a change to every component, and a rendering concern in components that otherwise don’t have one.']]],
+  ['band',['Why it is still open','The cost lands on engineering, not design, so both approaches are being discussed with development before either is built. Choosing quickly would have been easy and worse.'],['Why an unresolved decision is in a case study','The reasoning before a choice is the part that transfers. In a design system, a choice made for the wrong reason stays expensive for years.']]]],
+ ['tokens','Tokens','09 · Tokens','Moving the tokens off a plugin without changing their output',[
+  ['two',[['p','Design tokens were managed through Token Studio. The goal is to move away from it while preserving the existing token JSON output exactly, so nothing downstream has to change while the thing producing it does.'],
+   ['feat',[['Manually triggered','A pipeline a person runs, so a person decides when tokens move rather than a file save doing it.'],['Fetched from Figma','It reads the token variables directly from Figma, where designers already change them.'],['Same JSON out','It converts them into the same token JSON files the system already consumes.'],['A pull request','Every token change arrives as a reviewable diff rather than a silent update.']]],
+   ['p','Not yet implemented: the approach needed agreement with the design system lead before any of it was built.']],
+   [['Why the pull request is the point','A token is a value hundreds of screens depend on. Making a change arrive as a diff turns the most dangerous edit in the system into the most visible one.'],['Preserving the output is the hard constraint','It would be easier to design a better token format while replacing the tooling. Refusing to is what makes the migration shippable.'],['How this connects to the audit','A pipeline that derives tokens from a single origin is the structural fix for a whole category of findings. Drift stops being something to catch and becomes something that cannot happen.']]]]],
+ ['degraded','Degraded experience','10 · Degraded experience patterns','Designing for the system working badly, not for it failing',[
+  ['quote','“A degraded experience is not about preventing failures. It’s about reducing the impact of failures while keeping the primary experience available.”','The framing this workstream starts from'],
+  ['two',[['p','Most component libraries cover the happy path and an error state, and nothing in between. The interesting case is where part of the page cannot load and the rest still can.'],
+   ['band',['Not','“How do I show the error?”'],['Instead','“Can the user still achieve their main goal?”']],
+   ['move','The fourth state','Libraries usually ship default, loading and error. Degraded is the fourth: the component works, but with less than it needs. It decides whether a bad day looks broken or merely reduced.']],
+   [['Why the order of those questions decides the design','Starting from the error produces a component that announces a failure. Starting from the goal produces a page that still works, with one part diminished. That is a pattern decision, which is why it belongs in the system.'],['Where this sits','Alongside the offline workstream, which asks the same question with no connection at all.'],['Status','Research stage. The framing is settled; the patterns are not yet drafted.']]]]],
+ ['stands','Where it stands','11 · Where it stands','What is done, and what isn’t',[
+  ['lists',[['Done',['Three-way audit of Figma, Storybook and the documentation site, every divergence in a shared sheet','New documentation sections and layout built on the button','Figma templates file ready to publish as a library','Typography and icon migration raised for review']],['Not done',['Documentation rollout beyond the button (gated on approval)','The skeleton decision (gated on an engineering conversation)','The token pipeline (proposed, not built)','Degraded experience and offline patterns (framed, not drafted)']]]],
+  ['cards',[['Audit before the release is in sight','The drift became urgent only because an external audience was about to see it. A standing quarterly comparison would have caught each finding while it was a single row rather than a rebuild.'],['Automate the comparison','I’ve been evaluating agent tooling that audits a design against its system without changing anything, and tooling that generates usage documentation. Neither replaces the judgement calls, but they would make the mechanical two-thirds repeatable.'],['And no outcome numbers','The release this work feeds into has not shipped. Any figure quoted here would be invented, so there isn’t one.']]],
+  ['line','The lesson','A design system fails quietly. Nobody files a ticket saying the documentation disagrees with the library; they just stop trusting it and ask a person instead. Governance is the product, not an overhead on it.']]]
+ ]},
 nho:{img:'cs/new-hire/',
  kick:'Design assessment · web app',
  title:'Your first week, without the email thread',
@@ -1446,12 +1511,13 @@ function csHTML(i,R){const c=C[i],f=F[c.f],e=esc;
   case 'line':return `<blockquote class="rline"><span>${e(b[1])}</span>${e(b[2])}</blockquote>`;
   case 'lists':return `<div class="r3">${b[1].map(l=>`<div class="rcard"><h5>${e(l[0])}</h5><ul class="rul">${l[1].map(x=>`<li>${e(x)}</li>`).join('')}</ul></div>`).join('')}</div>`;
   case 'chips':return `<h5 class="rsh">${e(b[2]||'')}</h5><div class="rtags rchips">${b[1].map(x=>`<span>${e(x)}</span>`).join('')}</div>`;
+  case 'srcs':return `<div class="rsrcs">${b[1].map(x=>`<div><b>${e(x[0])}</b><span>${e(x[1])}</span></div>`).join('')}<em>disagree</em></div>`;
   case 'steps':return `<ol class="rsteps">${b[1].map((x,k)=>`<li><b>${String(k+1).padStart(2,'0')}</b><span>${e(x)}</span></li>`).join('')}</ol>`;
   case 'persona':return `<div class="rpersona"><div><span class="rk">Primary persona</span><h5 class="rmh">${e(b[1])}</h5><p>${e(b[2])}</p></div><dl class="rdl">${b[3].map(r=>`<div><dt>${e(r[0])}</dt><dd>${e(r[1])}</dd></div>`).join('')}</dl></div>`;
   case 'screens':return `<div class="rscreens">${b[1].map(s=>`<article class="rscr">${ph(s[0],s[1])}<div><h5>${e(s[1])}</h5><p>${e(s[2])}</p></div></article>`).join('')}</div>`;
   case 'iter':return `<article class="rmod"><span class="rnum">${e(b[2])}</span><h5 class="rmh">${e(b[3])}</h5>${im(b[1],b[3]+': before and after.')}<div class="r2"><div>${b[4].map(x=>`<h5>${e(x[0])}</h5><p>${e(x[1])}</p>`).join('')}</div><aside class="rres"><h5>${e(b[5][0])}</h5><p>${e(b[5][1])}</p></aside></div></article>`;
  }return ''};
- const hero=R.heroPhones?`<div class="rh-img rh-ph">${R.heroPhones.map(x=>ph(x[0],x[1])).join('')}</div>`:`<div class="rh-img">${im(R.hero[0],R.hero[1])}</div>`;
+ const hero=R.heroB?`<div class="rh-img rh-b">${R.heroB.map(B).join('')}</div>`:R.heroPhones?`<div class="rh-img rh-ph">${R.heroPhones.map(x=>ph(x[0],x[1])).join('')}</div>`:`<div class="rh-img">${im(R.hero[0],R.hero[1])}</div>`;
  return [`<div class="dbar"><span>${f.n} · Case ${i+1} of ${C.length}</span><div class="ctl"><button data-d="pv" aria-label="Previous case study">←</button><button data-d="nx" aria-label="Next case study">→</button><button class="put" data-d="cx">Back to work</button></div></div>`,
  `<header class="rhero"><div class="rh-t"><span class="rk">Case study · ${e(R.kick)}</span><h3 id="dt">${e(R.title)}</h3><p class="rlede">${e(R.lede)}</p><div class="rtags">${R.tags.map(t=>`<span>${e(t)}</span>`).join('')}</div></div>${hero}
   <dl class="rmeta">${R.meta.map(m=>`<div><dt>${e(m[0])}</dt><dd>${e(m[1])}${m[2]?`<small>${e(m[2])}</small>`:''}</dd></div>`).join('')}</dl></header>`,
@@ -1735,9 +1801,20 @@ for(let i=0;i<14;i++)FF.push({u:.3+Math.random()*.7,v:.7+Math.random()*.24,p:Mat
 function inWords(x,y,pad){for(const r of WR)if(x>r.x-pad&&x<r.x+r.w+pad&&y>r.y-pad*.4&&y<r.y+r.h)return r;return null}
 function glow(x,y,r,col,a){softGlow(fc,x,y,r,col,a)}
 
+/* slowly turning sun rays, drawn over the painted sun (day and snow day) */
+const RAYS=[];function sunRays(k){if(RAYS[k])return RAYS[k];const c=document.createElement('canvas'),N=512;c.width=c.height=N;const x=c.getContext('2d');x.translate(N/2,N/2);
+ let sd=k?7:3;const rnd=()=>{sd=(sd*9301+49297)%233280;return sd/233280};const n=k?14:22;
+ for(let i=0;i<n;i++){const a=i/n*Math.PI*2+(rnd()-.5)*.12,L=N/2*(k?.55+rnd()*.4:.6+rnd()*.4),w=(k?.05:.028)+rnd()*.02;
+  const g=x.createRadialGradient(0,0,N*.03,0,0,L);g.addColorStop(0,'rgba(255,250,225,.85)');g.addColorStop(.35,'rgba(255,232,170,.45)');g.addColorStop(1,'rgba(255,220,150,0)');
+  x.fillStyle=g;x.beginPath();x.moveTo(0,0);x.lineTo(Math.cos(a-w)*L,Math.sin(a-w)*L);x.lineTo(Math.cos(a+w)*L,Math.sin(a+w)*L);x.closePath();x.fill()}
+ RAYS[k]=c;return c}
 function drawSky(dt,nA,dA){
  if(dA>.02){const [sx,sy]=toS(.925,.265),R=Math.min(HW,HH)*.8;
   glow(sx,sy,R*.5,'255,226,160',dA*(.1+.03*Math.sin(ht*.7)));
+  const S=CV.w*.2;fc.save();fc.translate(sx,sy);
+  fc.rotate(ht*.035);fc.globalAlpha=dA*(.5+.1*Math.sin(ht*.45));fc.drawImage(sunRays(0),-S/2,-S/2,S,S);
+  fc.rotate(-ht*.058+.4);fc.globalAlpha=dA*(.32+.08*Math.sin(ht*.33+1));fc.drawImage(sunRays(1),-S*.42,-S*.42,S*.84,S*.84);
+  fc.restore();fc.globalAlpha=1;
 
   fc.globalCompositeOperation='source-over'}
  if(nA<.02)return;
