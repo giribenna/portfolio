@@ -732,12 +732,12 @@ nav .logo{white-space:nowrap}
 .tg .tc .who{font-size:12px;margin-bottom:12px}.tg .tc .who b{font-size:13.5px}
 .tg .tc .li{width:32px;height:32px;top:18px;right:18px}.tg .tc .li svg{width:15px;height:15px}
 .tg .tc[data-a=p]{background:linear-gradient(150deg,color-mix(in srgb,var(--acc) 14%,var(--card)),var(--card) 60%)}
-.tg .tc[data-a=p]{padding:30px 32px 32px}.tg .tc[data-a=p] .pol{width:84px;height:84px}.tg .tc[data-a=p] q{font-size:clamp(17px,1.55vw,22px);line-height:1.5;margin-top:22px}.tg .tc[data-a=p] q::before{content:"\201C";display:block;font:700 64px/0.6 Georgia,serif;color:var(--acc);margin:10px 0 6px;opacity:.75}
+.tg .tc[data-a=p]{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:1fr auto;column-gap:18px;padding:36px 36px 30px}.tg .tc[data-a=p] q{grid-column:1/-1;grid-row:1;align-self:center;margin:0 0 28px;font-size:clamp(18px,1.75vw,25px);line-height:1.5;letter-spacing:-.005em}.tg .tc[data-a=p] q::before{content:"\201C";display:block;font:700 88px/0.55 Georgia,serif;color:var(--acc);margin:18px 0 10px;opacity:.8}.tg .tc[data-a=p] .pol{grid-row:2;grid-column:1;width:76px;height:76px;margin:0;align-self:center}.tg .tc[data-a=p] .who{grid-row:2;grid-column:2;align-self:center;margin:0;padding-top:0}.tg .tc[data-a=p] .who b{font-size:16px}.tg .tc[data-a=p]::after{content:"";grid-column:1/-1;grid-row:2;align-self:start;height:1px;margin-top:-16px;background:color-mix(in srgb,currentColor 14%,transparent)}
 .tg .tc[data-a=t],.tg .tc[data-a=u]{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:18px;align-items:start}
 .tg .tc[data-a=t] .pol,.tg .tc[data-a=u] .pol{grid-row:span 2;margin:0}
 .tg .tc[data-a=t] q,.tg .tc[data-a=u] q{grid-column:2;margin-top:0}
 @media(max-width:1000px){.tg{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"p p" "s n" "r l" "t t" "u u"}}
-@media(max-width:640px){.tg{grid-template-columns:1fr;grid-template-areas:none}.tg .tc{grid-area:auto!important}.tg .tc[data-a=t],.tg .tc[data-a=u]{display:flex}.tg .tc[data-a=t] .pol,.tg .tc[data-a=u] .pol{margin:0 0 14px}.tg .tc[data-a=p]{order:-1;padding:22px 22px 24px}.tg .tc[data-a=p] .pol{width:72px;height:72px}}
+@media(max-width:640px){.tg{grid-template-columns:1fr;grid-template-areas:none}.tg .tc{grid-area:auto!important}.tg .tc[data-a=t],.tg .tc[data-a=u]{display:flex}.tg .tc[data-a=t] .pol,.tg .tc[data-a=u] .pol{margin:0 0 14px}.tg .tc[data-a=p]{order:-1;display:grid;padding:24px 22px 24px}.tg .tc[data-a=p] .pol{width:64px;height:64px}.tg .tc[data-a=p] q{font-size:17px}}
 </style>
 <script>try{localStorage.removeItem('gb-theme');const h=new Date().getHours(),m=sessionStorage.getItem('gb-theme')||(h>=18||h<6?'dark':'light');if(m){document.documentElement.dataset.theme=m;document.documentElement.dataset.mode=m}const sn=localStorage.getItem('gb-snow');if(sn)document.documentElement.dataset.snow=sn}catch(e){}</script>
 </head>
