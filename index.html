@@ -1183,7 +1183,7 @@ const VCD={img:'cs/volta-central/',
 function richHTML(i){const R=VCD,c=C[i],f=F[c.f],e=esc,im=(n,cap)=>`<figure class="rfig"><button class="rzoom" data-zoom="${R.img}${n}.jpg" aria-label="Enlarge: ${e(cap)}"><img src="${R.img}${n}.jpg" alt="${e(cap)}" loading="lazy"></button><figcaption>${e(cap)}</figcaption></figure>`;
  const ar=d=>d==='up'?'↑':'↓';
  const toc=[['r-glance','At a glance'],['r-context','Context'],['r-problem','The problem'],['r-approach','Approach'],['r-ia','Information architecture'],['r-modules','The seven modules'],['r-system','System and validation'],['r-impact','Impact'],['r-reflect','Reflection']];
- return [`<div class="dbar"><span>${f.n} · Case ${i+1} of ${C.length}</span><div class="ctl"><button data-d="pv" aria-label="Previous case study">←</button><button data-d="nx" aria-label="Next case study">→</button><button class="put" data-d="cx">Back to work</button></div></div>`,
+ return [`<div class="dbar"><span>${f.n} · Case ${i+1} of ${C.length}</span><div class="ctl"><button data-d="pv" aria-label="Previous case study">←</button><button data-d="nx" aria-label="Next case study">→</button><button class="put" data-d="cx">Back to home</button></div></div>`,
  `<header class="rhero"><div class="rh-t"><span class="rk">Case study · ${e(R.kick)}</span><h3 id="dt">${e(R.title)}</h3><p class="rlede">${e(R.lede)}</p><div class="rtags">${R.tags.map(t=>`<span>${e(t)}</span>`).join('')}</div></div>
   <div class="rh-img">${im('heatmap','Heatmap Analytics: hex bin clustering and demand heatmap.')}</div>
   <dl class="rmeta">${R.meta.map(m=>`<div><dt>${m[0]}</dt><dd>${e(m[1])}${m[2]?`<small>${e(m[2])}</small>`:''}</dd></div>`).join('')}</dl><p class="rnote">${e(R.note)}</p></header>`,
@@ -1561,7 +1561,7 @@ function csHTML(i,R){const c=C[i],f=F[c.f],e=esc;
   case 'iter':return `<article class="rmod"><span class="rnum">${e(b[2])}</span><h5 class="rmh">${e(b[3])}</h5>${im(b[1],b[3]+': before and after.')}<div class="r2"><div>${b[4].map(x=>`<h5>${e(x[0])}</h5><p>${e(x[1])}</p>`).join('')}</div><aside class="rres"><h5>${e(b[5][0])}</h5><p>${e(b[5][1])}</p></aside></div></article>`;
  }return ''};
  const hero=R.heroB?`<div class="rh-img rh-b">${R.heroB.map(B).join('')}</div>`:R.heroPhones?`<div class="rh-img rh-ph">${R.heroPhones.map(x=>ph(x[0],x[1])).join('')}</div>`:`<div class="rh-img">${im(R.hero[0],R.hero[1])}</div>`;
- return [`<div class="dbar"><span>${f.n} · Case ${i+1} of ${C.length}</span><div class="ctl"><button data-d="pv" aria-label="Previous case study">←</button><button data-d="nx" aria-label="Next case study">→</button><button class="put" data-d="cx">Back to work</button></div></div>`,
+ return [`<div class="dbar"><span>${f.n} · Case ${i+1} of ${C.length}</span><div class="ctl"><button data-d="pv" aria-label="Previous case study">←</button><button data-d="nx" aria-label="Next case study">→</button><button class="put" data-d="cx">Back to home</button></div></div>`,
  `<header class="rhero"><div class="rh-t"><span class="rk">Case study · ${e(R.kick)}</span><h3 id="dt">${e(R.title)}</h3><p class="rlede">${e(R.lede)}</p><div class="rtags">${R.tags.map(t=>`<span>${e(t)}</span>`).join('')}</div></div>${hero}
   <dl class="rmeta">${R.meta.map(m=>`<div><dt>${e(m[0])}</dt><dd>${e(m[1])}${m[2]?`<small>${e(m[2])}</small>`:''}</dd></div>`).join('')}</dl></header>`,
  `<div class="dbody"><nav class="dtoc" aria-label="Sections">${R.secs.map(s=>`<button data-toc="r-${s[0]}">${e(s[1])}</button>`).join('')}</nav><div class="rbody">`,
@@ -1571,7 +1571,7 @@ function csHTML(i,R){const c=C[i],f=F[c.f],e=esc;
 /* ---------- case study document ---------- */
 const doc=$('#doc'),dsh=$('#dsheet'),din=$('#din');let dcur=-1,dorigin=null;
 function docHTML(i){const c=C[i],f=F[c.f];if(c.rich)return c.rich===1?richHTML(i):csHTML(i,CS[c.rich]);
- return [`<div class="dbar"><span>${f.n} · Case ${i+1} of ${C.length}</span><div class="ctl"><button data-d="pv" aria-label="Previous case study">←</button><button data-d="nx" aria-label="Next case study">→</button><button class="put" data-d="cx">Back to work</button></div></div>`,
+ return [`<div class="dbar"><span>${f.n} · Case ${i+1} of ${C.length}</span><div class="ctl"><button data-d="pv" aria-label="Previous case study">←</button><button data-d="nx" aria-label="Next case study">→</button><button class="put" data-d="cx">Back to home</button></div></div>`,
  `<div class="dhero"><div><h3 id="dt">${esc(c.t)}</h3><p>${esc(c.sum)}</p><div class="chips"><span>Role <b>${esc(c.role)}</b></span><span>Team <b>${esc(c.team)}</b></span><span>Status <b>${esc(c.dur)}</b></span><span>At <b>${esc(c.y)}</b></span></div></div>
   <div class="dcover" style="--c1:${f.c[0]};--c2:${f.c[1]};--tx:${f.tx}"><span class="pk">${f.n}</span><div class="scr"><span class="th">${thumb(c.kind)}</span></div></div></div>`,
  `<div class="dbody"><nav class="dtoc" aria-label="Sections"><button data-toc="s1">The challenge</button><button data-toc="s2">Approach</button><button data-toc="s3">Outcome</button></nav><div>
