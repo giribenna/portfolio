@@ -200,8 +200,12 @@ transition:transform var(--sd) var(--se) calc(var(--d,0ms) + var(--i)*70ms)}
 @media (prefers-reduced-motion:reduce){.branch .lvs path{animation:none}}
 
 .hang{position:relative;width:138px;height:var(--h);transform-origin:50% 0;will-change:transform;margin-bottom:24px}
-.strap{position:absolute;left:50%;top:0;width:14px;margin-left:-7px;height:calc(var(--h) - 236px + var(--p,0px));background:repeating-linear-gradient(90deg,var(--fg) 0 2px,color-mix(in srgb,var(--fg) 82%,var(--bg)) 2px 4px);border-radius:0 0 3px 3px}
-.clip{position:absolute;left:50%;top:calc(var(--h) - 240px + var(--p,0px));width:26px;height:22px;margin-left:-13px;border:3px solid var(--mute);border-radius:6px 6px 10px 10px;background:var(--bg2)}
+.strap{position:absolute;left:50%;top:-30px;width:14px;margin-left:-7px;height:calc(var(--h) - 196px + var(--p,0px));background:repeating-linear-gradient(90deg,var(--fg) 0 2px,color-mix(in srgb,var(--fg) 82%,var(--bg)) 2px 4px);border-radius:0 0 3px 3px}
+.clip{position:absolute;z-index:3;left:50%;top:calc(var(--h) - 230px + var(--p,0px));width:22px;height:30px;margin-left:-11px;border-radius:5px 5px 8px 8px;background:linear-gradient(90deg,#8e97a1,#eef1f4 42%,#b7bec6 70%,#8e97a1);box-shadow:0 3px 4px -1px rgba(0,0,0,.4),inset 0 -2px 0 rgba(0,0,0,.15)}
+.clip::before{content:"";position:absolute;left:4px;right:4px;top:5px;height:7px;border-radius:3px;background:rgba(20,24,30,.55)}
+.clip::after{content:"";position:absolute;left:7px;right:7px;bottom:-5px;height:8px;border-radius:0 0 4px 4px;background:linear-gradient(90deg,#8e97a1,#dfe4e9 50%,#8e97a1)}
+.rail{z-index:2}
+.rail .loop{position:absolute;z-index:3;width:18px;margin-left:-9px;border-radius:6px;background:repeating-linear-gradient(90deg,var(--fg) 0 2px,color-mix(in srgb,var(--fg) 82%,var(--bg)) 2px 4px);box-shadow:0 2px 3px rgba(0,0,0,.35),inset 0 2px 2px rgba(255,255,255,.12),inset 0 -2px 2px rgba(0,0,0,.25);pointer-events:none}
 .idc{position:absolute;left:0;bottom:calc(-1*var(--p,0px));touch-action:none;width:138px;height:216px;border:0;padding:0;border-radius:14px;background:var(--card);cursor:pointer;text-align:left;box-shadow:0 18px 30px -18px var(--shadow),0 0 0 1px var(--line);transition:transform .6s var(--se),box-shadow .4s;transform:perspective(600px) rotateY(var(--ry,0deg)) rotateX(var(--rxx,0deg)) scale(var(--sc,1));overflow:hidden;display:flex;flex-direction:column}
 .idc:hover{--sc:1.05;box-shadow:0 28px 40px -20px var(--shadow),0 0 0 1px var(--line)}
 .idc .slot{position:absolute;top:9px;left:50%;width:34px;height:7px;margin-left:-17px;border-radius:4px;background:var(--bg3)}
@@ -238,6 +242,7 @@ transition:transform var(--sd) var(--se) calc(var(--d,0ms) + var(--i)*70ms)}
 .tg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:84px 28px;margin-top:70px}
 .tc{position:relative;background:var(--bg2);border-radius:14px;padding:66px 28px 28px}
 .pol{position:absolute;left:24px;top:-56px;width:104px;height:104px;background:light-dark(#fff,#f3f2ee);padding:8px 8px 14px;border-radius:3px;box-shadow:0 8px 20px -10px var(--shadow),0 0 0 1px var(--line);transform:rotate(var(--rot));transition:transform .6s var(--se)}
+.pol img{display:block;width:100%;height:100%;object-fit:cover;border-radius:1px;filter:saturate(.92) contrast(1.02)}
 .tc:hover .pol{transform:rotate(calc(var(--rot)*-1)) translateY(-6px) scale(1.04)}
 .pol svg{width:100%;height:100%;display:block;background:#f6f5f1}
 .tc .who{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--mute);margin-bottom:10px}
@@ -354,6 +359,8 @@ footer{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;justify-
 .dtoc{position:sticky;top:84px;align-self:start;display:grid;gap:2px}
 .dtoc button{border:0;background:none;text-align:left;cursor:pointer;color:var(--mute);padding:9px 0 9px 14px;border-left:2px solid var(--line);font-weight:500;min-height:40px}
 .dtoc button:hover{color:var(--fg);border-color:var(--acc)}
+.dtoc button{transition:color .25s,border-color .25s,background .25s,padding .25s}
+.dtoc button.on{color:var(--fg);font-weight:600;border-left:3px solid var(--acc);padding-left:16px;background:linear-gradient(90deg,color-mix(in srgb,var(--acc) 10%,transparent),transparent 80%)}
 .dsec{scroll-margin-top:70px;padding:28px 0;border-top:1px solid var(--line)}
 .dsec h4{font:800 24px/1.1 var(--disp);font-stretch:76%;text-transform:uppercase;margin:0 0 10px}
 .dsec p{margin:0;font-size:17px;max-width:66ch}
@@ -687,6 +694,18 @@ nav .logo{white-space:nowrap}
 .gcb.feat .gwin .dots{border-radius:8px 0 0 0}
 .gcb.feat .gwin svg{flex:1;aspect-ratio:auto;min-height:200px;max-height:270px;border-radius:0 0 0 8px}
 .gcb.feat .gbody{padding:24px 28px}.gcb.feat .gd{max-width:56ch}.gcb.feat .gbody b{font-size:26px}.gcb.feat .gd{font-size:15px}
+/* project cards show real screenshots of the live sites inside a framed browser window */
+.gwin{position:relative;padding:16px 18px 0;overflow:hidden}
+.gwin::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 80% at 100% 0,rgba(255,255,255,.28),transparent 55%);pointer-events:none}
+.gwin .dots{position:relative;background:rgba(255,255,255,.92);padding:7px 10px;border-radius:10px 10px 0 0;box-shadow:0 -1px 0 rgba(0,0,0,.04)}
+.gwin .dots i{background:#d9d6cf}.gwin .dots i:nth-child(1){background:#ff5f57}.gwin .dots i:nth-child(2){background:#febc2e}.gwin .dots i:nth-child(3){background:#28c840}
+.gshot{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:#fff;box-shadow:0 18px 30px -18px rgba(0,0,0,.45)}
+.gshot img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0;transition:transform 1.2s var(--se),object-position 2.4s var(--se)}
+.gcb:hover .gshot img,.gcb:focus-visible .gshot img{transform:scale(1.035)}
+.gcb.feat .gwin{padding:22px 0 22px 22px}
+.gcb.feat .gwin .dots{border-radius:10px 0 0 0}
+.gcb.feat .gshot{flex:1;aspect-ratio:auto;min-height:240px;max-height:320px;border-radius:0 0 0 10px}
+@media(max-width:1000px){.gcb.feat .gwin{padding:16px 18px 0}.gcb.feat .gwin .dots{border-radius:10px 10px 0 0}.gcb.feat .gshot{aspect-ratio:16/9;min-height:0;max-height:none;border-radius:0}}
 .ghmore[hidden]{display:none}.ghmore{display:block;margin:18px auto 0;min-height:44px;padding:0 20px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--fg);font-weight:600;cursor:pointer}
 .ghmore:hover{border-color:var(--acc)}
 @media(max-width:1000px){.ghb{grid-template-columns:repeat(2,minmax(0,1fr))}.gcb.feat{grid-column:auto;flex-direction:column}.gcb.feat .gwin{flex:none;padding:10px 12px 0}.gcb.feat .gwin .dots{border-radius:8px 8px 0 0}.gcb.feat .gwin svg{aspect-ratio:16/8;min-height:0;border-radius:0}.gcb.feat .gbody{padding:14px 16px 16px}.gcb.feat .gbody b{font-size:20px}.gcb.feat .gd{font-size:14px}}
@@ -907,12 +926,12 @@ const XP=[
  {co:'Yell Adworks',lg:'yell',bc:'#2ea3f2',yr:2010,sub:'Yell Adworks India Pvt Ltd',role:'Graphic Designer',pts:['Where the journey began: creative marketing and advertising design aligned with brand identity','Worked with clients on targeted visual content for print and digital media','Coordinated with production vendors for quality and timely delivery']}
 ];
 const T=[
- {n:'Sanjeev Dhurwey',li:'https://www.linkedin.com/in/sanjeev-dhurwey-79b6143a/',r:'Manager, Information Developer at Rockwell Automation · managed Girish directly',q:"Girish is an exceptional UX/UI designer, showcasing creativity, attention to detail, and dedication. With expertise in design tools and a profound understanding of user experience principles, he's a valuable asset to any team, highly recommended for UX/UI projects.",rot:'-4deg',v:0},
- {n:'Naresh Perala',li:'https://www.linkedin.com/in/nareshperala/',r:'Ex Skillsoft Sr User Experience Designer · same team',q:'Benna has a keen eye for detail and a knack for turning complex concepts into elegant, user-friendly solutions. He approaches each project with creativity and enthusiasm, always striving to push the boundaries of design innovation.',rot:'3deg',v:1},
- {n:'Rajesh Kollipara',li:'https://www.linkedin.com/in/rajesh-kollipara-26087220/',r:'Head of Delivery, Tata Consultancy Services · managed Girish directly',q:'One of the finest co-workers and best team members worked so far. I would strongly recommend his technical capabilities and he will be an asset to any team.',rot:'-2deg',v:2},
- {n:'Teja S',li:'https://www.linkedin.com/in/teja-s-945998245/',r:'Senior Frontend Engineer · same team at SignalX',q:'I had the absolute pleasure of building several products with Girish at signalX. Girish is an AWESOME guy, plain and simple. As a designer, he is open minded and usually does what is best for the team and the user experience.',rot:'2deg',v:0},
- {n:'Lipika Mangaraj',li:'https://www.linkedin.com/in/lipika-mangaraj-30897698/',r:'Founder & CEO, The Kindle Studio · managed Girish directly',q:'Girish is one of the friendliest, down to earth person I have ever worked with. It was inspiring to work with someone that shared his passion for design and user experience.',rot:'-3deg',v:1},
- {n:'Sunil Kattukuri',li:'https://www.linkedin.com/in/sunil-kattukuri-a2a87551/',r:'Senior Product & UX/UI Designer · same team',q:'His visual design skills, coupled with his user experience design abilities make him a very well rounded interaction designer.',rot:'4deg',v:2}
+ {n:'Sanjeev Dhurwey',ph:'kw/sanjeev.jpg',li:'https://www.linkedin.com/in/sanjeev-dhurwey-79b6143a/',r:'Manager, Information Developer at Rockwell Automation · managed Girish directly',q:"Girish is an exceptional UX/UI designer, showcasing creativity, attention to detail, and dedication. With expertise in design tools and a profound understanding of user experience principles, he's a valuable asset to any team, highly recommended for UX/UI projects.",rot:'-4deg',v:0},
+ {n:'Naresh Perala',ph:'kw/naresh.jpg',li:'https://www.linkedin.com/in/nareshperala/',r:'Ex Skillsoft Sr User Experience Designer · same team',q:'Benna has a keen eye for detail and a knack for turning complex concepts into elegant, user-friendly solutions. He approaches each project with creativity and enthusiasm, always striving to push the boundaries of design innovation.',rot:'3deg',v:1},
+ {n:'Rajesh Kollipara',ph:'kw/rajesh.jpg',li:'https://www.linkedin.com/in/rajesh-kollipara-26087220/',r:'Head of Delivery, Tata Consultancy Services · managed Girish directly',q:'One of the finest co-workers and best team members worked so far. I would strongly recommend his technical capabilities and he will be an asset to any team.',rot:'-2deg',v:2},
+ {n:'Teja S',ph:'kw/teja.jpg',li:'https://www.linkedin.com/in/teja-s-945998245/',r:'Senior Frontend Engineer · same team at SignalX',q:'I had the absolute pleasure of building several products with Girish at signalX. Girish is an AWESOME guy, plain and simple. As a designer, he is open minded and usually does what is best for the team and the user experience.',rot:'2deg',v:0},
+ {n:'Lipika Mangaraj',ph:'kw/lipika.jpg',li:'https://www.linkedin.com/in/lipika-mangaraj-30897698/',r:'Founder & CEO, The Kindle Studio · managed Girish directly',q:'Girish is one of the friendliest, down to earth person I have ever worked with. It was inspiring to work with someone that shared his passion for design and user experience.',rot:'-3deg',v:1},
+ {n:'Sunil Kattukuri',ph:'kw/sunil.jpg',li:'https://www.linkedin.com/in/sunil-kattukuri-a2a87551/',r:'Senior Product & UX/UI Designer · same team',q:'His visual design skills, coupled with his user experience design abilities make him a very well rounded interaction designer.',rot:'4deg',v:2}
 ];
 
 /* thumbnails (grayscale) */
@@ -1558,7 +1577,13 @@ function docHTML(i){const c=C[i],f=F[c.f];if(c.rich)return c.rich===1?richHTML(i
   <section class="dsec" id="s2"><h4>Approach</h4><ol class="steps">${c.st.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></section>
   <section class="dsec" id="s3"><h4>Outcome</h4><div class="wins">${c.out.map(x=>`<div>${esc(x)}</div>`).join('')}</div></section></div></div>`].join('')}
 function fillDoc(i){dcur=i;dsh.classList.add('pdf');din.innerHTML=docHTML(i);[...din.children].forEach((n,j)=>n.style.setProperty('--j',j))}
-function openDoc(i,from,rect){dorigin=from;fillDoc(i);doc.hidden=false;document.body.style.overflow='hidden';dsh.scrollTop=0;doc.classList.remove('show');
+/* case study sidebar: highlight the section currently in view */
+function tocSpy(){const n=dsh.querySelector('.dtoc');if(!n)return;const bs=[...n.querySelectorAll('[data-toc]')];if(!bs.length)return;const line=dsh.getBoundingClientRect().top+dsh.clientHeight*.32;let act=bs[0];
+ for(const b of bs){const sec=dsh.querySelector('#'+CSS.escape(b.dataset.toc));if(sec&&sec.getBoundingClientRect().top<=line)act=b}
+ if(dsh.scrollTop+dsh.clientHeight>=dsh.scrollHeight-4)act=bs[bs.length-1];
+ bs.forEach(b=>{const on=b===act;if(b.classList.contains('on')!==on){b.classList.toggle('on',on);on?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current')}})}
+let tocRaf=0;dsh.addEventListener('scroll',()=>{if(!tocRaf)tocRaf=requestAnimationFrame(()=>{tocRaf=0;tocSpy()})},{passive:true});
+function openDoc(i,from,rect){dorigin=from;fillDoc(i);setTimeout(tocSpy,60);doc.hidden=false;document.body.style.overflow='hidden';dsh.scrollTop=0;doc.classList.remove('show');
  if(reduce){doc.classList.add('show');din.querySelector('[data-d=cx]').focus();return}
  if(rect){const W=innerWidth,H=innerHeight;dsh.animate([{clipPath:`inset(${rect.top}px ${W-rect.right}px ${H-rect.bottom}px ${rect.left}px round 16px)`},{clipPath:'inset(0px 0px 0px 0px round 0px)'}],{duration:SSD+160,easing:'cubic-bezier(.7,0,.2,1)'})}
  else dsh.animate([{transform:'translateY(105%)'},{transform:'none'}],{duration:SSD+120,easing:SS});
@@ -1593,7 +1618,12 @@ document.addEventListener('keydown',e=>{if(ov.hidden){if(e.key==='Escape')folder
 /* ---------- experience lanyards ---------- */
 const ly=$('#lanyards');
 ly.innerHTML=XP.map((x,i)=>{const h=300+((i*53)%5)*22;return `<div class="hang" data-i="${i}" style="--h:${h}px"><span class="strap"></span><span class="clip"></span><button class="idc ${x.now?'now':''}" data-x="${i}" aria-label="${esc(x.co)}: open experience details. Drag to pull the badge">${idCard(x,i)}</button></div>`}).join('');
-const hangs=$$('.hang').map(el=>({el,a:0,w:0,p:0,pv:0,drag:null,L:parseFloat(el.style.getPropertyValue('--h'))}));
+/* strap loops wrapped over the branch, one per badge */
+function placeLoops(){const rail=document.querySelector('.rail'),svg=rail&&rail.querySelector('.branch');if(!svg)return;rail.querySelectorAll('.loop').forEach(l=>l.remove());
+ const rr=rail.getBoundingClientRect(),sr=svg.getBoundingClientRect(),k=Math.max(sr.width/1240,sr.height/90),oy=(sr.height-90*k)/2;
+ $$('.hang').forEach(h=>{const hr=h.getBoundingClientRect(),cx=hr.left+hr.width/2-rr.left,vx=(hr.left+hr.width/2-sr.left)/k,t=Math.max(0,Math.min(1,vx/1240)),top=30+17*t,bot=62-10*t;
+  const l=document.createElement('span');l.className='loop';l.style.left=cx+'px';l.style.top=(sr.top-rr.top+oy+(top-4)*k)+'px';l.style.height=((bot-top+8)*k)+'px';rail.appendChild(l)})}
+const hangs=$$('.hang').map(el=>({el,a:0,w:0,p:0,pv:0,drag:null,L:parseFloat(el.style.getPropertyValue('--h'))}));placeLoops();addEventListener('resize',placeLoops);addEventListener('load',placeLoops);document.fonts&&document.fonts.ready.then(placeLoops);
 ly.addEventListener('pointermove',e=>{if(reduce||hangs.some(h=>h.drag))return;hangs.forEach(h=>{const r=h.el.getBoundingClientRect();if(e.clientX>r.left-10&&e.clientX<r.right+10&&e.clientY>r.top&&e.clientY<r.bottom){h.w+=(e.movementX||0)*.0016;
  const c=h.el.querySelector('.idc'),cr=c.getBoundingClientRect();c.style.setProperty('--ry',((e.clientX-cr.left)/cr.width-.5)*24+'deg');c.style.setProperty('--rxx',-((e.clientY-cr.top)/cr.height-.5)*14+'deg')}})});
 ly.addEventListener('pointerout',e=>{const c=e.target.closest('.idc');if(c&&!c.contains(e.relatedTarget)){c.style.setProperty('--ry','0deg');c.style.setProperty('--rxx','0deg')}});
@@ -1623,13 +1653,13 @@ let lastSY=scrollY;
 
 /* ---------- GitHub projects grid ---------- */
 {const GHP=[
- {n:'DesignGuard',repo:'designguard-ai-public',lang:'TypeScript',lc:'#3178c6',up:'2026-12-06',kind:'audit',c:['#1f6f5c','#9fe0c4'],
+ {n:'DesignGuard',shot:'gh/designguard.jpg',repo:'designguard-ai-public',lang:'TypeScript',lc:'#3178c6',up:'2026-12-06',kind:'audit',c:['#1f6f5c','#9fe0c4'],
   d:'An offline design audit and comparison app that runs entirely in the browser. WCAG 2.2 and heuristic checks, before/after diffs and usability-risk scores.',tags:['Accessibility','Design QA','Offline']},
- {n:'Twinly',repo:'twinly',live:'https://giribenna.github.io/twinly/',lang:'JavaScript',lc:'#f1e05a',up:'2026-12-14',kind:'photos',c:['#6a3fc8','#f3b8ff'],
+ {n:'Twinly',shot:'gh/twinly.jpg',repo:'twinly',live:'https://giribenna.github.io/twinly/',lang:'JavaScript',lc:'#f1e05a',up:'2026-12-14',kind:'photos',c:['#6a3fc8','#f3b8ff'],
   d:'Finds duplicate and look-alike photos, sorts them into categories on-device and gathers everything into one tidy library. Nothing leaves your computer.',tags:['Desktop app','On-device AI','Privacy']},
- {n:'India Through Time',repo:'India-Pre-Post-Independence',lang:'HTML',lc:'#e34c26',up:'2026-12-02',kind:'map',c:['#b8541e','#ffd08a'],
+ {n:'India Through Time',shot:'gh/india.jpg',repo:'India-Pre-Post-Independence',lang:'HTML',lc:'#e34c26',up:'2026-12-02',kind:'map',c:['#b8541e','#ffd08a'],
   d:'An interactive map of India from 1600 to 2026. Drag the timeline to watch empires, provinces and states redraw; tap any area for its story.',tags:['Data story','Maps','Timeline']},
- {n:'Stickman vs Figma',repo:'stickman-vs-figma',lang:'HTML',lc:'#e34c26',up:'2026-12-04',kind:'game',c:['#1c1c28','#ff5f57'],
+ {n:'Stickman vs Figma',shot:'gh/stickman.jpg',repo:'stickman-vs-figma',lang:'HTML',lc:'#e34c26',up:'2026-12-04',kind:'game',c:['#1c1c28','#ff5f57'],
   d:'A browser game where a stick figure with a jetpack wrecks a Figma file made of breakable panels, while rogue cursors and comment pins fight back.',tags:['Game','Canvas','Synth audio']}];
  const url=p=>p.live||`https://giribenna.github.io/${p.repo}/`;
  const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -1644,7 +1674,7 @@ let lastSY=scrollY;
   game:`<rect x="16" y="20" width="128" height="88" rx="6" fill="#2b2b3c"/><rect x="24" y="30" width="34" height="70" rx="3" fill="#3a3a52"/><rect x="102" y="30" width="34" height="70" rx="3" fill="#3a3a52"/><circle cx="80" cy="44" r="7" fill="none" stroke="#fff" stroke-width="3"/><path d="M80 51v20m0-12-10 6m10-6 10-4m-10 16-8 12m8-12 8 12" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M90 55h22" stroke="#ff5f57" stroke-width="3" stroke-linecap="round"/><circle cx="118" cy="55" r="6" fill="#ffbd2e"/><path d="M114 86l6-6 2 8 6-4" stroke="#ff5f57" stroke-width="3" fill="none"/>`,
   site:`<path d="M0 98c30-14 60-10 90-2s50 6 70-2v26H0z" fill="#fff" opacity=".85"/><path d="M38 96c0-24 4-40 8-52" stroke="#5b3a1e" stroke-width="7" stroke-linecap="round"/><circle cx="48" cy="38" r="22" fill="#5f8f3d"/><circle cx="34" cy="48" r="14" fill="#7bab4f"/><circle cx="62" cy="50" r="14" fill="#7bab4f"/><circle cx="124" cy="34" r="12" fill="#fff6c8"/><rect x="92" y="60" width="44" height="30" rx="3" fill="#fff"/><path d="M114 60v30" stroke="#cfe5a8" stroke-width="2"/>`};
  $('#ghB').innerHTML=GHP.map((p,k)=>`<a class="gcb${k===0?' feat':''}${k>=6?' more':''}" href="${url(p)}" target="_blank" rel="noopener" style="--g1:${p.c[0]};--g2:${p.c[1]}" aria-label="${esc(p.n)}, live site, opens in a new tab">
-  <span class="gwin"><span class="dots"><i></i><i></i><i></i></span><svg viewBox="0 0 160 120" aria-hidden="true">${art[p.kind]}</svg></span>
+  <span class="gwin"><span class="dots"><i></i><i></i><i></i></span>${p.shot?`<span class="gshot"><img src="${p.shot}" alt="" loading="lazy" draggable="false"></span>`:`<svg viewBox="0 0 160 120" aria-hidden="true">${art[p.kind]}</svg>`}</span>
   <span class="gbody"><span class="gno">${String(k+1).padStart(2,'0')}</span><b>${esc(p.n)}</b><span class="gd">${esc(p.d)}</span><span class="gtags">${p.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</span>
   <span class="gfoot"><span><i style="background:${p.lc}"></i>${p.lang}</span><span class="go">Visit site ${ext}</span></span></span></a>`).join('');
  const more=$('#ghMore');if(GHP.length>6){more.hidden=false;more.onclick=()=>{const o=$('#ghB').classList.toggle('all');more.textContent=o?'Show fewer projects':'Show all projects'}}}
@@ -1653,7 +1683,7 @@ let lastSY=scrollY;
 const doodle=v=>{const hair=['M30 40 C30 18 70 14 72 40 C66 30 40 28 30 40Z','M28 44 C24 12 78 12 72 44 L72 70 C68 60 68 48 66 40 C54 34 40 34 34 42 C32 52 32 62 28 72Z','M32 36 C36 20 64 20 68 36 C60 30 40 30 32 36Z M30 34 l-4 -6 M70 34 l4 -6'][v];
  const ex=['<path d="M40 50 h6 M54 50 h6" stroke-width="3"/>','<circle cx="43" cy="50" r="2.4" fill="#111"/><circle cx="57" cy="50" r="2.4" fill="#111"/>','<rect x="36" y="45" width="12" height="9" rx="3"/><rect x="52" y="45" width="12" height="9" rx="3"/><path d="M48 49 h4"/>'][v];
  return `<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 100 C20 80 34 74 50 74 C66 74 80 80 82 100" fill="#111"/><path d="M42 66 v10 M58 66 v10"/><ellipse cx="50" cy="50" rx="21" ry="24" fill="#fff"/><path d="${hair}" fill="#111"/>${ex}<path d="M44 62 q6 5 12 0"/></svg>`};
-$('#tg').innerHTML=T.map(t=>`<figure class="tc" style="margin:0"><div class="pol" style="--rot:${t.rot}">${doodle(t.v)}</div>${t.li?`<a class="li" href="${esc(t.li)}" target="_blank" rel="noopener" aria-label="${esc(t.n)} on LinkedIn" title="${esc(t.n)} on LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg></a>`:''}<div class="who"><b>${esc(t.n)}</b><span>${esc(t.r)}</span></div><q>${esc(t.q)}</q></figure>`).join('');
+$('#tg').innerHTML=T.map(t=>`<figure class="tc" style="margin:0"><div class="pol" style="--rot:${t.rot}">${t.ph?`<img src="${t.ph}" alt="${esc(t.n)}" loading="lazy" draggable="false">`:doodle(t.v)}</div>${t.li?`<a class="li" href="${esc(t.li)}" target="_blank" rel="noopener" aria-label="${esc(t.n)} on LinkedIn" title="${esc(t.n)} on LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg></a>`:''}<div class="who"><b>${esc(t.n)}</b><span>${esc(t.r)}</span></div><q>${esc(t.q)}</q></figure>`).join('');
 
 /* ---------- pin board ---------- */
 const board=$('#board');
@@ -2093,7 +2123,7 @@ land();
  let v=45;try{const s=localStorage.getItem('gb-vol');if(s!=null)v=Math.max(0,Math.min(100,+s||0))}catch(_){}vol.value=v;
  const MOODS={
   day:{name:'Meadow morning',root:62,scale:[0,2,4,7,9],chords:[[0,4,7,11],[5,9,12,16],[9,12,16,19],[7,11,14,17]],pad:.22,bell:.10,gap:[1.6,3.6],birds:1,crick:0,wind:.12,chime:0},
-  night:{name:'Starlit night',root:57,scale:[0,3,5,7,10],chords:[[0,3,7,10],[-4,0,3,7],[-2,2,5,9],[-7,-3,0,3]],pad:.26,bell:.08,gap:[2.6,5.5],birds:0,crick:1,wind:.08,chime:0},
+  night:{name:'Starlit night',root:57,scale:[0,3,5,7,10],chords:[[0,3,7,10],[-4,0,3,7],[-2,2,5,9],[-7,-3,0,3]],pad:.26,bell:.08,gap:[2.6,5.5],birds:0,crick:1,wind:0,chime:0},
   sday:{name:'Snowy morning',root:64,scale:[0,2,4,7,9,11],chords:[[0,4,7,14],[-3,0,4,9],[5,9,12,16],[2,5,9,14]],pad:.18,bell:0,gap:[1.2,2.8],birds:.25,crick:0,wind:.5,chime:1},
   snight:{name:'Snowy night',root:59,scale:[0,2,3,7,10],chords:[[0,3,7,14],[-4,0,3,10],[-2,2,5,9],[-5,-2,2,7]],pad:.2,bell:0,gap:[1.8,4],birds:0,crick:.35,wind:.6,chime:1}};
  const moodKey=()=>{const n=root.dataset.mode==='dark',s=root.dataset.snow==='1';return s?(n?'snight':'sday'):(n?'night':'day')};
@@ -2110,13 +2140,10 @@ land();
   /* wind: looping soft noise through a slowly moving filter */
   const n=ctx.createBufferSource();n.buffer=noiseBuf;n.loop=true;const f=ctx.createBiquadFilter();f.type='bandpass';f.frequency.value=500;f.Q.value=.7;
   const lfo=ctx.createOscillator(),lg=ctx.createGain();lfo.frequency.value=.07;lg.gain.value=320;lfo.connect(lg);lg.connect(f.frequency);lfo.start();n.connect(f);f.connect(buses.wind);n.start();
-  /* crickets: a high tone pulsed on and off */
-  const c=ctx.createOscillator();c.type='sine';c.frequency.value=4300;const cg=ctx.createGain();cg.gain.value=0;const am=ctx.createOscillator();am.type='square';am.frequency.value=28;const amg=ctx.createGain();amg.gain.value=.5;am.connect(amg);amg.connect(cg.gain);
-  const chirp=ctx.createOscillator();chirp.type='square';chirp.frequency.value=1.6;const chg=ctx.createGain();chg.gain.value=.5;chirp.connect(chg);const cg2=ctx.createGain();cg2.gain.value=0;chg.connect(cg2.gain);
-  c.connect(cg);cg.connect(cg2);cg2.connect(buses.crick);c.start();am.start();chirp.start()}
+  }
  function setMix(fade){if(!ctx)return;const m=M(),t=ctx.currentTime,k=fade?1.6:.05;
   buses.pad.gain.setTargetAtTime(m.pad,t,k);buses.bell.gain.setTargetAtTime(m.bell?1:0,t,k);buses.chime.gain.setTargetAtTime(m.chime?1:0,t,k);
-  buses.birds.gain.setTargetAtTime(m.birds*.5,t,k);buses.crick.gain.setTargetAtTime(m.crick*.035,t,k);buses.wind.gain.setTargetAtTime(m.wind*.35,t,k);
+  buses.birds.gain.setTargetAtTime(m.birds*.5,t,k);buses.crick.gain.setTargetAtTime(m.crick*.05,t,k);buses.wind.gain.setTargetAtTime(m.wind*.35,t,k);
   moodEl.textContent=m.name}
  /* pad chords, one every 8 seconds, slow attack and release */
  let ci=0;function padLoop(){if(!on)return;const m=M(),ch=m.chords[ci++%m.chords.length],t=ctx.currentTime;
@@ -2135,6 +2162,12 @@ land();
     g.gain.setValueAtTime(0,tt);g.gain.linearRampToValueAtTime([.07,.025,.01][j],tt+.005);g.gain.exponentialRampToValueAtTime(.0003,tt+[2.6,1.2,.6][j]);o.connect(g);g.connect(buses.chime);o.start(tt);o.stop(tt+2.7)})}}
   later(chimeLoop,rnd(...m.gap)*800)}
  /* birds: short rising and falling whistles */
+ /* crickets: short groups of smooth sine pulses with soft envelopes (no hard on/off gating, so no clicks) */
+ function crickLoop(){if(!on)return;const m=M();if(m.crick){const t0=ctx.currentTime+.05,f=rnd(3900,4500),n=Math.floor(rnd(2,5)),pan=ctx.createStereoPanner?ctx.createStereoPanner():null;if(pan)pan.pan.value=rnd(-.7,.7);
+   const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=6000;(pan?(lp.connect(pan),pan):lp).connect(buses.crick);
+   for(let r=0;r<2;r++)for(let k=0;k<n;k++){const t=t0+r*.42+k*.055,o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=f;
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.22,t+.012);g.gain.linearRampToValueAtTime(0,t+.04);o.connect(g);g.connect(lp);o.start(t);o.stop(t+.05)}}
+  later(crickLoop,rnd(1.2,3.4)*1000)}
  function birdLoop(){if(!on)return;const m=M();if(m.birds){const t=ctx.currentTime,k=Math.floor(rnd(2,6)),base=rnd(2200,3600);
    for(let i=0;i<k;i++){const tt=t+i*rnd(.09,.16),o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.setValueAtTime(base*rnd(.9,1.1),tt);o.frequency.exponentialRampToValueAtTime(base*rnd(1.2,1.6),tt+.05);o.frequency.exponentialRampToValueAtTime(base*rnd(.8,1),tt+.09);
     g.gain.setValueAtTime(0,tt);g.gain.linearRampToValueAtTime(.05,tt+.012);g.gain.exponentialRampToValueAtTime(.0005,tt+.1);const p=ctx.createStereoPanner?ctx.createStereoPanner():null;
@@ -2143,7 +2176,7 @@ land();
  function level(){return Math.pow(v/100,1.4)*2.4}
  async function start(){if(!ctx)build();try{await ctx.resume()}catch(_){}
   if(on)return;on=true;setMix(false);master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setTargetAtTime(level(),ctx.currentTime,.8);
-  padLoop();later(bellLoop,1500);later(chimeLoop,900);later(birdLoop,2500);ui()}
+  padLoop();later(bellLoop,1500);later(chimeLoop,900);later(birdLoop,2500);later(crickLoop,1800);ui()}
  function stop(){if(!on)return;on=false;timers.forEach(clearTimeout);timers=[];if(ctx){master.gain.setTargetAtTime(0,ctx.currentTime,.35);setTimeout(()=>{if(!on&&ctx)ctx.suspend()},1600)}ui()}
  function ui(){box.classList.toggle('on',on);sw.setAttribute('aria-checked',String(on));btn.setAttribute('aria-label',on?'Ambient music, playing':'Ambient music, off');moodEl.textContent=M().name}
  const save=()=>{try{localStorage.setItem('gb-music',on?'1':'0');localStorage.setItem('gb-vol',String(v))}catch(_){}};
