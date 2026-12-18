@@ -712,6 +712,7 @@ nav .logo{white-space:nowrap}
 .ghmore:hover{border-color:var(--acc)}
 @media(max-width:1000px){.ghb{grid-template-columns:repeat(2,minmax(0,1fr))}.gcb.feat{grid-column:auto;flex-direction:column}.gcb.feat .gwin{flex:none;padding:10px 12px 0}.gcb.feat .gwin .dots{border-radius:8px 8px 0 0}.gcb.feat .gwin svg{aspect-ratio:16/8;min-height:0;border-radius:0}.gcb.feat .gbody{padding:14px 16px 16px}.gcb.feat .gbody b{font-size:20px}.gcb.feat .gd{font-size:14px}}
 @media(max-width:640px){.ghb{grid-template-columns:1fr}.gcb.feat{grid-column:auto;flex-direction:column}.gcb.feat .gwin{flex:none;padding:10px 12px 0}.gcb.feat .gwin .dots{border-radius:8px 8px 0 0}.gcb.feat .gwin svg{aspect-ratio:16/8;min-height:0;border-radius:0}.gcb.feat .gbody{padding:14px 16px 16px}.gcb.feat .gbody b{font-size:20px}}
+.pread.soon{cursor:default;background:transparent;color:var(--mute);border:1.5px dashed currentColor;box-shadow:none;transform:none!important;opacity:.9}
 </style>
 <script>try{localStorage.removeItem('gb-theme');const h=new Date().getHours(),m=sessionStorage.getItem('gb-theme')||(h>=18||h<6?'dark':'light');if(m){document.documentElement.dataset.theme=m;document.documentElement.dataset.mode=m}const sn=localStorage.getItem('gb-snow');if(sn)document.documentElement.dataset.snow=sn}catch(e){}</script>
 </head>
@@ -912,7 +913,7 @@ const C=[
   ch:'New joiners chased HR and dug through emails to find out what to do next, with no clear picture of their progress.',
   st:['Researched preboarding versus onboarding needs','Built personas and a user journey','Sketched low-fidelity wireframes','Refined into a high-fidelity dashboard'],
   out:['One place for every onboarding task','Clear progress for new hires and HR','Less back-and-forth email']},
- {f:2,t:'Design system governance',y:'Enterprise product org',role:'Senior UX/UI designer',team:'Design system team',dur:'Oct 2026 · In progress',kind:'a11y',rich:'dsg',
+ {f:2,soon:1,t:'Design system governance',y:'Enterprise product org',role:'Senior UX/UI designer',team:'Design system team',dur:'Oct 2026 · In progress',kind:'a11y',rich:'dsg',
   sum:'A component library documented in Figma, Storybook and Zeroheight had drifted apart. I audited the gap and rebuilt the documentation so it stops reopening.',
   ch:'Designers, engineers and readers each trusted a different source, and the three no longer agreed as a stable release approached.',
   st:['Ran a three-way audit with a second designer, one row per divergence','Turned the audit into a spec for what a component page should contain','Built the new documentation once, on the button, for approval','Proposed a token pipeline from Figma that raises pull requests'],
@@ -984,9 +985,9 @@ function sketch(kind,i){seed=7+i*101;PI=0;let s='';
  return `<svg class="sk" viewBox="0 0 400 300" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">${s}</g></svg>`}
 function leftHTML(i){const c=C[i],f=F[c.f];return `<div class="pc"><span class="pno">No. ${pad2(i)} · ${f.n}</span><h3>${esc(c.t)}</h3><p class="psum">${esc(c.sum)}</p>
  <dl class="pmeta"><div><dt>Role</dt><dd>${esc(c.role)}</dd></div><div><dt>At</dt><dd>${esc(c.y)}</dd></div><div><dt>Status</dt><dd>${esc(c.dur)}</dd></div></dl>
- <div class="sticky" style="--sc:${f.c[0]}">${esc(c.out[0])}</div><button class="pread" data-read="${i}">Read the full story <span aria-hidden="true">→</span></button><span class="pfoot">${i*2+1}</span></div>`}
+ <div class="sticky" style="--sc:${f.c[0]}">${esc(c.out[0])}</div>${c.soon?`<button class="pread soon" disabled aria-disabled="true">Coming soon <span aria-hidden="true">✎</span></button>`:`<button class="pread" data-read="${i}">Read the full story <span aria-hidden="true">→</span></button>`}<span class="pfoot">${i*2+1}</span></div>`}
 function rightHTML(i){const c=C[i];return `<div class="pc pcr"><span class="tape"></span>${sketch(c.kind,i)}<p class="cap">${esc(c.t)}, early sketches</p><span class="pfoot">${i*2+2}</span></div>`}
-function singleHTML(i){const c=C[i],f=F[c.f];return `<div class="pc"><span class="pno">No. ${pad2(i)} · ${f.n}</span><h3>${esc(c.t)}</h3>${sketch(c.kind,i)}<p class="psum">${esc(c.sum)}</p><dl class="pmeta"><div><dt>Role</dt><dd>${esc(c.role)}</dd></div><div><dt>At</dt><dd>${esc(c.y)}</dd></div></dl><div class="sticky" style="--sc:${f.c[0]}">${esc(c.out[0])}</div><button class="pread" data-read="${i}">Read the full story <span aria-hidden="true">→</span></button><span class="pfoot">${i+1}</span></div>`}
+function singleHTML(i){const c=C[i],f=F[c.f];return `<div class="pc"><span class="pno">No. ${pad2(i)} · ${f.n}</span><h3>${esc(c.t)}</h3>${sketch(c.kind,i)}<p class="psum">${esc(c.sum)}</p><dl class="pmeta"><div><dt>Role</dt><dd>${esc(c.role)}</dd></div><div><dt>At</dt><dd>${esc(c.y)}</dd></div></dl><div class="sticky" style="--sc:${f.c[0]}">${esc(c.out[0])}</div>${c.soon?`<button class="pread soon" disabled aria-disabled="true">Coming soon <span aria-hidden="true">✎</span></button>`:`<button class="pread" data-read="${i}">Read the full story <span aria-hidden="true">→</span></button>`}<span class="pfoot">${i+1}</span></div>`}
 const pad2=n=>String(n+1).padStart(2,'0');
 /* pencil drawing: strokes appear one after another with a pencil moving along them */
 const PEN='<g class="pen"><g transform="rotate(-52)"><path d="M0 0 L11 -4.2 L11 4.2 Z" fill="#e8cfa2"/><path d="M0 0 L4.2 -1.6 L4.2 1.6 Z" fill="#3a3a33"/><rect x="11" y="-4.2" width="58" height="8.4" rx="1" fill="#e9b949"/><rect x="11" y="-4.2" width="58" height="2.6" fill="rgba(255,255,255,.3)"/><rect x="69" y="-4.2" width="8" height="8.4" fill="#b9b9b0"/><rect x="77" y="-4.2" width="9" height="8.4" rx="3" fill="#e58a8a"/></g></g>';
@@ -1595,7 +1596,7 @@ function closeDoc(){if(doc.hidden)return;const done=()=>{doc.hidden=true;doc.cla
  if(reduce){done();return}doc.classList.remove('show');
  const a=dsh.animate([{transform:'none'},{transform:'translateY(105%)'}],{duration:440,easing:'cubic-bezier(.55,0,.75,.2)',fill:'forwards'});
  $('#dscrim').animate([{opacity:1},{opacity:0}],{duration:440,fill:'forwards'});a.onfinish=()=>{done();a.cancel();$('#dscrim').getAnimations().forEach(x=>x.cancel())}}
-function docSwap(d){const n=(dcur+d+C.length)%C.length;if(reduce){fillDoc(n);return}doc.classList.remove('show');
+function docSwap(d){let n=(dcur+d+C.length)%C.length;for(let g=0;g<C.length&&C[n].soon;g++)n=(n+d+C.length)%C.length;if(reduce){fillDoc(n);return}doc.classList.remove('show');
  const a=dsh.animate([{transform:'none',opacity:1},{transform:`translateX(${-d*60}px) rotate(${-d*1.5}deg)`,opacity:0}],{duration:220,easing:'ease-in',fill:'forwards'});
  a.onfinish=()=>{fillDoc(n);dsh.scrollTop=0;a.cancel();dsh.animate([{transform:`translateX(${d*60}px) rotate(${d*1.5}deg)`,opacity:0},{transform:'none',opacity:1}],{duration:SSD,easing:SS});requestAnimationFrame(()=>doc.classList.add('show'))}}
 const zoomv=$('#zoomv');zoomv.onclick=()=>{zoomv.hidden=true};
