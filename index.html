@@ -110,6 +110,27 @@ nav .links a:hover{color:var(--fg);background:var(--bg3)}
 @keyframes satblink{50%{opacity:.2}}
 .satmsg .st{display:block}.satmsg .st::after{content:"\258D";margin-left:1px;color:#9fb6ff;animation:satblink .8s steps(2) infinite}.satmsg.done .st::after{display:none}
 .moonmsg .mt{display:block}.moonmsg .mt b{color:#ffe2a0;font-weight:600}.moonmsg .mt small{display:block;margin-top:3px;color:#aab8de;font-size:11.5px}
+
+/* visitor welcome card */
+.wv{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:20px;background:light-dark(rgba(34,52,31,.28),rgba(3,10,28,.55));backdrop-filter:blur(6px) saturate(.9);-webkit-backdrop-filter:blur(6px) saturate(.9);opacity:0;transition:opacity .35s}
+.wv.on{opacity:1}.wv[hidden]{display:none}
+.wvc{position:relative;width:min(420px,100%);padding:30px 28px 22px;border-radius:22px;background:var(--card);color:var(--fg);box-shadow:0 30px 80px var(--shadow),0 0 0 1px var(--line);transform:translateY(18px) scale(.97);transition:transform .5s var(--se);font-family:Poppins,system-ui,sans-serif}
+.wv.on .wvc{transform:none}
+.wvk{display:inline-flex;align-items:center;gap:7px;font:600 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--acc)}
+.wvk::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 8px var(--acc)}
+.wvc h2{font-size:clamp(30px,6vw,40px);margin:12px 0 6px}
+.wvc p{margin:0 0 18px;color:var(--mute);font-size:14px;line-height:1.5}
+.wvc label{display:block;margin:0 0 12px;font-size:12px;font-weight:600;color:var(--mute)}
+.wvc input{display:block;width:100%;margin-top:6px;padding:11px 13px;border-radius:11px;border:1px solid var(--line);background:light-dark(#fff,rgba(255,255,255,.05));color:var(--fg);font:400 15px/1.3 Poppins,system-ui,sans-serif;outline:none;transition:border-color .2s,box-shadow .2s}
+.wvc input:focus{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 22%,transparent)}
+.wvmore{margin:2px 0 14px}.wvmore summary{cursor:pointer;font-size:13px;color:var(--mute);list-style:none}.wvmore summary::-webkit-details-marker{display:none}.wvmore summary::before{content:"+ "}.wvmore[open] summary::before{content:"\2212 "}.wvmore[open] summary{margin-bottom:12px}
+.wvgo{display:flex;width:100%;justify-content:center;align-items:center;gap:8px;padding:14px;border:0;border-radius:12px;background:var(--acc);color:var(--acc-ink);font:600 15px/1 Poppins,system-ui,sans-serif;cursor:pointer;transition:transform .2s var(--se),box-shadow .2s}
+.wvgo:hover{transform:translateY(-1px);box-shadow:0 8px 20px color-mix(in srgb,var(--acc) 35%,transparent)}
+.wvskip{display:block;margin:10px auto 0;padding:6px 10px;border:0;background:none;color:var(--mute);font:500 13px/1 Poppins,system-ui,sans-serif;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.wvc small{display:block;margin-top:12px;text-align:center;color:var(--mute);font-size:11.5px;opacity:.85}
+.wvx{position:absolute;top:14px;right:14px;width:34px;height:34px;border:0;border-radius:50%;background:var(--line);color:var(--fg);font-size:18px;line-height:1;cursor:pointer}
+.hi-toast{position:fixed;left:50%;bottom:26px;z-index:150;padding:12px 20px;border-radius:999px;background:var(--fg);color:var(--bg);font:500 14px/1 Poppins,system-ui,sans-serif;box-shadow:0 12px 30px var(--shadow);transform:translate(-50%,30px);opacity:0;transition:transform .5s var(--se),opacity .3s;pointer-events:none}
+.hi-toast.on{transform:translate(-50%,0);opacity:1}
 .satmsg a{color:#ffd88a;font-weight:600;text-decoration:none;border-bottom:1px solid rgba(255,216,138,.5)}
 
 .htext{position:absolute;z-index:3;left:var(--tx,50%);right:clamp(20px,5vw,72px);top:var(--ty,30%);max-width:600px}
@@ -1929,9 +1950,10 @@ let SATC=null;function satSprite(){if(SATC)return SATC;const W=200,H=110,c=docum
  x.fillStyle='#eef1f5';x.beginPath();x.ellipse(0,-33,11,5,0,0,Math.PI*2);x.fill();x.fillStyle='#b8c0cb';x.beginPath();x.ellipse(0,-32,7,2.5,0,0,Math.PI*2);x.fill();
  return SATC=c}
 const SAT={t:-1,wait:6,dur:55,a:0,b:0,c:0,d:0,rot:0,vis:0,x:0,y:0,W:0,hov:0,spd:1,spin:0,pings:[],msg:0,n:0};window.__sat=SAT;
-const SATM=['Hi! I\'m GB-1, Girish\'s tiny satellite. I orbit his portfolio at night.','Live feed: Girish is designing enterprise UX and design systems at WS Audiology.','Mission log: 14+ years in orbit. Launched as a graphic designer in 2010.','Ground station: Hyderabad, India. Signal strength: excellent.','Incoming request? Girish is open to good conversations. <a href="#contact" data-satgo>Beam a message</a>','Tip from orbit: click the tree to shake loose some leaves.','Tip from orbit: switch on ❄ snow mode. There\'s a snowman down there.','Tip from orbit: the night music is generated live in your browser. Try the ♪ button.','Fun fact: every case study lives in the sketchbook under the tree.','Whee! That tickles. Click me 3 times fast for a barrel roll.'];
+const SATM=['Hi! I\'m GB-1, Girish\'s tiny satellite. I orbit his portfolio at night.','Live feed: Girish is designing enterprise UX and design systems at WS Audiology.','Mission log: 14+ years in orbit. Launched as a graphic designer in 2010.','Ground station: Hyderabad, India. Signal strength: excellent.','Incoming request? Girish is open to good conversations. <a href="#contact" data-satgo>Beam a message</a>','Tip from orbit: click the tree to shake loose some leaves.','Tip from orbit: switch on ❄ snow mode. There\'s a snowman down there.','Tip from orbit: the night music is generated live in your browser. Try the ♪ button.','Fun fact: every case study lives in the sketchbook under the tree.','Whee! That tickles. Click me 3 times fast for a barrel roll.','Psst… hover over the moon. It shows tonight\'s real phase, live from your date.'];
 let satT=0,satTyping=0;const satEl=$('#satmsg'),satTx=$('#sattx'),satId=$('#satid');
-function satSay(){const i=SAT.msg%SATM.length;SAT.msg++;satId.textContent='GB-1 · transmission '+(i+1)+'/'+SATM.length;const html=SATM[i],plain=html.replace(/<[^>]+>/g,'');
+function satSay(){const who=window.gbVisitor&&gbVisitor();if(who&&!SAT.greeted){SAT.greeted=1;satId.textContent='GB-1 · personal transmission';const t='Hello '+who+'! GB-1 here, Girish\'s tiny satellite. Thanks for dropping by.';satEl.classList.add('on');satEl.classList.remove('done');clearTimeout(satT);clearInterval(satTyping);let k=0;satTx.textContent='';satTyping=setInterval(()=>{k+=2;if(k>=t.length){clearInterval(satTyping);satTx.textContent=t;satEl.classList.add('done')}else satTx.textContent=t.slice(0,k)},22);satT=setTimeout(()=>satEl.classList.remove('on'),7000);return}
+ const i=SAT.msg%SATM.length;SAT.msg++;satId.textContent='GB-1 · transmission '+(i+1)+'/'+SATM.length;const html=SATM[i],plain=html.replace(/<[^>]+>/g,'');
  satEl.classList.add('on');satEl.classList.remove('done');clearTimeout(satT);clearInterval(satTyping);let k=0;satTx.textContent='';
  satTyping=setInterval(()=>{k+=2;if(k>=plain.length){clearInterval(satTyping);satTx.innerHTML=html;satEl.classList.add('done')}else satTx.textContent=plain.slice(0,k)},22);
  satT=setTimeout(()=>satEl.classList.remove('on'),7000)}
@@ -1988,7 +2010,8 @@ function moonSprite(R){const age=moonAge(),k=Math.round(R*DPR)+'|'+age.toFixed(2
 const MOON={x:0,y:0,R:0,vis:0,hov:0};
 function drawMoon(nA){if(nA<.02){MOON.vis=0;return}const [mx,my]=toS(MOONU,MOONV),R=CV.w*MOONR,inf=moonInfo(),pul=1+.06*Math.sin(ht*.8),gl=.3+.7*inf.il;
  MOON.x=mx;MOON.y=my;MOON.R=R;MOON.vis=nA>.5;
- glow(mx,my,R*5.2*pul,'250,236,190',nA*.16*gl);glow(mx,my,R*2*pul,'255,244,210',nA*.2*gl);fc.globalCompositeOperation='source-over';
+ const hb=MOON.hov?1.6:1;glow(mx,my,R*5.2*pul*(MOON.hov?1.1:1),'250,236,190',nA*.16*gl*hb);glow(mx,my,R*2*pul,'255,244,210',nA*.2*gl*hb);fc.globalCompositeOperation='source-over';
+ if(!MOON.hov&&!reduce){const ph=(ht%6.5)/2.2;if(ph<1){fc.strokeStyle=`rgba(255,236,190,${(nA*.55*(1-ph)).toFixed(3)})`;fc.lineWidth=1.5*(1-ph)+.5;fc.beginPath();fc.arc(mx,my,R*(1.08+ph*.9),0,7);fc.stroke()}}
  const sp=moonSprite(R),S=sp.width/DPR;fc.save();fc.translate(mx,my);fc.rotate(inf.wax?MTILT:Math.PI-MTILT);fc.globalAlpha=nA;fc.drawImage(sp,-S/2,-S/2,S,S);fc.restore();fc.globalAlpha=1;
  if(MOON.hov){fc.strokeStyle=`rgba(255,236,190,${(nA*(.3+.15*Math.sin(ht*4))).toFixed(3)})`;fc.lineWidth=1;fc.setLineDash([3,5]);fc.beginPath();fc.arc(mx,my,R*1.3,0,7);fc.stroke();fc.setLineDash([])}}
 const moonEl=$('#moonmsg'),moonT=$('#moont'),moonH=$('#moonh');
@@ -2149,7 +2172,7 @@ function snowStep(dt,night){const sA=mixS;if(sA<.01){SF.length=0;SP.length=0;ret
 function inCanopy(x,y){const [u,v]=toU(x,y);return u>.04&&u<.5&&v>0&&v<.33}
 let pmx=null,pmy=null,pmt=0;
 hero.addEventListener('pointerleave',()=>{SAT.hov=0;MOON.hov=0;moonShow(false);hero.style.cursor=''});
-hero.addEventListener('pointermove',e=>{const h=hero.getBoundingClientRect(),x=e.clientX-h.left,y=e.clientY-h.top,hv=moonHit(x,y)&&!e.target.closest('a,button,#hl,.satmsg');if(hv!==!!MOON.hov){MOON.hov=hv?1:0;moonShow(hv);if(!SAT.hov)hero.style.cursor=hv?'help':''}});
+hero.addEventListener('pointermove',e=>{const h=hero.getBoundingClientRect(),x=e.clientX-h.left,y=e.clientY-h.top,hv=moonHit(x,y)&&!e.target.closest('a,button,#hl,.satmsg');if(hv!==!!MOON.hov){MOON.hov=hv?1:0;moonShow(hv);if(!SAT.hov)hero.style.cursor=hv?'pointer':''}});
 hero.addEventListener('pointermove',e=>{if(reduce)return;const h=hero.getBoundingClientRect(),x=e.clientX-h.left,y=e.clientY-h.top,t=performance.now();{const hv=satHit(x,y)&&!e.target.closest('a,button,#hl');if(hv!==!!SAT.hov){SAT.hov=hv?1:0;hero.style.cursor=hv?'pointer':''}}
  if(pmx!=null&&inCanopy(x,y)){const sp=Math.hypot(x-pmx,y-pmy)/Math.max(1,t-pmt)*1000;if(sp>250){shake=Math.min(1.6,shake+.12);if(t-lastShake>200){lastShake=t;if(mixS>.5&&Math.random()<.6)spawnClump(x,y+6);else spawnLeaf(x,y+8,true)}}}pmx=x;pmy=y;pmt=t});
 hero.addEventListener('pointerleave',()=>{pmx=null});
@@ -2310,6 +2333,47 @@ function loop(now){const dt=Math.min(.05,(now-prev)/1000);prev=now;
 requestAnimationFrame(loop);
 setTimeout(()=>hangs.forEach((h,i)=>h.w+=(i%2?1:-1)*.02),400);
 }
+</script>
+<div class="wv" id="wv" hidden role="dialog" aria-modal="true" aria-labelledby="wvh">
+ <form class="wvc" id="wvf" autocomplete="on">
+  <button type="button" class="wvx" id="wvx" aria-label="Skip and enter">&times;</button>
+  <span class="wvk">Welcome to the meadow</span>
+  <h2 id="wvh">Hi! Who's visiting?</h2>
+  <p>Tell me a little about yourself so I know who stopped by. Totally optional.</p>
+  <label>Name<input name="name" autocomplete="name" maxlength="80" required placeholder="Your name"></label>
+  <label>Designation<input name="designation" autocomplete="organization-title" maxlength="80" placeholder="e.g. Design Manager"></label>
+  <details class="wvmore"><summary>Add company and LinkedIn</summary><label>Company<input name="company" autocomplete="organization" maxlength="80"></label><label>LinkedIn<input name="linkedin" maxlength="160" placeholder="linkedin.com/in/…"></label></details>
+  <button class="wvgo" type="submit">Enter the site <span aria-hidden="true">&rarr;</span></button>
+  <button type="button" class="wvskip" id="wvskip">Skip for now</button>
+  <small>Only used so Girish knows who visited. Never shared.</small>
+ </form>
+</div>
+<div class="hi-toast" id="hitoast" role="status" aria-live="polite"></div>
+<script>
+/* visitor welcome: once per browser, optional; rows go to Girish's Google Sheet via Apps Script */
+(()=>{const VISITOR_URL='';
+ const wv=document.getElementById('wv'),f=document.getElementById('wvf'),toast=document.getElementById('hitoast');
+ let st=null;try{st=JSON.parse(localStorage.getItem('gb-visitor')||'null')}catch(e){}
+ const vid=()=>{let v=localStorage.getItem('gb-vid');if(!v){v=Math.random().toString(36).slice(2,10);try{localStorage.setItem('gb-vid',v)}catch(e){}}return v};
+ const hi=(t,ms)=>{toast.textContent=t;toast.classList.add('on');setTimeout(()=>toast.classList.remove('on'),ms||4200)};
+ window.gbVisitor=()=>st&&st.name?st.name.split(/\s+/)[0]:'';
+ function device(){const u=navigator.userAgent,t=/iPad|Tablet/i.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?'Tablet':/Mobi|Android|iPhone/i.test(u)?'Mobile':'Desktop',
+  b=/Edg\//.test(u)?'Edge':/OPR\//.test(u)?'Opera':/Firefox\//.test(u)?'Firefox':/Chrome\//.test(u)?'Chrome':/Safari\//.test(u)?'Safari':'Other',
+  o=/Windows/.test(u)?'Windows':/iPhone|iPad/.test(u)?'iOS':/Mac OS X/.test(u)?'macOS':/Android/.test(u)?'Android':/Linux/.test(u)?'Linux':'';return [t,b,o].filter(Boolean).join(' · ')}
+ function send(d){const r=document.documentElement,body=Object.assign({location:(()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){return''}})(),device:device(),referrer:document.referrer||'Direct',
+  theme:(r.dataset.mode||'')+(r.dataset.snow==='1'?' + snow':''),vid:vid()},d);if(!VISITOR_URL)return;
+  try{fetch(VISITOR_URL,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)}).catch(()=>{})}catch(e){}}
+ function close(){wv.classList.remove('on');setTimeout(()=>{wv.hidden=true},380);document.removeEventListener('keydown',esc)}
+ function skip(){st={skipped:1,t:Date.now()};try{localStorage.setItem('gb-visitor',JSON.stringify(st))}catch(e){}send({skipped:'yes'});close()}
+ const esc=e=>{if(e.key==='Escape')skip()};
+ f.addEventListener('submit',e=>{e.preventDefault();const v=Object.fromEntries(new FormData(f));Object.keys(v).forEach(k=>v[k]=String(v[k]).trim());if(!v.name){f.elements.name.focus();return}
+  st={name:v.name,designation:v.designation,t:Date.now()};try{localStorage.setItem('gb-visitor',JSON.stringify(st))}catch(e){}
+  send(Object.assign(v,{skipped:'no'}));close();setTimeout(()=>hi('Nice to meet you, '+gbVisitor()+'! Enjoy the walk.'),450)});
+ document.getElementById('wvskip').addEventListener('click',skip);document.getElementById('wvx').addEventListener('click',skip);
+ wv.addEventListener('click',e=>{if(e.target===wv)skip()});
+ if(!st){setTimeout(()=>{wv.hidden=false;requestAnimationFrame(()=>wv.classList.add('on'));document.addEventListener('keydown',esc);setTimeout(()=>f.elements.name.focus({preventScroll:true}),350)},1400)}
+ else if(st.name){setTimeout(()=>hi('Welcome back, '+gbVisitor()+' \u{1F44B}'),1200)}
+})();
 </script>
 </body>
 </html>
