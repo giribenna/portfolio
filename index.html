@@ -2543,7 +2543,7 @@ setTimeout(()=>hangs.forEach((h,i)=>h.w+=(i%2?1:-1)*.02),400);
  document.addEventListener('click',e=>{const t=e.target.closest('a,button');if(!t)return;let v='';
   if(t.matches('a.resume'))v='Resume';else if(t.id==='musT')v='Sound switch';else if(t.id==='sndY')v='Sound on (offer)';else if(t.id==='snowB')v='Snow mode';else if(t.dataset.t)v='Theme '+t.dataset.t;
   else if(t.id==='repin')v='Re-pinned photos';else if(t.matches('.idc'))v='Badge '+((XPN[+t.dataset.x])||'');else if(t.closest('#wv'))return;
-  else if(/^mailto:/.test(t.href||''))v='Email';else if(/^https?:/.test(t.href||'')&&t.host!==location.host)v='Link '+t.host.replace(/^www\./,'');
+  else if(/^mailto:/.test(t.href||''))v='Email';else if(/^https?:/.test(t.href||'')&&t.host!==location.host){const h=t.host.replace(/^www\./,'');v=/linkedin\.com$/.test(h)&&/girish|giribenna/i.test(t.pathname)?'LinkedIn profile':/github\.io$/.test(h)?'Project '+(t.pathname.split('/')[1]||h):'Link '+h}
   if(v)gbT('act',v.trim())},true);
  const XPN=[...document.querySelectorAll('.idc')].map(b=>(b.getAttribute('aria-label')||'').split(':')[0]);
  let lastSent='';
