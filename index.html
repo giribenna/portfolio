@@ -597,6 +597,13 @@ nav .logo{white-space:nowrap}
 .mvol input{flex:1;accent-color:var(--acc);height:28px;cursor:pointer}
 .mnote{margin:10px 0 0;font-size:13px;line-height:1.45;color:var(--mute)}
 .msw:focus-visible,#musB:focus-visible,.mvol input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.sndoff{position:absolute;top:calc(100% + 10px);right:-60px;display:flex;align-items:center;gap:10px;white-space:nowrap;padding:8px 8px 8px 14px;border-radius:99px;background:var(--card);border:1px solid var(--line);box-shadow:0 18px 40px -16px var(--shadow);z-index:39;color:var(--fg);font-size:14px;animation:mpop .45s var(--se)}
+.sndoff[hidden]{display:none}.sndoff svg{width:18px;height:18px;color:var(--acc);flex:none}
+.sndoff .so-y{border:0;border-radius:99px;padding:7px 14px;background:var(--acc);color:#fff;font:inherit;font-weight:600;font-size:13px;cursor:pointer}
+.sndoff .so-x{border:0;background:none;color:var(--mute);width:28px;height:28px;border-radius:50%;cursor:pointer;font-size:13px}.sndoff .so-x:hover{color:var(--fg)}
+.sndoff button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.sndoff.out{opacity:0;transform:translateY(-6px);transition:opacity .3s,transform .3s}
+@media(max-width:700px){.sndoff{right:-100px}}@media(max-width:420px){.sndoff{position:fixed;left:12px;right:12px;top:68px;justify-content:center}}
 @media(max-width:700px){.musp{right:-100px}}
 @media(max-width:420px){#musB{width:38px;height:38px}.musp{position:fixed;left:12px;right:12px;top:68px;width:auto}}
 
@@ -816,12 +823,13 @@ nav .logo{white-space:nowrap}
  <div class="links"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#github">GitHub</a><a href="#words">Kind words</a><a href="#life">Life</a><a href="#contact">Contact</a></div>
  <a class="resume" href="Girish-Benna-Resume.pdf" target="_blank" rel="noopener" aria-label="Resume (PDF, opens in a new tab)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span>Resume</span></a>
  <div class="mus" id="mus">
-  <button id="musB" aria-label="Ambient music" aria-expanded="false" aria-controls="musP" title="Ambient music"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></button>
-  <div class="musp" id="musP" role="group" aria-label="Ambient music controls" hidden>
-   <div class="mrow"><div><b>Ambient music</b><small id="musMood">Meadow morning</small></div><button class="msw" id="musT" role="switch" aria-checked="false" aria-label="Music on or off"><i></i></button></div>
+  <button id="musB" aria-label="Sound" aria-expanded="false" aria-controls="musP" title="Sound"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></button>
+  <div class="musp" id="musP" role="group" aria-label="Sound controls" hidden>
+   <div class="mrow"><div><b>Sound</b><small id="musMood">Meadow morning</small></div><button class="msw" id="musT" role="switch" aria-checked="false" aria-label="Sound on or off"><i></i></button></div>
    <label class="mvol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 9.5a4 4 0 0 1 0 5"/><path d="M18.5 7a8 8 0 0 1 0 10"/></svg><span class="sr">Volume</span><input type="range" id="musV" min="0" max="100" value="45"></label>
-   <p class="mnote">Made live in your browser. It follows the theme: birds by day, crickets at night, chimes and wind with snow.</p>
+   <p class="mnote">Music, page turns and pencil sketching, all made live in your browser. The music follows the theme: birds by day, crickets at night, chimes and wind with snow.</p>
   </div>
+  <div class="sndoff" id="sndOff" role="dialog" aria-label="Sound" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z"/></svg><span>Best with sound</span><button class="so-y" id="sndY">Turn on</button><button class="so-x" id="sndX" aria-label="No thanks">✕</button></div>
  </div>
  <div class="tsw" role="group" aria-label="Theme">
   <button data-t="light" aria-label="Day theme" title="Day"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
@@ -1093,19 +1101,24 @@ function pencilDraw(svg){if(svg.dataset.drawn)return;svg.dataset.drawn='1';
  els.forEach(e=>{if(e.tagName.toLowerCase()==='text'){let bb={x:0,y:0,width:0,height:0};try{bb=e.getBBox()}catch(_){}e.style.opacity=0;items.push({e,txt:1,bb,dur:260});return}
   const dashed=/\s/.test((e.getAttribute('stroke-dasharray')||'').trim());let len=0;try{len=e.getTotalLength()}catch(_){}
   if(dashed){e.style.opacity=0}else{e.setAttribute('pathLength','1');e.style.strokeDasharray='1 1';e.style.strokeDashoffset='1'}
+  const kind=dashed?'dash':((e.getAttribute('d')||'').split('L').length>10?'circle':(+e.getAttribute('stroke-width')<=.8?'hatch':'line'));
   let p0=null;try{p0=e.getPointAtLength(0)}catch(_){}
   const last=items[items.length-1],dur=Math.min(520,40+len*.5);
   /* the doubled strokes of one rough line are drawn together */
   if(last&&!last.txt&&p0&&last.p0&&Math.hypot(p0.x-last.p0.x,p0.y-last.p0.y)<6){last.extra.push({e,dashed});last.dur=Math.max(last.dur,dur);return}
-  items.push({e,dashed,len,p0,dur,extra:[]})});
+  items.push({e,dashed,len,p0,dur,kind,extra:[]})});
  svg.insertAdjacentHTML('beforeend',PEN);const pen=svg.lastElementChild;pen.style.opacity=0;
- let i=0,t0=performance.now()+250,px=null,py=null;
+ let i=0,t0=performance.now()+250,px=null,py=null,au=null,lx=0,ly=0;const snd=()=>sfxOn()&&inView(svg);if(snd()){eraserSound();window.gbDuck&&gbDuck(.8,(items.length*260)|0)}
+ /* graphite scratch level and pitch per stroke kind */
+ const SK={line:[.12,2800],hatch:[.15,3400],circle:[.11,2600],dash:[.06,3000],text:[.07,3200]};
  const setP=(e,dashed,k)=>{if(dashed)e.style.opacity=k.toFixed(3);else e.style.strokeDashoffset=(1-k).toFixed(4)};
- const step=n=>{if(!svg.isConnected)return;let it=items[i];if(!it){pen.style.transition='opacity .6s';pen.style.opacity=0;setTimeout(()=>pen.remove(),700);return}
+ const step=n=>{if(!svg.isConnected){au&&au.stop();return}let it=items[i];if(!it){if(au){au.stop();au=null;if(snd())tapSound()}pen.style.transition='opacity .6s';pen.style.opacity=0;setTimeout(()=>pen.remove(),700);return}
   const k=Math.max(0,Math.min(1,(n-t0)/it.dur));let x,y;
   if(it.txt){it.e.style.opacity=k.toFixed(3);x=it.bb.x+it.bb.width*k;y=it.bb.y+it.bb.height*.75}
   else{setP(it.e,it.dashed,k);it.extra.forEach(o=>setP(o.e,o.dashed,k));let p=null;try{p=it.e.getPointAtLength(it.len*k)}catch(_){}x=p?p.x:0;y=p?p.y:0}
   if(n>=t0){pen.style.opacity=1;const wob=Math.sin(n*.03)*.6;pen.setAttribute('transform',`translate(${(x+wob).toFixed(1)} ${(y).toFixed(1)})`)}
+  if(n>=t0&&k<1&&snd()){au=au||pencilAudio();if(au){const kd=it.txt?'text':it.kind,c=SK[kd]||SK.line,dx=x-lx,dy=y-ly,sp=Math.min(1,Math.hypot(dx,dy)/3);let f=c[1];if(kd==='circle')f+=520*Math.sin(Math.atan2(dy,dx)*2);
+   au.set(c[0]*(.5+.5*sp)*(.75+Math.random()*.5),f)}}else if(au)au.set(0);lx=x;ly=y;
   if(k>=1){i++;t0=n+35}
   svg._pd=requestAnimationFrame(step)};
  svg._pd=requestAnimationFrame(step)}
@@ -1153,9 +1166,33 @@ function animCurl(to,done){const x0=CU.P[0],y0=CU.P[1],t0=performance.now(),dur=
  const st=n=>{if(!CU)return;const k=Math.min(1,(n-t0)/dur),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2,x=x0+(to-x0)*e;setCurl(x,curveY(x)+off*(1-e));if(k<1)requestAnimationFrame(st);else done()};requestAnimationFrame(st)}
 /* sketchbook page-turn sound, synthesised (no audio file): a papery swish of filtered noise sweeping up, then a soft settle as the page lands */
 let PSAC=null,PSBUF=null;
-function pageSound(dur){try{const A=window.AudioContext||window.webkitAudioContext;if(!A)return;PSAC=PSAC||new A();const ac=PSAC;if(ac.state==='suspended')ac.resume();
- if(!PSBUF){const n=ac.sampleRate*1.2|0;PSBUF=ac.createBuffer(1,n,ac.sampleRate);const d=PSBUF.getChannelData(0);for(let i=0;i<n;i++){let v=(Math.random()*2-1)*.55;if(Math.random()<.004)v+=(Math.random()*2-1)*2.2;d[i]=v}}
- const T=ac.currentTime+.01,k=Math.min(1.25,Math.max(.8,(dur||450)/450)),vol=.3;
+/* all sound effects follow the one Sound switch (window.gbSound, set by the music panel) */
+const sfxOn=()=>!!(window.gbSound&&gbSound.on)&&!document.hidden;
+const sfxVol=()=>{const v=window.gbSound?gbSound.v:45;return Math.max(.25,Math.min(1.6,.35+v/70))};
+function sfxCtx(){try{const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;PSAC=PSAC||new A();const ac=PSAC;if(ac.state==='suspended')ac.resume();
+ if(!PSBUF){const n=ac.sampleRate*1.2|0;PSBUF=ac.createBuffer(1,n,ac.sampleRate);const d=PSBUF.getChannelData(0);for(let i=0;i<n;i++){let v=(Math.random()*2-1)*.55;if(Math.random()<.004)v+=(Math.random()*2-1)*2.2;d[i]=v}}return ac}catch(e){return null}}
+const inView=el=>{const r=el.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight&&r.width>0};
+/* pencil on paper: a looping graphite scratch whose level follows the pen; lines steady, circles curve in pitch, hatching quick */
+function pencilAudio(){if(!sfxOn())return null;const ac=sfxCtx();if(!ac)return null;try{
+ const src=ac.createBufferSource();src.buffer=PSBUF;src.loop=true;src.playbackRate.value=.9+Math.random()*.2;
+ const hp=ac.createBiquadFilter();hp.type='highpass';hp.frequency.value=1200;const bp=ac.createBiquadFilter();bp.type='bandpass';bp.frequency.value=2800;bp.Q.value=1.1;
+ const g=ac.createGain();g.gain.value=0;src.connect(hp);hp.connect(bp);bp.connect(g);g.connect(ac.destination);src.start(0,Math.random());let dead=false;
+ return{set(l,f){if(dead)return;const t=ac.currentTime;g.gain.setTargetAtTime(l*sfxVol(),t,l?.012:.008);if(f)bp.frequency.setTargetAtTime(f,t,.02)},
+  stop(){if(dead)return;dead=true;g.gain.setTargetAtTime(0,ac.currentTime,.02);src.stop(ac.currentTime+.25)}}}catch(e){return null}}
+/* soft eraser rub before a sketch redraws: three quick back-and-forth swipes, lower and duller than the pencil */
+function eraserSound(){if(!sfxOn())return;const ac=sfxCtx();if(!ac)return;try{const T=ac.currentTime+.01,v=.3*sfxVol();
+ const src=ac.createBufferSource();src.buffer=PSBUF;const bp=ac.createBiquadFilter();bp.type='bandpass';bp.frequency.setValueAtTime(900,T);bp.Q.value=.7;const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2600;
+ const g=ac.createGain();g.gain.setValueAtTime(0,T);[[0,.07],[.08,.15],[.16,.24]].forEach(([a,b],i)=>{const pk=v*[.8,1,.65][i];g.gain.linearRampToValueAtTime(pk,T+a+(b-a)*.45);g.gain.linearRampToValueAtTime(pk*.15,T+b);bp.frequency.linearRampToValueAtTime(i%2?820:1050,T+b)});
+ g.gain.linearRampToValueAtTime(0,T+.27);src.connect(bp);bp.connect(lp);lp.connect(g);g.connect(ac.destination);src.start(T,Math.random()*.6);src.stop(T+.3)}catch(e){}}
+/* a tiny tap of the pencil on paper when a wireframe is finished */
+function tapSound(){if(!sfxOn())return;const ac=sfxCtx();if(!ac)return;try{const T=ac.currentTime+.01,v=sfxVol();
+ const src=ac.createBufferSource();src.buffer=PSBUF;const bp=ac.createBiquadFilter();bp.type='bandpass';bp.frequency.value=2200;bp.Q.value=2.2;const g=ac.createGain();
+ g.gain.setValueAtTime(0,T);g.gain.linearRampToValueAtTime(1.3*v,T+.002);g.gain.exponentialRampToValueAtTime(.001,T+.035);src.connect(bp);bp.connect(g);g.connect(ac.destination);src.start(T,Math.random()*.8);src.stop(T+.05);
+ const o=ac.createOscillator(),og=ac.createGain();o.frequency.setValueAtTime(950,T);o.frequency.exponentialRampToValueAtTime(520,T+.03);og.gain.setValueAtTime(0,T);og.gain.linearRampToValueAtTime(.05*v,T+.002);og.gain.exponentialRampToValueAtTime(.0005,T+.04);
+ o.connect(og);og.connect(ac.destination);o.start(T);o.stop(T+.05)}catch(e){}}
+function pageSound(dur){if(!sfxOn())return;window.gbDuck&&gbDuck(.65,650);try{const ac=sfxCtx();if(!ac)return;
+
+ const T=ac.currentTime+.01,k=Math.min(1.25,Math.max(.8,(dur||450)/450)),vol=.3*sfxVol();
  const at=(x)=>T+x*k;
  /* crisp paper rustle: bright band-passed noise (energy mostly above 4 kHz) with little crackles */
  const sw=ac.createBufferSource();sw.buffer=PSBUF;sw.playbackRate.value=.95+Math.random()*.1;
@@ -2371,7 +2408,7 @@ land();
 {const box=$('#mus'),btn=$('#musB'),pan=$('#musP'),sw=$('#musT'),vol=$('#musV'),moodEl=$('#musMood');
  const AC=window.AudioContext||window.webkitAudioContext;
  if(!AC){box.style.display='none'}else{
- let ctx=null,master,verb,dry,buses={},on=false,timers=[],noiseBuf=null;
+ let ctx=null,master,verb,dry,buses={},on=false,timers=[],noiseBuf=null,scrollG=null,duckG=null;window.gbSound={on:false,v:45};
  let v=45;try{const s=localStorage.getItem('gb-vol');if(s!=null)v=Math.max(0,Math.min(100,+s||0))}catch(_){}vol.value=v;
  const MOODS={
   day:{name:'Meadow morning',root:62,scale:[0,2,4,7,9],chords:[[0,4,7,11],[5,9,12,16],[9,12,16,19],[7,11,14,17]],pad:.22,bell:.10,gap:[1.6,3.6],birds:1,crick:0,wind:.12,chime:0},
@@ -2385,7 +2422,7 @@ land();
  function impulse(sec){const r=ctx.sampleRate,len=r*sec,b=ctx.createBuffer(2,len,r);for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6)}return b}
  function bus(name,toVerb){const g=ctx.createGain();g.gain.value=0;g.connect(dry);if(toVerb){const s=ctx.createGain();s.gain.value=toVerb;g.connect(s);s.connect(verb)}buses[name]=g;return g}
  function build(){ctx=new AC();master=ctx.createGain();master.gain.value=0;
-  const comp=ctx.createDynamicsCompressor();comp.threshold.value=-18;comp.ratio.value=3;master.connect(comp);comp.connect(ctx.destination);
+  const comp=ctx.createDynamicsCompressor();comp.threshold.value=-18;comp.ratio.value=3;master.connect(comp);scrollG=ctx.createGain();duckG=ctx.createGain();comp.connect(scrollG);scrollG.connect(duckG);duckG.connect(ctx.destination);scrollMix(true);
   dry=ctx.createGain();dry.connect(master);verb=ctx.createConvolver();verb.buffer=impulse(4.5);const vg=ctx.createGain();vg.gain.value=.9;verb.connect(vg);vg.connect(master);
   bus('pad',.7);bus('bell',.8);bus('chime',1.1);bus('birds',.5);bus('crick',.2);bus('wind',.15);
   noiseBuf=ctx.createBuffer(1,ctx.sampleRate*4,ctx.sampleRate);const nd=noiseBuf.getChannelData(0);let b0=0;for(let i=0;i<nd.length;i++){b0=.985*b0+.015*(Math.random()*2-1);nd[i]=b0*8}
@@ -2426,16 +2463,22 @@ land();
     o.connect(g);if(p){p.pan.value=rnd(-.8,.8);g.connect(p);p.connect(buses.birds)}else g.connect(buses.birds);o.start(tt);o.stop(tt+.12)}}
   later(birdLoop,rnd(2.5,7)*1000)}
  function level(){return Math.pow(v/100,1.4)*2.4}
+ /* the music eases down to ~30% while the sketchbook fills the screen, and back up as it scrolls away */
+ const bookEl=document.getElementById('book');
+ function scrollMix(now){if(!ctx||!scrollG||!bookEl)return;const r=bookEl.getBoundingClientRect(),vis=Math.max(0,Math.min(r.bottom,innerHeight)-Math.max(r.top,0)),f=Math.max(0,Math.min(1,vis/Math.max(1,Math.min(r.height,innerHeight)))),e=f*f*(3-2*f);
+  scrollG.gain.setTargetAtTime(1-.7*e,ctx.currentTime,now?.01:.15)}
+ let smq=0;addEventListener('scroll',()=>{if(!on||smq)return;smq=requestAnimationFrame(()=>{smq=0;scrollMix()})},{passive:true});addEventListener('resize',()=>on&&scrollMix());
+ window.gbDuck=(a,ms)=>{if(!ctx||!on||!duckG)return;const t=ctx.currentTime;duckG.gain.cancelScheduledValues(t);duckG.gain.setTargetAtTime(a,t,.08);duckG.gain.setTargetAtTime(1,t+(ms||600)/1000,.4)};
  async function start(){if(!ctx)build();try{await ctx.resume()}catch(_){}
-  if(on)return;on=true;setMix(false);master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setTargetAtTime(level(),ctx.currentTime,.8);
+  if(on)return;on=true;scrollMix(true);setMix(false);master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setTargetAtTime(level(),ctx.currentTime,.8);
   padLoop();later(bellLoop,1500);later(chimeLoop,900);later(birdLoop,2500);later(crickLoop,1800);ui()}
  function stop(){if(!on)return;on=false;timers.forEach(clearTimeout);timers=[];if(ctx){master.gain.setTargetAtTime(0,ctx.currentTime,.35);setTimeout(()=>{if(!on&&ctx)ctx.suspend()},1600)}ui()}
- function ui(){box.classList.toggle('on',on);sw.setAttribute('aria-checked',String(on));btn.setAttribute('aria-label',on?'Ambient music, playing':'Ambient music, off');moodEl.textContent=M().name}
+ function ui(){gbSound.on=on;gbSound.v=v;box.classList.toggle('on',on);sw.setAttribute('aria-checked',String(on));btn.setAttribute('aria-label',on?'Sound, on':'Sound, off');moodEl.textContent=M().name}
  const save=()=>{try{localStorage.setItem('gb-music',on?'1':'0');localStorage.setItem('gb-vol',String(v))}catch(_){}};
  const openP=o=>{pan.hidden=!o;btn.setAttribute('aria-expanded',String(o))};
  btn.addEventListener('click',e=>{e.stopPropagation();const o=pan.hidden;openP(o);if(o&&!on&&!localStorage.getItem('gb-music')){start();save()}});
  sw.addEventListener('click',()=>{on?stop():start();save()});
- vol.addEventListener('input',()=>{v=+vol.value;if(ctx&&on)master.gain.setTargetAtTime(level(),ctx.currentTime,.08);if(v>0&&!on){start()}save()});
+ vol.addEventListener('input',()=>{v=+vol.value;gbSound.v=v;if(ctx&&on)master.gain.setTargetAtTime(level(),ctx.currentTime,.08);if(v>0&&!on){start()}save()});
  document.addEventListener('click',e=>{if(!pan.hidden&&!box.contains(e.target))openP(false)});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pan.hidden){openP(false);btn.focus()}});
  new MutationObserver(()=>{setMix(true);ui()}).observe(root,{attributes:true,attributeFilter:['data-mode','data-snow']});
@@ -2443,6 +2486,13 @@ land();
  /* a visitor who left music on gets it back after their first tap or click (browsers need one) */
  let want=false;try{want=localStorage.getItem('gb-music')==='1'}catch(_){}
  if(want){const go=e=>{if(box.contains(e.target))return;removeEventListener('pointerdown',go,true);removeEventListener('keydown',go,true);start()};addEventListener('pointerdown',go,true);addEventListener('keydown',go,true)}
+ /* the site starts silent; "Best with sound" is offered once per browser, after the welcome card */
+ const off=$('#sndOff');let asked=null;try{asked=localStorage.getItem('gb-music')!=null||localStorage.getItem('gb-sound-offer')}catch(_){asked=1}
+ const hideOff=()=>{if(off.hidden)return;try{localStorage.setItem('gb-sound-offer','1')}catch(_){}off.classList.add('out');setTimeout(()=>{off.hidden=true;off.classList.remove('out')},320)};
+ if(!asked){let tries=0;const when=()=>{const wv=document.getElementById('wv');if(wv&&!wv.hidden&&tries++<300){setTimeout(when,1000);return}
+   setTimeout(()=>{if(on||!pan.hidden){try{localStorage.setItem('gb-sound-offer','1')}catch(_){}return}off.hidden=false;setTimeout(hideOff,14000)},wv&&tries?1500:3500)};setTimeout(when,2500)}
+ $('#sndY').addEventListener('click',e=>{e.stopPropagation();start();save();hideOff()});$('#sndX').addEventListener('click',e=>{e.stopPropagation();hideOff()});
+ btn.addEventListener('click',()=>hideOff());
  ui()}}
 
 /* ---------- main loop ---------- */
@@ -2491,7 +2541,7 @@ setTimeout(()=>hangs.forEach((h,i)=>h.w+=(i%2?1:-1)*.02),400);
   clearTimeout(el._gbt);if(on)el._gbt=setTimeout(()=>gbT('sec',SECN[el.id]),900)}),{threshold:[0,.25,.4,.5,.75]});
  Object.keys(SECN).forEach(id=>{const el=document.getElementById(id);el&&io.observe(el)});
  document.addEventListener('click',e=>{const t=e.target.closest('a,button');if(!t)return;let v='';
-  if(t.matches('a.resume'))v='Resume';else if(t.id==='musT')v='Music';else if(t.id==='snowB')v='Snow mode';else if(t.dataset.t)v='Theme '+t.dataset.t;
+  if(t.matches('a.resume'))v='Resume';else if(t.id==='musT')v='Sound switch';else if(t.id==='sndY')v='Sound on (offer)';else if(t.id==='snowB')v='Snow mode';else if(t.dataset.t)v='Theme '+t.dataset.t;
   else if(t.id==='repin')v='Re-pinned photos';else if(t.matches('.idc'))v='Badge '+((XPN[+t.dataset.x])||'');else if(t.closest('#wv'))return;
   else if(/^mailto:/.test(t.href||''))v='Email';else if(/^https?:/.test(t.href||'')&&t.host!==location.host)v='Link '+t.host.replace(/^www\./,'');
   if(v)gbT('act',v.trim())},true);
