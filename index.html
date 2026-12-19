@@ -1161,15 +1161,18 @@ function pageSound(dur){try{const A=window.AudioContext||window.webkitAudioConte
  const sw=ac.createBufferSource();sw.buffer=PSBUF;sw.playbackRate.value=.95+Math.random()*.1;
  const hp=ac.createBiquadFilter();hp.type='highpass';hp.frequency.value=1600;hp.Q.value=.5;const lp2=ac.createBiquadFilter();lp2.type='lowpass';lp2.frequency.value=7800;lp2.Q.value=.4;
  const bp=ac.createBiquadFilter();bp.type='peaking';bp.frequency.setValueAtTime(5600,T);bp.gain.value=5;bp.Q.value=.8;bp.frequency.linearRampToValueAtTime(4800,at(.36));
- const g=ac.createGain();g.gain.setValueAtTime(0,T);g.gain.linearRampToValueAtTime(.42*vol,at(.05));g.gain.linearRampToValueAtTime(.55*vol,at(.12));g.gain.linearRampToValueAtTime(.45*vol,at(.24));g.gain.linearRampToValueAtTime(.75*vol,at(.27));g.gain.linearRampToValueAtTime(.5*vol,at(.33));g.gain.linearRampToValueAtTime(.18*vol,at(.39));g.gain.exponentialRampToValueAtTime(.002,at(.5));
+ const g=ac.createGain();g.gain.setValueAtTime(0,T);g.gain.linearRampToValueAtTime(.06*vol,at(.04));g.gain.linearRampToValueAtTime(.22*vol,at(.14));g.gain.linearRampToValueAtTime(.28*vol,at(.22));g.gain.linearRampToValueAtTime(.12*vol,at(.25));g.gain.linearRampToValueAtTime(.3*vol,at(.33));g.gain.linearRampToValueAtTime(.1*vol,at(.4));g.gain.exponentialRampToValueAtTime(.002,at(.5));
  sw.connect(hp);hp.connect(lp2);lp2.connect(bp);bp.connect(g);g.connect(ac.destination);sw.start(T,Math.random()*.4);sw.stop(at(.5));
+ /* a papery snap just before the flap */
+ const sn=ac.createBufferSource();sn.buffer=PSBUF;const sb=ac.createBiquadFilter();sb.type='bandpass';sb.frequency.value=3400;sb.Q.value=1.1;const sg=ac.createGain();
+ sg.gain.setValueAtTime(0,at(.26));sg.gain.linearRampToValueAtTime(5.5*vol,at(.268));sg.gain.exponentialRampToValueAtTime(.002,at(.31));sn.connect(sb);sb.connect(sg);sg.connect(ac.destination);sn.start(at(.26),.9);sn.stop(at(.32));
  /* the flap as the page lands: louder, broader, centred lower (~3 kHz) */
- const fl=ac.createBufferSource();fl.buffer=PSBUF;const fb=ac.createBiquadFilter();fb.type='bandpass';fb.frequency.setValueAtTime(3600,at(.34));fb.frequency.exponentialRampToValueAtTime(2400,at(.46));fb.Q.value=.9;
- const fg=ac.createGain();fg.gain.setValueAtTime(0,at(.34));fg.gain.linearRampToValueAtTime(4.6*vol,at(.375));fg.gain.linearRampToValueAtTime(3.3*vol,at(.42));fg.gain.exponentialRampToValueAtTime(.002,at(.5));
- const fl2=ac.createBiquadFilter();fl2.type='lowpass';fl2.frequency.value=4200;fl.connect(fb);fb.connect(fl2);fl2.connect(fg);fg.connect(ac.destination);fl.start(at(.34),.6);fl.stop(at(.52));
+ const fl=ac.createBufferSource();fl.buffer=PSBUF;const fb=ac.createBiquadFilter();fb.type='bandpass';fb.frequency.setValueAtTime(3600,at(.355));fb.frequency.exponentialRampToValueAtTime(2300,at(.46));fb.Q.value=.9;
+ const fg=ac.createGain();fg.gain.setValueAtTime(0,at(.355));fg.gain.linearRampToValueAtTime(5.2*vol,at(.38));fg.gain.linearRampToValueAtTime(3*vol,at(.42));fg.gain.exponentialRampToValueAtTime(.002,at(.49));
+ const fl2=ac.createBiquadFilter();fl2.type='lowpass';fl2.frequency.value=4200;fl.connect(fb);fb.connect(fl2);fl2.connect(fg);fg.connect(ac.destination);fl.start(at(.355),.6);fl.stop(at(.52));
  /* soft low settle */
  const th=ac.createBufferSource();th.buffer=PSBUF;const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=450;const tg=ac.createGain();
- tg.gain.setValueAtTime(0,at(.45));tg.gain.linearRampToValueAtTime(.9*vol,at(.47));tg.gain.exponentialRampToValueAtTime(.002,at(.56));th.connect(lp);lp.connect(tg);tg.connect(ac.destination);th.start(at(.45),.2);th.stop(at(.58))}catch(e){}}
+ tg.gain.setValueAtTime(0,at(.47));tg.gain.linearRampToValueAtTime(.9*vol,at(.49));tg.gain.exponentialRampToValueAtTime(.002,at(.56));th.connect(lp);lp.connect(tg);tg.connect(ac.destination);th.start(at(.47),.2);th.stop(at(.58))}catch(e){}}
 function endCurl(commit){const o=CU;const turned=o.dir>0?commit:!commit;if(commit)pageSound(Math.max(240,Math.abs((turned?-o.W:o.W)-o.P[0])/o.W*480));animCurl(turned?-o.W:o.W,()=>{CURL.style.display='none';if(commit)bi=o.j;CU=null;bRender();bbusy=false})}
 function flip(dir){if(reduce){const j=bi+dir;if(j<0||j>=C.length)return;bi=j;pageSound(320);bRender();return}if(!startCurl(dir))return;endCurl(true)}
 function goTo(k){if(k===bi||bbusy)return;const dir=k>bi?1:-1;if(reduce){bi=k;pageSound(320);bRender();return}if(Math.abs(k-bi)>1){bi=k-dir;bRender()}flip(dir)}
