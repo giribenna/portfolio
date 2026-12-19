@@ -804,6 +804,7 @@ nav .logo{white-space:nowrap}
 :root[data-mode=dark] #hydcard .pcs{border-color:#c79a2a;color:#c79a2a}
 #hydcard.big{width:min(600px,94vw,calc((100vh - 140px) * 1.465))}
 #hydcard .pci{cursor:zoom-in}#hydcard.big .pci{cursor:zoom-out}
+#moonmsg .mhint{display:block;margin-top:5px;font-style:normal;opacity:.7}
 </style>
 <script>try{localStorage.removeItem('gb-theme');const h=new Date().getHours(),m=sessionStorage.getItem('gb-theme')||(h>=18||h<6?'dark':'light');if(m){document.documentElement.dataset.theme=m;document.documentElement.dataset.mode=m}const sn=localStorage.getItem('gb-snow');if(sn)document.documentElement.dataset.snow=sn}catch(e){}</script>
 </head>
@@ -2018,7 +2019,7 @@ function satSay(){const who=window.gbVisitor&&gbVisitor();if(who&&!SAT.greeted){
 satEl.addEventListener('click',e=>{if(e.target.closest('[data-satgo]')){satEl.classList.remove('on')}const hy=e.target.closest('[data-hyd]');if(hy){e.preventDefault();window.hydOpen&&hydOpen(satEl)}e.stopPropagation()});
 document.addEventListener('click',e=>{if(e.target.closest('.satmsg'))return;const h=hero.getBoundingClientRect(),x=e.clientX-h.left,y=e.clientY-h.top;
  if(satEl.classList.contains('on')&&!satHit(x,y)){satEl.classList.remove('on');clearTimeout(satT)}
- if(moonEl.classList.contains('on')&&!moonHit(x,y))moonShow(false)});
+ if(moonEl.classList.contains('on')&&!moonHit(x,y)&&!MSCR.off&&!MSCR.moved)moonShow(false)});
 function satHit(x,y){return SAT.vis&&Math.hypot(x-SAT.x,y-SAT.y)<Math.max(26,SAT.W*.85)}
 function satPing(){const now=performance.now();SAT.n=(SAT.clk||[]).filter(t=>now-t<1200).length+1;SAT.clk=[...(SAT.clk||[]).filter(t=>now-t<1200),now];
  SAT.pings.push({r:0,l:0},{r:0,l:-.18},{r:0,l:-.36});if(SAT.n>=3){SAT.spin=1;SAT.clk=[]}SAT.t=Math.max(0,SAT.t-.04);if(now-(SAT.last||0)>900)satSay();SAT.last=now}
@@ -2040,13 +2041,15 @@ function drawSat(dt,nA){if(SAT.t<0){SAT.wait-=dt;if(SAT.wait>0)return;const r=Ma
 
 /* real moon phase, drawn over the night painting (painted crescent was removed) */
 const MOONU=.91242,MOONV=.20459,MOONR=.0302,MTILT=.674,SYN=29.530588853;
-function moonAge(t){const a=((t||Date.now())-Date.UTC(2000,0,6,18,14))/864e5;return((a%SYN)+SYN)%SYN}
+/* phase scrub: drag / scroll over the moon to travel through the month (MSCR.off in days), eases back to tonight on release */
+const MSCR={off:0,drag:0,sx:0,so:0,moved:0,back:0,idle:0};
+function moonAge(t){const a=((t||(Date.now()+MSCR.off*864e5))-Date.UTC(2000,0,6,18,14))/864e5;return((a%SYN)+SYN)%SYN}
 function moonInfo(){const age=moonAge(),il=(1-Math.cos(2*Math.PI*age/SYN))/2,
  n=age<1||age>28.53?'New moon':age<6.4?'Waxing crescent':age<8.4?'First quarter':age<13.8?'Waxing gibbous':age<15.8?'Full moon':age<21.1?'Waning gibbous':age<23.1?'Last quarter':'Waning crescent',
  toFull=((14.765-age)%SYN+SYN)%SYN,toNew=SYN-age;return{age,il,n,toFull,toNew,wax:age<SYN/2}}
 let MOONC=null,MOONK='';const MTEX=new Image();MTEX.src='moon-tex.jpg';MTEX.onload=()=>{MOONK=''};
 const sstep=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t)};
-function moonSprite(R){const age=moonAge(),r=Math.max(8,Math.round(R*DPR)),k=r+'|'+age.toFixed(2)+'|'+(MTEX.complete&&MTEX.naturalWidth?1:0);if(MOONK===k&&MOONC)return MOONC;MOONK=k;
+function moonSprite(R){const age=moonAge(),r=Math.max(8,Math.round(R*DPR)),k=r+'|'+(MSCR.off?age.toFixed(1):age.toFixed(2))+'|'+(MTEX.complete&&MTEX.naturalWidth?1:0);if(MOONK===k&&MOONC)return MOONC;MOONK=k;
  const P=r*5,m=P/2,mk=()=>{const c=document.createElement('canvas');c.width=c.height=P;return c};
  const T=mk(),tx=T.getContext('2d');tx.fillStyle='rgb(204,204,204)';tx.fillRect(0,0,P,P);if(MTEX.complete&&MTEX.naturalWidth)tx.drawImage(MTEX,m-r*1.024,m-r*1.024,r*2.048,r*2.048);
  const id=tx.getImageData(0,0,P,P),d=id.data,L=mk(),lx=L.getContext('2d'),lid=lx.createImageData(P,P),ld=lid.data;
@@ -2088,17 +2091,23 @@ function drawNightClouds(dt,nA){if(nA<.02||!NCI.complete||!NCI.naturalWidth){cle
  fc.save();fc.beginPath();fc.arc(mx,my,R*1.6,0,7);fc.clip();fc.setTransform(1,0,0,1,0,0);fc.globalAlpha=nA;fc.drawImage(NCC,0,0);fc.restore();fc.globalAlpha=1}
 function clearNightClouds(){if(NCDRAWN){clx.setTransform(1,0,0,1,0,0);clx.clearRect(0,0,clc.width,clc.height);NCDRAWN=0}}
 const MOON={x:0,y:0,R:0,vis:0,hov:0};
-function drawMoon(nA){if(nA<.02){MOON.vis=0;return}const [mx,my]=toS(MOONU,MOONV),R=CV.w*MOONR,inf=moonInfo(),pul=1+.06*Math.sin(ht*.8),gl=.3+.7*inf.il;
+function drawMoon(nA){if(nA<.02){MOON.vis=0;return}moonScrubStep();const [mx,my]=toS(MOONU,MOONV),R=CV.w*MOONR,inf=moonInfo(),pul=1+.06*Math.sin(ht*.8),gl=.3+.7*inf.il;
  MOON.x=mx;MOON.y=my;MOON.R=R;MOON.vis=nA>.5;
- const hb=(MOON.hov?1.6:1)*(1-.65*CLDIM);glow(mx,my,R*5.2*pul*(MOON.hov?1.1:1),'250,236,190',nA*.16*gl*hb);glow(mx,my,R*2*pul,'255,244,210',nA*.2*gl*hb);fc.globalCompositeOperation='source-over';
+ const hb=(MOON.hov?1.6:1)*(1-.65*CLDIM)*(1+.22*Math.sin(ht*.55)+.08*Math.sin(ht*1.37));glow(mx,my,R*5.2*pul*(MOON.hov?1.1:1),'250,236,190',nA*.16*gl*hb);glow(mx,my,R*2*pul,'255,244,210',nA*.2*gl*hb);fc.globalCompositeOperation='source-over';
  if(!MOON.hov&&!reduce){const ph=(ht%6.5)/2.2;if(ph<1){fc.strokeStyle=`rgba(255,236,190,${(nA*.55*(1-ph)).toFixed(3)})`;fc.lineWidth=1.5*(1-ph)+.5;fc.beginPath();fc.arc(mx,my,R*(1.08+ph*.9),0,7);fc.stroke()}}
  const sp=moonSprite(R),S=sp.width/DPR;fc.save();fc.translate(mx,my);fc.globalAlpha=nA;fc.drawImage(sp,-S/2,-S/2,S,S);fc.restore();fc.globalAlpha=1;
  if(MOON.hov){fc.strokeStyle=`rgba(255,236,190,${(nA*(.3+.15*Math.sin(ht*4))).toFixed(3)})`;fc.lineWidth=1;fc.setLineDash([3,5]);fc.beginPath();fc.arc(mx,my,R*1.3,0,7);fc.stroke();fc.setLineDash([])}}
 const moonEl=$('#moonmsg'),moonT=$('#moont'),moonH=$('#moonh');
+let mLast=performance.now();
+function moonScrubStep(){const n=performance.now(),dt=Math.min(.1,(n-mLast)/1000);mLast=n;if(MSCR.drag||!MSCR.off)return;
+ if(n<MSCR.idle)return;if(!MSCR.back){MSCR.back=1;MSCR.off=((MSCR.off%SYN)+SYN*1.5)%SYN-SYN/2}
+ const o=MSCR.off;MSCR.off=reduce?0:o*Math.exp(-dt*2.2)-Math.sign(o)*Math.min(Math.abs(o),dt*.4);if(Math.abs(MSCR.off)<.02){MSCR.off=0;MSCR.back=0;if(!MOON.hov){moonShow(false);return}}
+ if(moonEl.classList.contains('on'))moonShow(true)}
+function moonSet(off){MSCR.off=off;MSCR.back=0;moonShow(true)}
 function moonHit(x,y){return MOON.vis&&Math.hypot(x-MOON.x,y-MOON.y)<MOON.R*1.25}
 function moonShow(on){if(!on){moonEl.classList.remove('on');return}const i=moonInfo(),d=v=>{const n=Math.round(v);return n<=0?'tonight':n===1?'tomorrow':'in '+n+' days'};
- moonH.textContent='Tonight\u2019s moon \u00b7 '+new Date().toLocaleDateString(undefined,{day:'numeric',month:'short'});
- moonT.innerHTML=`<b>${i.n}</b> \u00b7 ${Math.round(i.il*100)}% lit<small>${i.n==='Full moon'?'New moon '+d(i.toNew):'Next full moon '+d(i.toFull)}. The moon on this site follows the real lunar phase for your date.</small>`;
+ const sd=Math.round(MSCR.off);moonH.textContent=(Math.abs(MSCR.off)<.5?'Tonight\u2019s moon \u00b7 ':'Moon on ')+new Date(Date.now()+MSCR.off*864e5).toLocaleDateString(undefined,{day:'numeric',month:'short'})+(Math.abs(MSCR.off)<.5?'':' \u00b7 '+(sd>0?'+':'')+sd+' days');
+ moonT.innerHTML=`<b>${i.n}</b> \u00b7 ${Math.round(i.il*100)}% lit<small>${i.n==='Full moon'?'New moon '+d(i.toNew):'Next full moon '+d(i.toFull)}. ${Math.abs(MSCR.off)<.5?'The moon on this site follows the real lunar phase for your date. ':''}<i class="mhint">Drag or scroll over the moon to travel through the month.</i></small>`;
  const bw=moonEl.offsetWidth/2+12,bx=Math.max(bw,Math.min(HW-bw,MOON.x));moonEl.classList.add('bl');moonEl.style.setProperty('--ax',(50+(MOON.x-bx)/Math.max(1,bw*2-24)*100).toFixed(1)+'%');moonEl.style.translate=`${bx.toFixed(1)}px ${(MOON.y+MOON.R*.6).toFixed(1)}px`;moonEl.classList.add('on')}
 function drawSky(dt,nA,dA){
  if(dA>.02){const [sx,sy]=toS(.925,.265),R=Math.min(HW,HH)*.8;
@@ -2252,13 +2261,22 @@ function snowStep(dt,night){const sA=mixS;if(sA<.01){SF.length=0;SP.length=0;ret
 
 function inCanopy(x,y){const [u,v]=toU(x,y);return u>.04&&u<.5&&v>0&&v<.33}
 let pmx=null,pmy=null,pmt=0;
-hero.addEventListener('pointerleave',()=>{SAT.hov=0;MOON.hov=0;moonShow(false);hero.style.cursor=''});
-hero.addEventListener('pointermove',e=>{const h=hero.getBoundingClientRect(),x=e.clientX-h.left,y=e.clientY-h.top,hv=moonHit(x,y)&&!e.target.closest('a,button,#hl,.satmsg');if(hv!==!!MOON.hov){MOON.hov=hv?1:0;moonShow(hv);if(!SAT.hov)hero.style.cursor=hv?'pointer':''}});
+hero.addEventListener('pointerleave',()=>{SAT.hov=0;MOON.hov=0;if(!MSCR.drag&&!MSCR.off)moonShow(false);hero.style.cursor=''});
+hero.addEventListener('pointerdown',e=>{if(e.button>0||e.target.closest('a,button,#hl,.satmsg'))return;const h=hero.getBoundingClientRect(),x=e.clientX-h.left,y=e.clientY-h.top;if(!moonHit(x,y))return;
+ MSCR.drag=1;MSCR.moved=0;MSCR.sx=x;MSCR.so=MSCR.off;MSCR.back=0;try{hero.setPointerCapture(e.pointerId)}catch(_){}});
+hero.addEventListener('pointermove',e=>{if(!MSCR.drag)return;const h=hero.getBoundingClientRect(),x=e.clientX-h.left,dx=x-MSCR.sx;if(Math.abs(dx)>4)MSCR.moved=1;if(!MSCR.moved)return;
+ e.preventDefault();moonSet(MSCR.so+dx/Math.max(8,MOON.R*.5));hero.style.cursor='grabbing'});
+const mUp=e=>{if(!MSCR.drag)return;MSCR.drag=0;{const h=hero.getBoundingClientRect();MOON.hov=moonHit(e.clientX-h.left,e.clientY-h.top)?1:0}MSCR.idle=performance.now()+900;try{hero.releasePointerCapture(e.pointerId)}catch(_){}hero.style.cursor=MOON.hov?'grab':''};
+hero.addEventListener('pointerup',mUp);hero.addEventListener('pointercancel',mUp);
+hero.addEventListener('wheel',e=>{const h=hero.getBoundingClientRect(),x=e.clientX-h.left,y=e.clientY-h.top;if(!moonHit(x,y))return;e.preventDefault();
+ moonSet(MSCR.off+(Math.abs(e.deltaY)>Math.abs(e.deltaX)?e.deltaY:e.deltaX)*.025);MSCR.idle=performance.now()+1200},{passive:false});
+hero.addEventListener('pointermove',e=>{const h=hero.getBoundingClientRect(),x=e.clientX-h.left,y=e.clientY-h.top,hv=moonHit(x,y)&&!e.target.closest('a,button,#hl,.satmsg');if(MSCR.drag||(MSCR.off&&!hv))return;if(hv!==!!MOON.hov){MOON.hov=hv?1:0;moonShow(hv);if(!SAT.hov&&!MSCR.drag)hero.style.cursor=hv?'grab':''}});
 hero.addEventListener('pointermove',e=>{if(reduce)return;const h=hero.getBoundingClientRect(),x=e.clientX-h.left,y=e.clientY-h.top,t=performance.now();{const hv=satHit(x,y)&&!e.target.closest('a,button,#hl');if(hv!==!!SAT.hov){SAT.hov=hv?1:0;hero.style.cursor=hv?'pointer':''}}
  if(pmx!=null&&inCanopy(x,y)){const sp=Math.hypot(x-pmx,y-pmy)/Math.max(1,t-pmt)*1000;if(sp>250){shake=Math.min(1.6,shake+.12);if(t-lastShake>200){lastShake=t;if(mixS>.5&&Math.random()<.6)spawnClump(x,y+6);else spawnLeaf(x,y+8,true)}}}pmx=x;pmy=y;pmt=t});
 hero.addEventListener('pointerleave',()=>{pmx=null});
 hero.addEventListener('click',e=>{if(e.target.closest('a,button,#satmsg'))return;const h=hero.getBoundingClientRect(),x=e.clientX-h.left,y=e.clientY-h.top;
  if(!reduce&&satHit(x,y)){satPing();return}
+ if(MSCR.moved){MSCR.moved=0;return}
  if(moonHit(x,y)){moonShow(!moonEl.classList.contains('on'));return}
  if(reduce){if(e.target.closest('#hl'))turnWords(null,1);return}
  if(e.target.closest('#hl')){turnWords(x,1);return}
