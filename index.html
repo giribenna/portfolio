@@ -776,6 +776,26 @@ nav .logo{white-space:nowrap}
 .rkn{font-size:13px!important;opacity:.7;margin-top:10px!important}
 @media(max-width:760px){.rjc{grid-template-columns:1fr}}
 .rcard .rfit{margin-top:8px!important}.rcard .rfit b{color:var(--ink);font-weight:600;margin-right:4px}.dsheet.pdf .rcard .rfit b{color:#15181d}
+
+/* Hyderabad: hand-drawn Charminar trigger + tilted postcard */
+.hydb{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:5px;color:inherit;font:inherit;border-radius:6px;white-space:nowrap}
+.hydb span{border-bottom:1.5px dashed color-mix(in srgb,var(--acc) 70%,transparent);padding-bottom:1px}
+.hydb .chm{color:var(--acc);flex:none;margin-top:-3px;transform-origin:50% 90%;transition:filter .3s,transform .3s var(--se)}
+.hydb:hover .chm,.hydb:focus-visible .chm,.hydb[aria-expanded=true] .chm{filter:drop-shadow(0 0 6px color-mix(in srgb,var(--acc) 75%,transparent));animation:chmw .7s ease-in-out}
+.hydb:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+@keyframes chmw{0%,100%{transform:rotate(0)}25%{transform:rotate(-9deg)}55%{transform:rotate(7deg)}80%{transform:rotate(-3deg)}}
+.hydl{margin:14px 0 0;font-weight:600;font-size:15px;color:#1d2a3a;text-shadow:0 1px 18px rgba(255,255,255,.6)}
+:root[data-mode=dark] .hydl{color:#f3f1e8;text-shadow:0 2px 18px rgba(0,0,0,.5)}
+@media(max-width:760px){.hydl,:root[data-mode=dark] .hydl{color:var(--fg);text-shadow:none}}
+#hydcard{position:fixed;z-index:80;left:0;top:0;width:min(380px,86vw);pointer-events:auto}
+#hydcard .pc{background:#fffdf7;padding:9px 9px 0;border-radius:5px;box-shadow:0 2px 4px rgba(40,30,10,.12),0 22px 50px -10px rgba(20,16,8,.45);transform:rotate(var(--rt,-3deg)) scale(.86) translateY(8px);opacity:0;transition:transform .45s cubic-bezier(.2,1.4,.4,1),opacity .25s}
+#hydcard.on .pc{transform:rotate(var(--rt,-3deg));opacity:1}
+#hydcard img{display:block;width:100%;height:auto;border-radius:2px;aspect-ratio:1100/751;background:#f6ead2}
+#hydcard .pcf{display:flex;align-items:center;justify-content:space-between;padding:6px 4px 8px}
+#hydcard .pcc{font:600 22px/1.1 'Caveat',cursive;color:#3a2a17}
+#hydcard .pcs{display:grid;place-items:center;width:34px;height:38px;border:1.5px dashed #d9572d;border-radius:3px;color:#d9572d;transform:rotate(6deg)}
+#hydcard .pcs .chm{width:22px;height:22px}
+:root[data-mode=dark] #hydcard .pcs{border-color:#c79a2a;color:#c79a2a}
 </style>
 <script>try{localStorage.removeItem('gb-theme');const h=new Date().getHours(),m=sessionStorage.getItem('gb-theme')||(h>=18||h<6?'dark':'light');if(m){document.documentElement.dataset.theme=m;document.documentElement.dataset.mode=m}const sn=localStorage.getItem('gb-snow');if(sn)document.documentElement.dataset.snow=sn}catch(e){}</script>
 </head>
@@ -805,7 +825,7 @@ nav .logo{white-space:nowrap}
 <header id="hero">
  <div class="hscene" id="hscene" aria-hidden="true"><img class="hx hd" src="hero-day.jpg" alt=""><img class="hx hn" src="hero-night.jpg" alt=""><img class="hx hsd" src="hero-snow-day.jpg" alt=""><img class="hx hsn" src="hero-snow-night.jpg" alt=""><img class="hd" src="hero-day.jpg" alt=""><img class="hn" src="hero-night.jpg" alt=""><img class="hsd" src="hero-snow-day.jpg" alt=""><img class="hsn" src="hero-snow-night.jpg" alt=""><canvas id="hgl"></canvas><canvas id="hcl"></canvas></div><div class="hfade" aria-hidden="true"></div>
  <div class="htext">
-  <p class="kick"><b>Girish Benna</b> · Senior UX/UI designer, 14+ years crafting intuitive digital experiences</p>
+  <p class="kick"><b>Girish Benna</b> · Senior UX/UI designer, 14+ years crafting intuitive digital experiences · <button class="hydb" type="button" aria-haspopup="dialog" aria-label="Hyderabad, see a postcard of home"><svg class="chm" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M2.6 21.2h18.8"/><path d="M5.6 3.2v1.3M18.4 3.2v1.3"/><path d="M4.3 7.9c.1-1.9.6-3.1 1.3-3.4.7.3 1.2 1.5 1.3 3.4M17.1 7.9c.1-1.9.6-3.1 1.3-3.4.7.3 1.2 1.5 1.3 3.4"/><path d="M4.4 7.9h2.4M17.2 7.9h2.4"/><path d="M4.6 7.9l.1 13.2M6.6 7.9l-.1 13.2M17.4 7.9l.1 13.2M19.4 7.9l-.1 13.2"/><path d="M4.2 12.1h2.8M4.2 16h2.8M17 12.1h2.8M17 16h2.8"/><path d="M6.6 10.2h10.8"/><path d="M6.6 12.6h10.8"/><path d="M8.6 12.6v-1.1M10.6 12.6v-1.1M12.6 12.6v-1.1M14.6 12.6v-1.1"/><path d="M9.4 21.1v-4.6c0-1.7 1.1-2.9 2.6-2.9s2.6 1.2 2.6 2.9v4.6"/></svg><span>Hyderabad</span></button></p>
   <h1 id="hl" aria-live="polite"><span class="sr" id="hlsr"></span><span id="hlv" aria-hidden="true"></span></h1>
   <p class="hsub"><span id="hint1">Leaves that land on the words change them. Shake the tree for more.</span><a href="#work">See the work</a></p>
  </div>
@@ -880,6 +900,7 @@ nav .logo{white-space:nowrap}
  </div>
 </section>
 
+<div id="hydcard" role="dialog" aria-label="Postcard from Hyderabad" hidden><div class="pc"><img src="hyd.jpg" alt="Illustrated postcard of Hyderabad: Charminar, Golconda Fort, the metro, a pot of biryani and an auto rickshaw" loading="lazy" decoding="async"><div class="pcf"><span class="pcc">Home · Hyderabad, India</span><span class="pcs"><svg class="chm" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M2.6 21.2h18.8"/><path d="M5.6 3.2v1.3M18.4 3.2v1.3"/><path d="M4.3 7.9c.1-1.9.6-3.1 1.3-3.4.7.3 1.2 1.5 1.3 3.4M17.1 7.9c.1-1.9.6-3.1 1.3-3.4.7.3 1.2 1.5 1.3 3.4"/><path d="M4.4 7.9h2.4M17.2 7.9h2.4"/><path d="M4.6 7.9l.1 13.2M6.6 7.9l-.1 13.2M17.4 7.9l.1 13.2M19.4 7.9l-.1 13.2"/><path d="M4.2 12.1h2.8M4.2 16h2.8M17 12.1h2.8M17 16h2.8"/><path d="M6.6 10.2h10.8"/><path d="M6.6 12.6h10.8"/><path d="M8.6 12.6v-1.1M10.6 12.6v-1.1M12.6 12.6v-1.1M14.6 12.6v-1.1"/><path d="M9.4 21.1v-4.6c0-1.7 1.1-2.9 2.6-2.9s2.6 1.2 2.6 2.9v4.6"/></svg></span></div></div></div>
 <section id="contact">
  <div class="copy">
   <h2>Let's make something people love using.</h2>
@@ -889,6 +910,7 @@ nav .logo{white-space:nowrap}
    <a href="https://www.linkedin.com/in/girish-benna-27962329/" target="_blank" rel="noopener"><svg class="bi" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a>
    <a href="https://www.behance.net/girishbenna" target="_blank" rel="noopener"><svg class="bi" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="currentColor"><path d="M6.94 5.5c.75 0 1.43.06 2.05.2.62.13 1.14.35 1.58.65.44.3.78.7 1.02 1.2.24.5.36 1.12.36 1.85 0 .79-.18 1.45-.54 1.98-.36.53-.89.96-1.6 1.3.97.28 1.69.77 2.17 1.47.48.7.71 1.54.71 2.53 0 .8-.15 1.49-.46 2.07-.31.58-.72 1.06-1.24 1.43-.52.37-1.12.64-1.79.82-.67.17-1.36.26-2.07.26H0V5.5h6.94zm-.42 6.2c.62 0 1.13-.15 1.53-.44.4-.3.6-.78.6-1.44 0-.37-.07-.67-.2-.91a1.5 1.5 0 0 0-.54-.56c-.22-.13-.48-.23-.77-.28-.29-.05-.6-.07-.91-.07H3.27v3.7h3.25zm.18 6.5c.34 0 .67-.03.98-.1.31-.07.59-.18.82-.34.24-.16.43-.37.57-.64.14-.27.21-.62.21-1.03 0-.82-.23-1.4-.69-1.75-.46-.35-1.07-.52-1.83-.52H3.27v4.38H6.7zm9.97-.07c.43.42 1.05.63 1.86.63.58 0 1.08-.15 1.5-.44.42-.29.67-.6.77-.92h2.55c-.41 1.27-1.03 2.17-1.88 2.72-.84.55-1.86.82-3.05.82-.83 0-1.57-.13-2.24-.4a4.67 4.67 0 0 1-1.69-1.13 5.1 5.1 0 0 1-1.07-1.75 6.43 6.43 0 0 1-.38-2.24c0-.79.13-1.53.39-2.21a5.2 5.2 0 0 1 2.86-2.97c.66-.28 1.39-.42 2.19-.42.89 0 1.67.17 2.33.52.66.35 1.21.81 1.64 1.4.43.58.74 1.25.93 2 .19.75.26 1.53.2 2.35h-7.6c.04.92.28 1.6.71 2.03zm3.28-5.44c-.34-.38-.87-.57-1.58-.57-.46 0-.84.08-1.14.23-.3.16-.55.35-.73.57-.18.23-.31.47-.38.72-.07.25-.12.48-.13.68h4.7c-.07-.73-.33-1.26-.67-1.63zM15.4 6.3h5.88v1.43H15.4z"/></svg>Behance</a>
   </div>
+  <p class="hydl"><button class="hydb" type="button" aria-haspopup="dialog"><svg class="chm" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M2.6 21.2h18.8"/><path d="M5.6 3.2v1.3M18.4 3.2v1.3"/><path d="M4.3 7.9c.1-1.9.6-3.1 1.3-3.4.7.3 1.2 1.5 1.3 3.4M17.1 7.9c.1-1.9.6-3.1 1.3-3.4.7.3 1.2 1.5 1.3 3.4"/><path d="M4.4 7.9h2.4M17.2 7.9h2.4"/><path d="M4.6 7.9l.1 13.2M6.6 7.9l-.1 13.2M17.4 7.9l.1 13.2M19.4 7.9l-.1 13.2"/><path d="M4.2 12.1h2.8M4.2 16h2.8M17 12.1h2.8M17 16h2.8"/><path d="M6.6 10.2h10.8"/><path d="M6.6 12.6h10.8"/><path d="M8.6 12.6v-1.1M10.6 12.6v-1.1M12.6 12.6v-1.1M14.6 12.6v-1.1"/><path d="M9.4 21.1v-4.6c0-1.7 1.1-2.9 2.6-2.9s2.6 1.2 2.6 2.9v4.6"/></svg><span>Based in Hyderabad, India</span></button></p>
  </div>
  <div class="scene" id="scene" aria-hidden="true">
   <img class="fx-ext day" src="footer-day.jpg" alt=""><img class="fx-ext night" src="footer-night.jpg" alt=""><img class="fx-ext sday" src="footer-snow-day.jpg" alt=""><img class="fx-ext snight" src="footer-snow-night.jpg" alt="">
@@ -1978,14 +2000,14 @@ let SATC=null;function satSprite(){if(SATC)return SATC;const W=200,H=110,c=docum
  x.fillStyle='#eef1f5';x.beginPath();x.ellipse(0,-33,11,5,0,0,Math.PI*2);x.fill();x.fillStyle='#b8c0cb';x.beginPath();x.ellipse(0,-32,7,2.5,0,0,Math.PI*2);x.fill();
  return SATC=c}
 const SAT={t:-1,wait:6,dur:55,a:0,b:0,c:0,d:0,rot:0,vis:0,x:0,y:0,W:0,hov:0,spd:1,spin:0,pings:[],msg:0,n:0};window.__sat=SAT;
-const SATM=['Hi! I\'m GB-1, Girish\'s tiny satellite. I orbit his portfolio at night.','Live feed: Girish is designing enterprise UX and design systems at WS Audiology.','Mission log: 14+ years in orbit. Launched as a graphic designer in 2010.','Ground station: Hyderabad, India. Signal strength: excellent.','Incoming request? Girish is open to good conversations. <a href="#contact" data-satgo>Beam a message</a>','Tip from orbit: click the tree to shake loose some leaves.','Tip from orbit: switch on ❄ snow mode. There\'s a snowman down there.','Tip from orbit: the night music is generated live in your browser. Try the ♪ button.','Fun fact: every case study lives in the sketchbook under the tree.','Whee! That tickles. Click me 3 times fast for a barrel roll.','Psst… hover over the moon. It shows tonight\'s real phase, live from your date.'];
+const SATM=['Hi! I\'m GB-1, Girish\'s tiny satellite. I orbit his portfolio at night.','Live feed: Girish is designing enterprise UX and design systems at WS Audiology.','Mission log: 14+ years in orbit. Launched as a graphic designer in 2010.','Ground station: Hyderabad, India. Signal strength: excellent. <a href="#" data-hyd>See home</a>','Incoming request? Girish is open to good conversations. <a href="#contact" data-satgo>Beam a message</a>','Tip from orbit: click the tree to shake loose some leaves.','Tip from orbit: switch on ❄ snow mode. There\'s a snowman down there.','Tip from orbit: the night music is generated live in your browser. Try the ♪ button.','Fun fact: every case study lives in the sketchbook under the tree.','Whee! That tickles. Click me 3 times fast for a barrel roll.','Psst… hover over the moon. It shows tonight\'s real phase, live from your date.'];
 let satT=0,satTyping=0;const satEl=$('#satmsg'),satTx=$('#sattx'),satId=$('#satid');
 function satSay(){const who=window.gbVisitor&&gbVisitor();if(who&&!SAT.greeted){SAT.greeted=1;satId.textContent='GB-1 · personal transmission';const t='Hello '+who+'! GB-1 here, Girish\'s tiny satellite. Thanks for dropping by.';satEl.classList.add('on');satEl.classList.remove('done');clearTimeout(satT);clearInterval(satTyping);let k=0;satTx.textContent='';satTyping=setInterval(()=>{k+=2;if(k>=t.length){clearInterval(satTyping);satTx.textContent=t;satEl.classList.add('done')}else satTx.textContent=t.slice(0,k)},22);satT=setTimeout(()=>satEl.classList.remove('on'),7000);return}
  const i=SAT.msg%SATM.length;SAT.msg++;satId.textContent='GB-1 · transmission '+(i+1)+'/'+SATM.length;const html=SATM[i],plain=html.replace(/<[^>]+>/g,'');
  satEl.classList.add('on');satEl.classList.remove('done');clearTimeout(satT);clearInterval(satTyping);let k=0;satTx.textContent='';
  satTyping=setInterval(()=>{k+=2;if(k>=plain.length){clearInterval(satTyping);satTx.innerHTML=html;satEl.classList.add('done')}else satTx.textContent=plain.slice(0,k)},22);
  satT=setTimeout(()=>satEl.classList.remove('on'),7000)}
-satEl.addEventListener('click',e=>{if(e.target.closest('[data-satgo]')){satEl.classList.remove('on')}e.stopPropagation()});
+satEl.addEventListener('click',e=>{if(e.target.closest('[data-satgo]')){satEl.classList.remove('on')}const hy=e.target.closest('[data-hyd]');if(hy){e.preventDefault();window.hydOpen&&hydOpen(satEl)}e.stopPropagation()});
 document.addEventListener('click',e=>{if(e.target.closest('.satmsg'))return;const h=hero.getBoundingClientRect(),x=e.clientX-h.left,y=e.clientY-h.top;
  if(satEl.classList.contains('on')&&!satHit(x,y)){satEl.classList.remove('on');clearTimeout(satT)}
  if(moonEl.classList.contains('on')&&!moonHit(x,y))moonShow(false)});
@@ -2424,6 +2446,26 @@ setTimeout(()=>hangs.forEach((h,i)=>h.w+=(i%2?1:-1)*.02),400);
  wv.addEventListener('click',e=>{if(e.target===wv)skip()});
  if(!st){setTimeout(()=>{wv.hidden=false;requestAnimationFrame(()=>wv.classList.add('on'));document.addEventListener('keydown',esc);setTimeout(()=>f.elements.name.focus({preventScroll:true}),350)},1400)}
  else if(st.name){setTimeout(()=>hi('Welcome back, '+gbVisitor()+' \u{1F44B}'),1200)}
+})();
+</script>
+<script>
+/* Hyderabad postcard: hover (mouse) or tap/click opens it beside the trigger; Esc / outside click closes */
+(()=>{const card=document.getElementById('hydcard');if(!card)return;let cur=null,hideT=0;
+ function place(a){const r=a.getBoundingClientRect(),w=card.offsetWidth,h=card.offsetHeight,vw=innerWidth,vh=innerHeight,g=12;
+  let x=Math.min(Math.max(10,r.left+r.width/2-w/2),vw-w-10),y=r.bottom+g;if(y+h>vh-10)y=r.top-h-g;if(y<10)y=Math.max(10,(vh-h)/2);card.style.left=x+'px';card.style.top=y+'px'}
+ function open(a){clearTimeout(hideT);if(cur&&cur!==a)cur.setAttribute&&cur.setAttribute('aria-expanded','false');cur=a;a.setAttribute&&a.setAttribute('aria-expanded','true');
+  card.style.setProperty('--rt',(Math.random()<.5?-1:1)*(2+Math.random()*2.5)+'deg');card.hidden=false;place(a);requestAnimationFrame(()=>{place(a);card.classList.add('on')})}
+ function close(){clearTimeout(hideT);if(!cur)return;cur.setAttribute&&cur.setAttribute('aria-expanded','false');cur=null;card.classList.remove('on');hideT=setTimeout(()=>{if(!cur)card.hidden=true},300)}
+ window.hydOpen=open;
+ document.querySelectorAll('.hydb').forEach(b=>{b.setAttribute('aria-expanded','false');
+  b.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')open(b)});
+  b.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){hideT=setTimeout(()=>{if(!card.matches(':hover'))close()},220)}});
+  b.addEventListener('click',e=>{e.stopPropagation();if(cur===b&&card.classList.contains('on')&&e.pointerType!=='mouse'&&e.detail!==0)close();else open(b)})});
+ card.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&cur&&cur.classList&&cur.classList.contains('hydb'))hideT=setTimeout(close,220)});
+ card.addEventListener('pointerenter',()=>clearTimeout(hideT));
+ card.addEventListener('click',e=>e.stopPropagation());
+ document.addEventListener('click',()=>close());document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+ addEventListener('scroll',()=>{if(cur&&cur.isConnected)place(cur)},{passive:true});addEventListener('resize',()=>{if(cur)place(cur)});
 })();
 </script>
 </body>
