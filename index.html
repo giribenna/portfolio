@@ -2351,7 +2351,7 @@ setTimeout(()=>hangs.forEach((h,i)=>h.w+=(i%2?1:-1)*.02),400);
 <div class="hi-toast" id="hitoast" role="status" aria-live="polite"></div>
 <script>
 /* visitor welcome: once per browser, optional; rows go to Girish's Google Sheet via Apps Script */
-(()=>{const VISITOR_URL='';
+(()=>{const VISITOR_URL='https://script.google.com/macros/s/AKfycbwU6uFejS-nP6uM2otrN7PpnuQeOwq2aWpjwg5bAJkYzSl2sTIdSPVXXH932p0GbPLFHA/exec';
  const wv=document.getElementById('wv'),f=document.getElementById('wvf'),toast=document.getElementById('hitoast');
  let st=null;try{st=JSON.parse(localStorage.getItem('gb-visitor')||'null')}catch(e){}
  const vid=()=>{let v=localStorage.getItem('gb-vid');if(!v){v=Math.random().toString(36).slice(2,10);try{localStorage.setItem('gb-vid',v)}catch(e){}}return v};
