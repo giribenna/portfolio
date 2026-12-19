@@ -98,6 +98,7 @@ nav .links a:hover{color:var(--fg);background:var(--bg3)}
 .hscene .hn{opacity:0;transition:opacity .9s ease}
 :root[data-mode=dark] .hscene .hn{opacity:1}
 .hscene canvas{opacity:0;transition:opacity .4s}
+.hscene #hcl{opacity:1;pointer-events:none}
 .hscene.gl canvas{opacity:1}
 .hscene.gl img:not(.hx){visibility:hidden}
 #hfx{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
@@ -802,7 +803,7 @@ nav .logo{white-space:nowrap}
 </nav>
 
 <header id="hero">
- <div class="hscene" id="hscene" aria-hidden="true"><img class="hx hd" src="hero-day.jpg" alt=""><img class="hx hn" src="hero-night.jpg" alt=""><img class="hx hsd" src="hero-snow-day.jpg" alt=""><img class="hx hsn" src="hero-snow-night.jpg" alt=""><img class="hd" src="hero-day.jpg" alt=""><img class="hn" src="hero-night.jpg" alt=""><img class="hsd" src="hero-snow-day.jpg" alt=""><img class="hsn" src="hero-snow-night.jpg" alt=""><canvas id="hgl"></canvas></div><div class="hfade" aria-hidden="true"></div>
+ <div class="hscene" id="hscene" aria-hidden="true"><img class="hx hd" src="hero-day.jpg" alt=""><img class="hx hn" src="hero-night.jpg" alt=""><img class="hx hsd" src="hero-snow-day.jpg" alt=""><img class="hx hsn" src="hero-snow-night.jpg" alt=""><img class="hd" src="hero-day.jpg" alt=""><img class="hn" src="hero-night.jpg" alt=""><img class="hsd" src="hero-snow-day.jpg" alt=""><img class="hsn" src="hero-snow-night.jpg" alt=""><canvas id="hgl"></canvas><canvas id="hcl"></canvas></div><div class="hfade" aria-hidden="true"></div>
  <div class="htext">
   <p class="kick"><b>Girish Benna</b> · Senior UX/UI designer, 14+ years crafting intuitive digital experiences</p>
   <h1 id="hl" aria-live="polite"><span class="sr" id="hlsr"></span><span id="hlv" aria-hidden="true"></span></h1>
@@ -1877,7 +1878,7 @@ const GLOWS={};function glowSprite(col){if(GLOWS[col])return GLOWS[col];const c=
 function softGlow(ctx2,x,y,r,col,a){if(!(a>.01)||!(r>.5)||!isFinite(x)||!isFinite(y))return;ctx2.globalAlpha=Math.min(1,a);ctx2.drawImage(glowSprite(col),x-r,y-r,r*2,r*2);ctx2.globalAlpha=1}
 /* ---------- painted hero ---------- */
 const hero=$('#hero');let turnWords=()=>{};
-{const hl=$('#hl'),hlv=$('#hlv'),hlsr=$('#hlsr'),hsc=$('#hscene'),glc=$('#hgl'),fxc=$('#hfx'),fc=fxc.getContext('2d'),htext=hero.querySelector('.htext');
+{const hl=$('#hl'),hlv=$('#hlv'),hlsr=$('#hlsr'),hsc=$('#hscene'),glc=$('#hgl'),fxc=$('#hfx'),fc=fxc.getContext('2d'),clc=$('#hcl'),clx=clc.getContext('2d'),htext=hero.querySelector('.htext');
 const PHR=['Better experiences?','Designed.','Users? No, people.','Empowered.','Messy product flows?','Simplified.','Scaling a design system?','Systematized.'];
 const IW=1914,IH=822;let ph=0,turning=0,lastTurn=0,HW=0,HH=0,DPR=1,CV={w:1,h:1,ox:0,oy:0},WR=[];
 const isNight=()=>root.dataset.mode==='dark';
@@ -1928,7 +1929,7 @@ function layout(){const r=hero.getBoundingClientRect();HW=r.width;HH=r.height;co
  hsc.style.setProperty('--fx',fxp*100+'%');hsc.style.setProperty('--fy','0%');
  CV={w:cw,h:IH*sc0,ox:wide?(HW-cw)/2:(HW-cw)*fxp,oy:0};
  if(!mob){const x=toS(.40,0)[0],y=toS(0,.29)[1];htext.style.setProperty('--tx',Math.round(Math.max(HW*.36,Math.min(x,HW-640)))+'px');htext.style.setProperty('--ty',Math.round(Math.max(HH*.18,Math.min(y,HH*.32)))+'px')}
- DPR=HW<700?1:Math.min(devicePixelRatio||1,1.5);fxc.width=Math.round(HW*DPR);fxc.height=Math.round(HH*DPR);
+ DPR=HW<700?1:Math.min(devicePixelRatio||1,1.5);fxc.width=Math.round(HW*DPR);fxc.height=Math.round(HH*DPR);clc.width=fxc.width;clc.height=fxc.height;
  if(gl){glc.width=Math.round(HW*DPR);glc.height=Math.round(HH*DPR);gl.viewport(0,0,glc.width,glc.height)}
  measureWords();STARS=Array.from({length:wide?140:80},(_,i)=>({x:.5+Math.random()*((wide?(HW-CV.ox)/CV.w:1)-.5),y:.02+Math.random()*.55,s:.6+Math.random()*1.2,p:Math.random()*6.28,big:i<14}))}
 
@@ -2032,10 +2033,34 @@ function moonSprite(R){const age=moonAge(),r=Math.max(8,Math.round(R*DPR)),k=r+'
  const off=P*2;x.save();x.shadowColor='rgba(255,226,160,.5)';x.shadowBlur=r*.8;x.shadowOffsetX=off;x.drawImage(L,-off,0);x.restore();
  x.save();x.shadowColor='rgba(255,230,170,.95)';x.shadowBlur=r*.14;x.shadowOffsetX=off;x.drawImage(L,-off,0);x.restore();
  x.drawImage(T,0,0);return c}
+
+/* night: the painted clouds, cut out of the banner (night-clouds.webp atlas: night row set + snow row set), drift slowly left and slip behind the tree.
+   Near the moon their edges pick up warm moonlight; when one covers the moon, the moon's glow dims. */
+const NCM=[[0.9613,0.2287,0.0387,0.1058,[0,0],[881,180],74,87],[0.2947,0.2676,0.2299,0.1715,[76,0],[957,180],440,141],[0.848,0.3273,0.152,0.2165,[518,0],[1399,180],291,178],[0.6797,0.3467,0.2168,0.146,[811,0],[0,360],415,120],[0.2247,0.3978,0.2461,0.2117,[1228,0],[417,360],471,174],[0.8114,0.4964,0.1886,0.1545,[0,180],[890,360],361,127],[0.4937,0.5255,0.0825,0.0937,[363,180],[1253,360],158,77],[0.6891,0.5693,0.1003,0.0839,[523,180],[1413,360],192,69],[0.6034,0.5961,0.0846,0.0779,[717,180],[1607,360],162,64]],NCI=new Image(),NSK=new Image();NCI.src='night-clouds.webp';NSK.src='night-skymask.webp';
+const NCL=NCM.map(m=>{const cut=m[0]+m[2]>.995;return {u:m[0],u0:m[0],v:m[1],w:m[2],h:m[3],an:m[4],as:m[5],pw:m[6],ph:m[7],cut,wr:0,sp:cut&&m[2]<.05?0:.0022+.0065*Math.max(0,m[1]-.2)}});
+let NCC=null,NCA=null,CLDIM=0,NCDRAWN=0;
+function ncAlpha(c,px,py,snow){if(!NCA)return 0;const o=snow?c.as:c.an,ix=Math.floor((o[0]+px*c.pw)/4),iy=Math.floor((o[1]+py*c.ph)/4);if(px<0||py<0||px>=1||py>=1)return 0;return NCA.data[(iy*NCA.width+ix)*4+3]/255}
+function drawNightClouds(dt,nA){if(nA<.02||!NCI.complete||!NCI.naturalWidth){clearNightClouds();return}
+ if(!NCA){const t=document.createElement('canvas');t.width=Math.ceil(NCI.naturalWidth/4);t.height=Math.ceil(NCI.naturalHeight/4);const tx=t.getContext('2d');tx.drawImage(NCI,0,0,t.width,t.height);NCA=tx.getImageData(0,0,t.width,t.height)}
+ if(!NCC)NCC=document.createElement('canvas');const cw=fc.canvas.width,ch=fc.canvas.height;if(NCC.width!==cw||NCC.height!==ch){NCC.width=cw;NCC.height=ch}
+ const x=NCC.getContext('2d');x.setTransform(DPR,0,0,DPR,0,0);x.globalCompositeOperation='source-over';x.globalAlpha=1;x.clearRect(0,0,HW,HH);
+ const [mx,my]=toS(MOONU,MOONV),R=CV.w*MOONR;let cov=0;
+ for(const c of NCL){c.u-=c.sp*dt;if(c.u+c.w<.16){c.u=1.005+Math.random()*.04;c.wr=1}
+  const [sx,sy]=toS(c.u,c.v),w=c.w*CV.w,h=c.h*CV.h;if(sx>HW||sx+w<0)continue;
+  x.globalAlpha=1-mixS;x.drawImage(NCI,c.an[0],c.an[1],c.pw,c.ph,sx,sy,w,h);if(mixS>.01){x.globalAlpha=mixS;x.drawImage(NCI,c.as[0],c.as[1],c.pw,c.ph,sx,sy,w,h)}x.globalAlpha=1;
+  if(c.cut){const f=c.wr?1:Math.min(1,(c.u0-c.u)/.04);if(f>0){x.save();x.globalCompositeOperation='destination-out';const g=x.createLinearGradient(sx+w*.5,0,sx+w,0);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,`rgba(0,0,0,${f.toFixed(3)})`);x.fillStyle=g;x.fillRect(sx+w*.5,sy,w*.5+1,h);x.restore()}}
+  const dx=Math.max(sx-mx,0,mx-(sx+w)),dy=Math.max(sy-my,0,my-(sy+h)),k=Math.max(0,Math.min(1,1-(Math.hypot(dx,dy)-R*.5)/(R*3.5)));
+  if(k>0){x.save();x.globalCompositeOperation='source-atop';const g=x.createRadialGradient(mx,my,R*.6,mx,my,R*5);g.addColorStop(0,`rgba(255,232,178,${(.85*k).toFixed(3)})`);g.addColorStop(.35,`rgba(255,226,160,${(.42*k).toFixed(3)})`);g.addColorStop(1,'rgba(255,226,160,0)');x.fillStyle=g;x.fillRect(sx,sy,w,h);x.restore();
+   for(const [ox,oy] of [[0,0],[.6,0],[-.6,0],[0,.6],[0,-.6]]){cov=Math.max(cov,ncAlpha(c,(mx+ox*R-sx)/w,(my+oy*R-sy)/h,mixS>.5)*(ox||oy?.8:1))}}}
+ CLDIM+=(cov-CLDIM)*Math.min(1,(dt||1)*3);
+ if(NSK.complete&&NSK.naturalWidth){x.globalCompositeOperation='destination-in';x.drawImage(NSK,CV.ox,CV.oy,CV.w,CV.h);x.globalCompositeOperation='source-over'}
+ clx.setTransform(1,0,0,1,0,0);clx.clearRect(0,0,clc.width,clc.height);clx.globalAlpha=nA;clx.drawImage(NCC,0,0);clx.globalAlpha=1;NCDRAWN=1;
+ fc.save();fc.beginPath();fc.arc(mx,my,R*1.6,0,7);fc.clip();fc.setTransform(1,0,0,1,0,0);fc.globalAlpha=nA;fc.drawImage(NCC,0,0);fc.restore();fc.globalAlpha=1}
+function clearNightClouds(){if(NCDRAWN){clx.setTransform(1,0,0,1,0,0);clx.clearRect(0,0,clc.width,clc.height);NCDRAWN=0}}
 const MOON={x:0,y:0,R:0,vis:0,hov:0};
 function drawMoon(nA){if(nA<.02){MOON.vis=0;return}const [mx,my]=toS(MOONU,MOONV),R=CV.w*MOONR,inf=moonInfo(),pul=1+.06*Math.sin(ht*.8),gl=.3+.7*inf.il;
  MOON.x=mx;MOON.y=my;MOON.R=R;MOON.vis=nA>.5;
- const hb=MOON.hov?1.6:1;glow(mx,my,R*5.2*pul*(MOON.hov?1.1:1),'250,236,190',nA*.16*gl*hb);glow(mx,my,R*2*pul,'255,244,210',nA*.2*gl*hb);fc.globalCompositeOperation='source-over';
+ const hb=(MOON.hov?1.6:1)*(1-.65*CLDIM);glow(mx,my,R*5.2*pul*(MOON.hov?1.1:1),'250,236,190',nA*.16*gl*hb);glow(mx,my,R*2*pul,'255,244,210',nA*.2*gl*hb);fc.globalCompositeOperation='source-over';
  if(!MOON.hov&&!reduce){const ph=(ht%6.5)/2.2;if(ph<1){fc.strokeStyle=`rgba(255,236,190,${(nA*.55*(1-ph)).toFixed(3)})`;fc.lineWidth=1.5*(1-ph)+.5;fc.beginPath();fc.arc(mx,my,R*(1.08+ph*.9),0,7);fc.stroke()}}
  const sp=moonSprite(R),S=sp.width/DPR;fc.save();fc.translate(mx,my);fc.globalAlpha=nA;fc.drawImage(sp,-S/2,-S/2,S,S);fc.restore();fc.globalAlpha=1;
  if(MOON.hov){fc.strokeStyle=`rgba(255,236,190,${(nA*(.3+.15*Math.sin(ht*4))).toFixed(3)})`;fc.lineWidth=1;fc.setLineDash([3,5]);fc.beginPath();fc.arc(mx,my,R*1.3,0,7);fc.stroke();fc.setLineDash([])}}
@@ -2065,7 +2090,8 @@ function drawSky(dt,nA,dA){
    glow(m.x,m.y,16,'255,240,200',a);glow(m.x,m.y,5,'255,255,255',a);fc.globalCompositeOperation='source-over'}
   if(m.l>m.L)MET.splice(i,1)}
  drawSat(dt,nA);
- drawMoon(nA)}
+ drawMoon(nA);
+ drawNightClouds(dt,nA)}
 function heroStep(dt){ht+=dt;const night=isNight();mixN+=((night?1:0)-mixN)*Math.min(1,dt*2.5);mixS+=((isSnow()?1:0)-mixS)*Math.min(1,dt*2.5);gust=.5+.5*Math.sin(ht*.31)*Math.sin(ht*.13+1);shake=Math.max(0,shake-dt*.9);
  if(gl&&texOK){gl.uniform1f(U.uT,ht);gl.uniform1f(U.uM,mixN);gl.uniform1f(U.uS,mixS);gl.uniform1f(U.uA,.6+.8*gust+shake);gl.uniform4f(U.uC,CV.ox*DPR,CV.oy*DPR,CV.w*DPR,CV.h*DPR);gl.uniform2f(U.uR,glc.width,glc.height);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
  fc.clearRect(0,0,HW,HH);const nA=mixN,dA=1-mixN;
@@ -2209,7 +2235,7 @@ hero.addEventListener('click',e=>{if(e.target.closest('a,button,#satmsg'))return
  if(mixS>.5&&snowHit(x,y))return;
  if(inCanopy(x,y)){shake=1.6;for(let i=0;i<5;i++)spawnLeaf(x+(Math.random()-.5)*60,y+(Math.random()-.5)*30,true);if(mixS>.3){spawnClump(x,y,true);spawnClump(x+(Math.random()-.5)*80,y+10)}}});
 let hvis=true,hlt=performance.now();new IntersectionObserver(es=>{hvis=es[0].isIntersecting},{threshold:0}).observe(hero);
-function hframe(n){const dt=Math.min(.05,(n-hlt)/1000);hlt=n;if(hvis&&!document.hidden&&!reduce){fc.setTransform(DPR,0,0,DPR,0,0);fc.globalAlpha=1;fc.globalCompositeOperation='source-over';try{heroStep(dt)}catch(e){fc.clearRect(0,0,HW,HH)}}else if(hvis&&reduce){fc.setTransform(DPR,0,0,DPR,0,0);fc.clearRect(0,0,HW,HH);try{drawMoon(isNight()?1:0)}catch(e){}}requestAnimationFrame(hframe)}
+function hframe(n){const dt=Math.min(.05,(n-hlt)/1000);hlt=n;if(hvis&&!document.hidden&&!reduce){fc.setTransform(DPR,0,0,DPR,0,0);fc.globalAlpha=1;fc.globalCompositeOperation='source-over';try{heroStep(dt)}catch(e){fc.clearRect(0,0,HW,HH)}}else if(hvis&&reduce){fc.setTransform(DPR,0,0,DPR,0,0);fc.clearRect(0,0,HW,HH);try{drawMoon(isNight()?1:0);drawNightClouds(0,isNight()?1:0)}catch(e){}}requestAnimationFrame(hframe)}
 renderWords(PHR[0]);initGL();layout();addEventListener('resize',layout);document.fonts&&document.fonts.ready.then(layout);
 if(window.ResizeObserver)new ResizeObserver(()=>layout()).observe(hero);
 turnWords=turnW;
