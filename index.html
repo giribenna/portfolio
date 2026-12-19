@@ -1720,7 +1720,7 @@ function docHTML(i){const c=C[i],f=F[c.f];if(c.rich)return c.rich===1?richHTML(i
   <section class="dsec" id="s1" style="padding-top:0;border-top:0"><h4>The challenge</h4><p>${esc(c.ch)}</p></section>
   <section class="dsec" id="s2"><h4>Approach</h4><ol class="steps">${c.st.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></section>
   <section class="dsec" id="s3"><h4>Outcome</h4><div class="wins">${c.out.map(x=>`<div>${esc(x)}</div>`).join('')}</div></section></div></div>`].join('')}
-function fillDoc(i){dcur=i;dsh.classList.add('pdf');din.innerHTML=docHTML(i);[...din.children].forEach((n,j)=>n.style.setProperty('--j',j))}
+function fillDoc(i){dcur=i;window.gbT&&gbT('cs',C[i].t);dsh.classList.add('pdf');din.innerHTML=docHTML(i);[...din.children].forEach((n,j)=>n.style.setProperty('--j',j))}
 /* case study sidebar: highlight the section currently in view */
 function tocSpy(){const n=dsh.querySelector('.dtoc');if(!n)return;const bs=[...n.querySelectorAll('[data-toc]')];if(!bs.length)return;const line=dsh.getBoundingClientRect().top+dsh.clientHeight*.32;let act=bs[0];
  for(const b of bs){const sec=dsh.querySelector('#'+CSS.escape(b.dataset.toc));if(sec&&sec.getBoundingClientRect().top<=line)act=b}
@@ -2043,7 +2043,7 @@ document.addEventListener('click',e=>{if(e.target.closest('.satmsg'))return;cons
  if(satEl.classList.contains('on')&&!satHit(x,y)){satEl.classList.remove('on');clearTimeout(satT)}
  if(moonEl.classList.contains('on')&&!moonHit(x,y)&&!MSCR.off&&!MSCR.moved)moonShow(false)});
 function satHit(x,y){return SAT.vis&&Math.hypot(x-SAT.x,y-SAT.y)<Math.max(26,SAT.W*.85)}
-function satPing(){const now=performance.now();SAT.n=(SAT.clk||[]).filter(t=>now-t<1200).length+1;SAT.clk=[...(SAT.clk||[]).filter(t=>now-t<1200),now];
+function satPing(){window.gbT&&gbT('act','Satellite');const now=performance.now();SAT.n=(SAT.clk||[]).filter(t=>now-t<1200).length+1;SAT.clk=[...(SAT.clk||[]).filter(t=>now-t<1200),now];
  SAT.pings.push({r:0,l:0},{r:0,l:-.18},{r:0,l:-.36});if(SAT.n>=3){SAT.spin=1;SAT.clk=[]}SAT.t=Math.max(0,SAT.t-.04);if(now-(SAT.last||0)>900)satSay();SAT.last=now}
 
 function drawSat(dt,nA){if(SAT.t<0){SAT.wait-=dt;if(SAT.wait>0)return;const r=Math.random(),lr=Math.random()<.5;
@@ -2127,7 +2127,7 @@ function moonScrubStep(){const n=performance.now(),dt=Math.min(.1,(n-mLast)/1000
  if(moonEl.classList.contains('on'))moonShow(true)}
 function moonSet(off){MSCR.off=off;MSCR.back=0;moonShow(true)}
 function moonHit(x,y){return MOON.vis&&Math.hypot(x-MOON.x,y-MOON.y)<MOON.R*1.25}
-function moonShow(on){if(!on){moonEl.classList.remove('on');return}const i=moonInfo(),d=v=>{const n=Math.round(v);return n<=0?'tonight':n===1?'tomorrow':'in '+n+' days'};
+function moonShow(on){if(!on){moonEl.classList.remove('on');return}window.gbT&&gbT('act','Moon');const i=moonInfo(),d=v=>{const n=Math.round(v);return n<=0?'tonight':n===1?'tomorrow':'in '+n+' days'};
  const sd=Math.round(MSCR.off);moonH.textContent=(Math.abs(MSCR.off)<.5?'Tonight\u2019s moon \u00b7 ':'Moon on ')+new Date(Date.now()+MSCR.off*864e5).toLocaleDateString(undefined,{day:'numeric',month:'short'})+(Math.abs(MSCR.off)<.5?'':' \u00b7 '+(sd>0?'+':'')+sd+' days');
  moonT.innerHTML=`<b>${i.n}</b> \u00b7 ${Math.round(i.il*100)}% lit<small>${i.n==='Full moon'?'New moon '+d(i.toNew):'Next full moon '+d(i.toFull)}. ${Math.abs(MSCR.off)<.5?'The moon on this site follows the real lunar phase for your date. ':''}<i class="mhint">Drag or scroll over the moon to travel through the month.</i></small>`;
  const bw=moonEl.offsetWidth/2+12,bx=Math.max(bw,Math.min(HW-bw,MOON.x));moonEl.classList.add('bl');moonEl.style.setProperty('--ax',(50+(MOON.x-bx)/Math.max(1,bw*2-24)*100).toFixed(1)+'%');moonEl.style.translate=`${bx.toFixed(1)}px ${(MOON.y+MOON.R*.6).toFixed(1)}px`;moonEl.classList.add('on')}
@@ -2474,15 +2474,40 @@ setTimeout(()=>hangs.forEach((h,i)=>h.w+=(i%2?1:-1)*.02),400);
 /* visitor welcome: once per browser, optional; rows go to Girish's Google Sheet via Apps Script */
 (()=>{const VISITOR_URL='https://script.google.com/macros/s/AKfycbwU6uFejS-nP6uM2otrN7PpnuQeOwq2aWpjwg5bAJkYzSl2sTIdSPVXXH932p0GbPLFHA/exec';
  const wv=document.getElementById('wv'),f=document.getElementById('wvf'),toast=document.getElementById('hitoast');
- let st=null;try{st=JSON.parse(localStorage.getItem('gb-visitor')||'null')}catch(e){}
+ let st=null;try{st=JSON.parse(localStorage.getItem('gb-visitor')||'null')}catch(e){}const st0=!!st;
  const vid=()=>{let v=localStorage.getItem('gb-vid');if(!v){v=Math.random().toString(36).slice(2,10);try{localStorage.setItem('gb-vid',v)}catch(e){}}return v};
  const hi=(t,ms)=>{toast.textContent=t;toast.classList.add('on');setTimeout(()=>toast.classList.remove('on'),ms||4200)};
  window.gbVisitor=()=>st&&st.name?st.name.split(/\s+/)[0]:'';
  function device(){const u=navigator.userAgent,t=/iPad|Tablet/i.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?'Tablet':/Mobi|Android|iPhone/i.test(u)?'Mobile':'Desktop',
   b=/Edg\//.test(u)?'Edge':/OPR\//.test(u)?'Opera':/Firefox\//.test(u)?'Firefox':/Chrome\//.test(u)?'Chrome':/Safari\//.test(u)?'Safari':'Other',
   o=/Windows/.test(u)?'Windows':/iPhone|iPad/.test(u)?'iOS':/Mac OS X/.test(u)?'macOS':/Android/.test(u)?'Android':/Linux/.test(u)?'Linux':'';return [t,b,o].filter(Boolean).join(' · ')}
+ const sid=Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+ /* what this visit explored: active time (tab visible only), sections seen, case studies opened, key actions */
+ const TR={sec:[],cs:[],act:[]},SECN={hero:'Hero',work:'Case studies',experience:'Experience',github:'Building in public',words:'Kind words',life:'Life',contact:'Contact'};
+ let act=0,vis0=document.visibilityState==='visible'?performance.now():0;
+ const secs=()=>Math.round((act+(vis0?performance.now()-vis0:0))/1000);
+ window.gbT=(k,v)=>{const a=TR[k];if(a&&v&&!a.includes(v))a.push(v)};
+ const io=new IntersectionObserver(es=>es.forEach(e=>{const el=e.target,on=e.isIntersecting&&(e.intersectionRatio>=.5||e.intersectionRect.height>=innerHeight*.4);
+  clearTimeout(el._gbt);if(on)el._gbt=setTimeout(()=>gbT('sec',SECN[el.id]),900)}),{threshold:[0,.25,.4,.5,.75]});
+ Object.keys(SECN).forEach(id=>{const el=document.getElementById(id);el&&io.observe(el)});
+ document.addEventListener('click',e=>{const t=e.target.closest('a,button');if(!t)return;let v='';
+  if(t.matches('a.resume'))v='Resume';else if(t.id==='musT')v='Music';else if(t.id==='snowB')v='Snow mode';else if(t.dataset.t)v='Theme '+t.dataset.t;
+  else if(t.id==='repin')v='Re-pinned photos';else if(t.matches('.idc'))v='Badge '+((XPN[+t.dataset.x])||'');else if(t.closest('#wv'))return;
+  else if(/^mailto:/.test(t.href||''))v='Email';else if(/^https?:/.test(t.href||'')&&t.host!==location.host)v='Link '+t.host.replace(/^www\./,'');
+  if(v)gbT('act',v.trim())},true);
+ const XPN=[...document.querySelectorAll('.idc')].map(b=>(b.getAttribute('aria-label')||'').split(':')[0]);
+ let lastSent='';
+ function flush(){if(vis0){act+=performance.now()-vis0;vis0=0}const s=secs();if(s<2||!VISITOR_URL||!navigator.sendBeacon)return;
+  const d=base({type:'time',sid,seconds:s,sections:TR.sec.join(', '),cases:TR.cs.join(' | '),actions:TR.act.join(', '),
+   name:st&&st.name||'',designation:st&&st.designation||'',visit:st0?'returning':'first'}),j=JSON.stringify(d);
+  if(j===lastSent)return;lastSent=j;try{navigator.sendBeacon(VISITOR_URL,new Blob([j],{type:'text/plain;charset=utf-8'}))}catch(e){}}
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flush();else if(!vis0)vis0=performance.now()});
+ addEventListener('pagehide',flush);
+ window.__gbTrack=()=>({sid,seconds:secs(),...TR});
+ function base(d){const r=document.documentElement;return Object.assign({location:(()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){return''}})(),device:device(),referrer:document.referrer||'Direct',
+  theme:(r.dataset.mode||'')+(r.dataset.snow==='1'?' + snow':''),vid:vid(),sid},d)}
  function send(d){const r=document.documentElement,body=Object.assign({location:(()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){return''}})(),device:device(),referrer:document.referrer||'Direct',
-  theme:(r.dataset.mode||'')+(r.dataset.snow==='1'?' + snow':''),vid:vid()},d);if(!VISITOR_URL)return;
+  theme:(r.dataset.mode||'')+(r.dataset.snow==='1'?' + snow':''),vid:vid(),sid},d);if(!VISITOR_URL)return;
   try{fetch(VISITOR_URL,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)}).catch(()=>{})}catch(e){}}
  function close(){wv.classList.remove('on');setTimeout(()=>{wv.hidden=true},380);document.removeEventListener('keydown',esc)}
  function skip(){st={skipped:1,t:Date.now()};try{localStorage.setItem('gb-visitor',JSON.stringify(st))}catch(e){}send({skipped:'yes'});close()}
@@ -2501,7 +2526,7 @@ setTimeout(()=>hangs.forEach((h,i)=>h.w+=(i%2?1:-1)*.02),400);
 (()=>{const card=document.getElementById('hydcard');if(!card)return;let cur=null,hideT=0;
  function place(a){if(card.classList.contains('big')){const cs=getComputedStyle(card),w=parseFloat(cs.width)||card.offsetWidth,h=w*(card.offsetHeight/card.offsetWidth||.9);card.style.left=Math.max(8,(innerWidth-w)/2)+'px';card.style.top=Math.max(70,(innerHeight-h)/2+20)+'px';return}const r=a.getBoundingClientRect(),w=card.offsetWidth,h=card.offsetHeight,vw=innerWidth,vh=innerHeight,g=12;
   let x=Math.min(Math.max(10,r.left+r.width/2-w/2),vw-w-10),y=r.bottom+g;if(y+h>vh-10)y=r.top-h-g;if(y<10)y=Math.max(10,(vh-h)/2);card.style.left=x+'px';card.style.top=y+'px'}
- function open(a){clearTimeout(hideT);if(cur&&cur!==a)cur.setAttribute&&cur.setAttribute('aria-expanded','false');cur=a;a.setAttribute&&a.setAttribute('aria-expanded','true');
+ function open(a){window.gbT&&gbT('act','Hyderabad postcard');clearTimeout(hideT);if(cur&&cur!==a)cur.setAttribute&&cur.setAttribute('aria-expanded','false');cur=a;a.setAttribute&&a.setAttribute('aria-expanded','true');
   card.style.setProperty('--rt',(Math.random()<.5?-1:1)*(2+Math.random()*2.5)+'deg');card.hidden=false;place(a);requestAnimationFrame(()=>{place(a);card.classList.add('on')})}
  function close(){clearTimeout(hideT);if(!cur)return;card.classList.remove('big');cur.setAttribute&&cur.setAttribute('aria-expanded','false');cur=null;card.classList.remove('on');hideT=setTimeout(()=>{if(!cur)card.hidden=true},300)}
  window.hydOpen=open;
