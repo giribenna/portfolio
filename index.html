@@ -1151,9 +1151,21 @@ function startCurl(dir){if(bbusy)return null;const j=bi+dir;if(j<0||j>=C.length)
 function curveY(x){const p=Math.max(0,Math.min(1,(CU.W-x)/(2*CU.W)));return CU.H-Math.sin(p*Math.PI)*CU.H*.14}
 function animCurl(to,done){const x0=CU.P[0],y0=CU.P[1],t0=performance.now(),dur=reduce?1:Math.max(240,Math.abs(to-x0)/CU.W*480),off=y0-curveY(x0);
  const st=n=>{if(!CU)return;const k=Math.min(1,(n-t0)/dur),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2,x=x0+(to-x0)*e;setCurl(x,curveY(x)+off*(1-e));if(k<1)requestAnimationFrame(st);else done()};requestAnimationFrame(st)}
-function endCurl(commit){const o=CU;const turned=o.dir>0?commit:!commit;animCurl(turned?-o.W:o.W,()=>{CURL.style.display='none';if(commit)bi=o.j;CU=null;bRender();bbusy=false})}
-function flip(dir){if(reduce){const j=bi+dir;if(j<0||j>=C.length)return;bi=j;bRender();return}if(!startCurl(dir))return;endCurl(true)}
-function goTo(k){if(k===bi||bbusy)return;const dir=k>bi?1:-1;if(reduce){bi=k;bRender();return}if(Math.abs(k-bi)>1){bi=k-dir;bRender()}flip(dir)}
+/* sketchbook page-turn sound, synthesised (no audio file): a papery swish of filtered noise sweeping up, then a soft settle as the page lands */
+let PSAC=null,PSBUF=null;
+function pageSound(dur){try{const A=window.AudioContext||window.webkitAudioContext;if(!A)return;PSAC=PSAC||new A();const ac=PSAC;if(ac.state==='suspended')ac.resume();
+ if(!PSBUF){const n=ac.sampleRate*1.2|0;PSBUF=ac.createBuffer(1,n,ac.sampleRate);const d=PSBUF.getChannelData(0);let b=0;for(let i=0;i<n;i++){const w=Math.random()*2-1;b=.6*b+.4*w;d[i]=b*(.75+.25*Math.random()*(Math.random()<.02?3:1))}}
+ const T=ac.currentTime+.01,D=Math.min(.75,Math.max(.32,(dur||450)/1000)),vol=.85;
+ const sw=ac.createBufferSource();sw.buffer=PSBUF;sw.playbackRate.value=.9+Math.random()*.2;
+ const bp=ac.createBiquadFilter();bp.type='bandpass';bp.Q.value=.9;bp.frequency.setValueAtTime(700,T);bp.frequency.exponentialRampToValueAtTime(3200,T+D*.55);bp.frequency.exponentialRampToValueAtTime(1400,T+D);
+ const hp=ac.createBiquadFilter();hp.type='highpass';hp.frequency.value=320;
+ const g=ac.createGain();g.gain.setValueAtTime(0,T);g.gain.linearRampToValueAtTime(.55*vol,T+D*.18);g.gain.linearRampToValueAtTime(.32*vol,T+D*.5);g.gain.linearRampToValueAtTime(.62*vol,T+D*.78);g.gain.exponentialRampToValueAtTime(.0008,T+D+.08);
+ sw.connect(bp);bp.connect(hp);hp.connect(g);g.connect(ac.destination);sw.start(T,Math.random()*.3);sw.stop(T+D+.12);
+ const th=ac.createBufferSource();th.buffer=PSBUF;const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=520;const tg=ac.createGain(),L=T+D*.92;
+ tg.gain.setValueAtTime(0,L);tg.gain.linearRampToValueAtTime(.5*vol,L+.012);tg.gain.exponentialRampToValueAtTime(.0008,L+.12);th.connect(lp);lp.connect(tg);tg.connect(ac.destination);th.start(L,.5);th.stop(L+.14)}catch(e){}}
+function endCurl(commit){const o=CU;const turned=o.dir>0?commit:!commit;if(commit)pageSound(Math.max(240,Math.abs((turned?-o.W:o.W)-o.P[0])/o.W*480));animCurl(turned?-o.W:o.W,()=>{CURL.style.display='none';if(commit)bi=o.j;CU=null;bRender();bbusy=false})}
+function flip(dir){if(reduce){const j=bi+dir;if(j<0||j>=C.length)return;bi=j;pageSound(320);bRender();return}if(!startCurl(dir))return;endCurl(true)}
+function goTo(k){if(k===bi||bbusy)return;const dir=k>bi?1:-1;if(reduce){bi=k;pageSound(320);bRender();return}if(Math.abs(k-bi)>1){bi=k-dir;bRender()}flip(dir)}
 $('#bprev').onclick=()=>flip(-1);$('#bnext').onclick=()=>flip(1);
 btabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)goTo([...btabs.children].indexOf(b))});
 book.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();flip(1)}else if(e.key==='ArrowLeft'){e.preventDefault();flip(-1)}});
