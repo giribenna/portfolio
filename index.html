@@ -1154,15 +1154,22 @@ function animCurl(to,done){const x0=CU.P[0],y0=CU.P[1],t0=performance.now(),dur=
 /* sketchbook page-turn sound, synthesised (no audio file): a papery swish of filtered noise sweeping up, then a soft settle as the page lands */
 let PSAC=null,PSBUF=null;
 function pageSound(dur){try{const A=window.AudioContext||window.webkitAudioContext;if(!A)return;PSAC=PSAC||new A();const ac=PSAC;if(ac.state==='suspended')ac.resume();
- if(!PSBUF){const n=ac.sampleRate*1.2|0;PSBUF=ac.createBuffer(1,n,ac.sampleRate);const d=PSBUF.getChannelData(0);let b=0;for(let i=0;i<n;i++){const w=Math.random()*2-1;b=.6*b+.4*w;d[i]=b*(.75+.25*Math.random()*(Math.random()<.02?3:1))}}
- const T=ac.currentTime+.01,D=Math.min(.75,Math.max(.32,(dur||450)/1000)),vol=.85;
- const sw=ac.createBufferSource();sw.buffer=PSBUF;sw.playbackRate.value=.9+Math.random()*.2;
- const bp=ac.createBiquadFilter();bp.type='bandpass';bp.Q.value=.9;bp.frequency.setValueAtTime(700,T);bp.frequency.exponentialRampToValueAtTime(3200,T+D*.55);bp.frequency.exponentialRampToValueAtTime(1400,T+D);
- const hp=ac.createBiquadFilter();hp.type='highpass';hp.frequency.value=320;
- const g=ac.createGain();g.gain.setValueAtTime(0,T);g.gain.linearRampToValueAtTime(.55*vol,T+D*.18);g.gain.linearRampToValueAtTime(.32*vol,T+D*.5);g.gain.linearRampToValueAtTime(.62*vol,T+D*.78);g.gain.exponentialRampToValueAtTime(.0008,T+D+.08);
- sw.connect(bp);bp.connect(hp);hp.connect(g);g.connect(ac.destination);sw.start(T,Math.random()*.3);sw.stop(T+D+.12);
- const th=ac.createBufferSource();th.buffer=PSBUF;const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=520;const tg=ac.createGain(),L=T+D*.92;
- tg.gain.setValueAtTime(0,L);tg.gain.linearRampToValueAtTime(.5*vol,L+.012);tg.gain.exponentialRampToValueAtTime(.0008,L+.12);th.connect(lp);lp.connect(tg);tg.connect(ac.destination);th.start(L,.5);th.stop(L+.14)}catch(e){}}
+ if(!PSBUF){const n=ac.sampleRate*1.2|0;PSBUF=ac.createBuffer(1,n,ac.sampleRate);const d=PSBUF.getChannelData(0);for(let i=0;i<n;i++){let v=(Math.random()*2-1)*.55;if(Math.random()<.004)v+=(Math.random()*2-1)*2.2;d[i]=v}}
+ const T=ac.currentTime+.01,k=Math.min(1.25,Math.max(.8,(dur||450)/450)),vol=.3;
+ const at=(x)=>T+x*k;
+ /* crisp paper rustle: bright band-passed noise (energy mostly above 4 kHz) with little crackles */
+ const sw=ac.createBufferSource();sw.buffer=PSBUF;sw.playbackRate.value=.95+Math.random()*.1;
+ const hp=ac.createBiquadFilter();hp.type='highpass';hp.frequency.value=1600;hp.Q.value=.5;const lp2=ac.createBiquadFilter();lp2.type='lowpass';lp2.frequency.value=7800;lp2.Q.value=.4;
+ const bp=ac.createBiquadFilter();bp.type='peaking';bp.frequency.setValueAtTime(5600,T);bp.gain.value=5;bp.Q.value=.8;bp.frequency.linearRampToValueAtTime(4800,at(.36));
+ const g=ac.createGain();g.gain.setValueAtTime(0,T);g.gain.linearRampToValueAtTime(.42*vol,at(.05));g.gain.linearRampToValueAtTime(.55*vol,at(.12));g.gain.linearRampToValueAtTime(.45*vol,at(.24));g.gain.linearRampToValueAtTime(.75*vol,at(.27));g.gain.linearRampToValueAtTime(.5*vol,at(.33));g.gain.linearRampToValueAtTime(.18*vol,at(.39));g.gain.exponentialRampToValueAtTime(.002,at(.5));
+ sw.connect(hp);hp.connect(lp2);lp2.connect(bp);bp.connect(g);g.connect(ac.destination);sw.start(T,Math.random()*.4);sw.stop(at(.5));
+ /* the flap as the page lands: louder, broader, centred lower (~3 kHz) */
+ const fl=ac.createBufferSource();fl.buffer=PSBUF;const fb=ac.createBiquadFilter();fb.type='bandpass';fb.frequency.setValueAtTime(3600,at(.34));fb.frequency.exponentialRampToValueAtTime(2400,at(.46));fb.Q.value=.9;
+ const fg=ac.createGain();fg.gain.setValueAtTime(0,at(.34));fg.gain.linearRampToValueAtTime(4.6*vol,at(.375));fg.gain.linearRampToValueAtTime(3.3*vol,at(.42));fg.gain.exponentialRampToValueAtTime(.002,at(.5));
+ const fl2=ac.createBiquadFilter();fl2.type='lowpass';fl2.frequency.value=4200;fl.connect(fb);fb.connect(fl2);fl2.connect(fg);fg.connect(ac.destination);fl.start(at(.34),.6);fl.stop(at(.52));
+ /* soft low settle */
+ const th=ac.createBufferSource();th.buffer=PSBUF;const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=450;const tg=ac.createGain();
+ tg.gain.setValueAtTime(0,at(.45));tg.gain.linearRampToValueAtTime(.9*vol,at(.47));tg.gain.exponentialRampToValueAtTime(.002,at(.56));th.connect(lp);lp.connect(tg);tg.connect(ac.destination);th.start(at(.45),.2);th.stop(at(.58))}catch(e){}}
 function endCurl(commit){const o=CU;const turned=o.dir>0?commit:!commit;if(commit)pageSound(Math.max(240,Math.abs((turned?-o.W:o.W)-o.P[0])/o.W*480));animCurl(turned?-o.W:o.W,()=>{CURL.style.display='none';if(commit)bi=o.j;CU=null;bRender();bbusy=false})}
 function flip(dir){if(reduce){const j=bi+dir;if(j<0||j>=C.length)return;bi=j;pageSound(320);bRender();return}if(!startCurl(dir))return;endCurl(true)}
 function goTo(k){if(k===bi||bbusy)return;const dir=k>bi?1:-1;if(reduce){bi=k;pageSound(320);bRender();return}if(Math.abs(k-bi)>1){bi=k-dir;bRender()}flip(dir)}
