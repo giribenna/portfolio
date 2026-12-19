@@ -788,8 +788,10 @@ nav .logo{white-space:nowrap}
 :root[data-mode=dark] .hydl{color:#f3f1e8;text-shadow:0 2px 18px rgba(0,0,0,.5)}
 @media(max-width:760px){.hydl,:root[data-mode=dark] .hydl{color:var(--fg);text-shadow:none}}
 #hydcard{position:fixed;z-index:80;left:0;top:0;width:min(380px,86vw);pointer-events:auto}
-#hydcard .pc{background:#fffdf7;padding:9px 9px 0;border-radius:5px;box-shadow:0 2px 4px rgba(40,30,10,.12),0 22px 50px -10px rgba(20,16,8,.45);transform:rotate(var(--rt,-3deg)) scale(.86) translateY(8px);opacity:0;transition:transform .45s cubic-bezier(.2,1.4,.4,1),opacity .25s}
-#hydcard.on .pc{transform:rotate(var(--rt,-3deg));opacity:1}
+#hydcard .pc{--px:0deg;--py:0deg;background:#fffdf7;padding:9px 9px 0;border-radius:5px;box-shadow:0 2px 4px rgba(40,30,10,.12),0 22px 50px -10px rgba(20,16,8,.45);transform:rotate(var(--rt,-3deg)) scale(.86) translateY(8px);opacity:0;transition:transform .45s cubic-bezier(.2,1.4,.4,1),opacity .25s}
+#hydcard.on .pc{transform:perspective(900px) rotate(var(--rt,-3deg)) rotateX(var(--px)) rotateY(var(--py));opacity:1}
+#hydcard.on.tilt .pc{transition:transform .18s ease-out,opacity .25s}
+#hydcard .pci{position:relative}#hydcard #hydfx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;border-radius:2px}
 #hydcard img{display:block;width:100%;height:auto;border-radius:2px;aspect-ratio:1100/751;background:#f6ead2}
 #hydcard .pcf{display:flex;align-items:center;justify-content:space-between;padding:6px 4px 8px}
 #hydcard .pcl{display:flex;flex-direction:column;gap:3px;min-width:0}
@@ -904,7 +906,7 @@ nav .logo{white-space:nowrap}
  </div>
 </section>
 
-<div id="hydcard" role="dialog" aria-label="Postcard from Hyderabad" hidden><div class="pc"><img src="hyd.jpg" alt="Illustrated postcard of Hyderabad: Charminar, Golconda Fort, the metro, a pot of biryani and an auto rickshaw" loading="lazy" decoding="async"><div class="pcf"><span class="pcl"><span class="pcc">Home · Hyderabad, India</span><span class="pcr">Inspired by <a href="https://amith-anantha.vercel.app/#hero" target="_blank" rel="noopener">Amith Anantha Padmanabha</a>’s Bengaluru piece</span></span><span class="pcs"><svg class="chm" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M2.6 21.2h18.8"/><path d="M5.6 3.2v1.3M18.4 3.2v1.3"/><path d="M4.3 7.9c.1-1.9.6-3.1 1.3-3.4.7.3 1.2 1.5 1.3 3.4M17.1 7.9c.1-1.9.6-3.1 1.3-3.4.7.3 1.2 1.5 1.3 3.4"/><path d="M4.4 7.9h2.4M17.2 7.9h2.4"/><path d="M4.6 7.9l.1 13.2M6.6 7.9l-.1 13.2M17.4 7.9l.1 13.2M19.4 7.9l-.1 13.2"/><path d="M4.2 12.1h2.8M4.2 16h2.8M17 12.1h2.8M17 16h2.8"/><path d="M6.6 10.2h10.8"/><path d="M6.6 12.6h10.8"/><path d="M8.6 12.6v-1.1M10.6 12.6v-1.1M12.6 12.6v-1.1M14.6 12.6v-1.1"/><path d="M9.4 21.1v-4.6c0-1.7 1.1-2.9 2.6-2.9s2.6 1.2 2.6 2.9v4.6"/></svg></span></div></div></div>
+<div id="hydcard" role="dialog" aria-label="Postcard from Hyderabad" hidden><div class="pc"><div class="pci"><canvas id="hydfx" aria-hidden="true"></canvas><img src="hyd.jpg" alt="Illustrated postcard of Hyderabad: Charminar framing the Buddha statue on Hussain Sagar, Golconda Fort, the metro, a pot of biryani and an auto rickshaw" loading="lazy" decoding="async"></div><div class="pcf"><span class="pcl"><span class="pcc">Home · Hyderabad, India</span><span class="pcr">Inspired by <a href="https://amith-anantha.vercel.app/#hero" target="_blank" rel="noopener">Amith Anantha Padmanabha</a>’s Bengaluru piece</span></span><span class="pcs"><svg class="chm" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M2.6 21.2h18.8"/><path d="M5.6 3.2v1.3M18.4 3.2v1.3"/><path d="M4.3 7.9c.1-1.9.6-3.1 1.3-3.4.7.3 1.2 1.5 1.3 3.4M17.1 7.9c.1-1.9.6-3.1 1.3-3.4.7.3 1.2 1.5 1.3 3.4"/><path d="M4.4 7.9h2.4M17.2 7.9h2.4"/><path d="M4.6 7.9l.1 13.2M6.6 7.9l-.1 13.2M17.4 7.9l.1 13.2M19.4 7.9l-.1 13.2"/><path d="M4.2 12.1h2.8M4.2 16h2.8M17 12.1h2.8M17 16h2.8"/><path d="M6.6 10.2h10.8"/><path d="M6.6 12.6h10.8"/><path d="M8.6 12.6v-1.1M10.6 12.6v-1.1M12.6 12.6v-1.1M14.6 12.6v-1.1"/><path d="M9.4 21.1v-4.6c0-1.7 1.1-2.9 2.6-2.9s2.6 1.2 2.6 2.9v4.6"/></svg></span></div></div></div>
 <section id="contact">
  <div class="copy">
   <h2>Let's make something people love using.</h2>
@@ -2470,6 +2472,46 @@ setTimeout(()=>hangs.forEach((h,i)=>h.w+=(i%2?1:-1)*.02),400);
  card.addEventListener('click',e=>e.stopPropagation());
  document.addEventListener('click',()=>close());document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
  addEventListener('scroll',()=>{if(cur&&cur.isConnected)place(cur)},{passive:true});addEventListener('resize',()=>{if(cur)place(cur)});
+})();
+</script>
+<script>
+/* Hyderabad postcard motion: painted clouds sway, birds flap across, the flag waves, biryani steam rises, petals drift down,
+   the sun breathes, metro headlights glow, the lake sparkles; card tilts with the pointer. Runs only while the card is open. */
+(()=>{const card=document.getElementById('hydcard'),cv=document.getElementById('hydfx'),img=card&&card.querySelector('.pci img'),pc=card&&card.querySelector('.pc');if(!cv||!img)return;
+ const x=cv.getContext('2d'),IW=1518,IH=1036,CL=new Image();CL.src='hyd-clouds.webp';
+ const CS=[[0,0,256,134,366,158,15,19,0],[260,0,153,84,1239,206,11,23,2]];
+ const RM=matchMedia('(prefers-reduced-motion: reduce)');let raf=0,t0=0,px=0,py=0,dpr=1;
+ const PET=Array.from({length:14},(_,i)=>({z:Math.random()*10,src:i%2?[1080+Math.random()*360,640+Math.random()*120]:[380+Math.random()*240,420+Math.random()*220],sp:28+Math.random()*24,ph:Math.random()*6.28,c:['#e8458f','#f06aa8','#d93a7e'][i%3]}));
+ function size(){const r=img.getBoundingClientRect();dpr=Math.min(2,devicePixelRatio||1);cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr)}
+ function frame(ts){const t=(ts-t0)/1000,still=RM.matches;const k=cv.width/IW;x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,cv.width,cv.height);x.setTransform(k,0,0,k,0,0);
+  const T=still?0:t;
+  // sun breathing glow
+  if(!still){const g=x.createRadialGradient(778,424,250,778,424,350),a=.16+.08*Math.sin(T*.9);g.addColorStop(0,`rgba(255,226,120,${a})`);g.addColorStop(1,'rgba(255,226,120,0)');x.fillStyle=g;x.fillRect(400,40,760,420)}
+  // waving flag (cloth x 1033-1086, y 254-319)
+  if(!still&&img.complete){const fx=1033,fw=58,fy=248,fh=98,sc=img.naturalWidth/IW;x.fillStyle='#fbefdf';x.fillRect(fx+1,fy,fw,fh);
+   for(let i=0;i<fw;i+=2){const f=i/fw,dy=Math.sin(i/11-T*4.2)*2.6*f;x.drawImage(img,(fx+i)*sc,fy*sc,2*sc,fh*sc,fx+i,fy+dy,2.4,fh)}}
+  // clouds (cut from the painting) sway side to side
+  if(CL.complete&&CL.naturalWidth)for(const c of CS){const dx=Math.sin(T*2*Math.PI/c[7]+c[8])*c[6]-px*6,dy=Math.sin(T*.7+c[8])*1.5-py*3;x.drawImage(CL,c[0],c[1],c[2],c[3],c[4]+dx,c[5]+dy,c[2],c[3])}
+  if(still)return;
+  // birds crossing
+  for(let b=0;b<3;b++){const L=17,u=((T+b*1.3)%L)/L,bx=-60+u*(IW+120),by=230-b*18+Math.sin(T*.8+b)*8+(b===1?-14:0),fl=Math.sin(T*9+b*1.7),s=b===1?1.1:.9;
+   x.strokeStyle='rgba(120,74,46,.85)';x.lineWidth=2.4;x.lineCap='round';x.lineJoin='round';x.beginPath();x.moveTo(bx-11*s,by-6*s*fl);x.quadraticCurveTo(bx-5*s,by-3*s-2*s*fl,bx,by+1*s);x.quadraticCurveTo(bx+5*s,by-3*s-2*s*fl,bx+11*s,by-6*s*fl);x.stroke()}
+  // biryani steam
+  for(let w=0;w<3;w++){const ph=(T*.35+w/3)%1,bx=352+w*16,by=712-ph*120,a=Math.sin(ph*Math.PI)*.42;x.strokeStyle=`rgba(255,255,255,${a})`;x.lineWidth=7-ph*3;x.beginPath();
+   for(let j=0;j<=10;j++){const yy=by+j*5,xx=bx+Math.sin(j*.55+T*1.6+w)*7*(1-j/14);j?x.lineTo(xx,yy):x.moveTo(xx,yy)}x.stroke()}
+  // petals
+  for(const p of PET){const life=((T*p.sp/260)+p.z/10)%1,px0=p.src[0]+Math.sin(T*1.2+p.ph)*16+life*30,py0=p.src[1]+life*200,a=Math.min(1,life*6)*(1-Math.max(0,life-.75)*4);
+   x.save();x.translate(px0,py0);x.rotate(T*2+p.ph);x.globalAlpha=a;x.fillStyle=p.c;x.beginPath();x.ellipse(0,0,5.5,3.2,0,0,7);x.fill();x.restore()}x.globalAlpha=1;
+  // metro headlights
+  for(const [hx,hy] of [[240,493],[302,489]]){const a=.35+.25*Math.sin(T*2.4),g=x.createRadialGradient(hx,hy,0,hx,hy,26);g.addColorStop(0,`rgba(255,250,220,${a})`);g.addColorStop(1,'rgba(255,240,200,0)');x.fillStyle=g;x.fillRect(hx-26,hy-26,52,52)}
+  // lake sparkles in the arch
+  for(let i=0;i<6;i++){const sx=770+((i*37)%80),sy=592+((i*13)%16),a=Math.max(0,Math.sin(T*2.2+i*1.9));if(a>.6){x.fillStyle=`rgba(255,255,255,${(a-.6)*2})`;x.beginPath();x.arc(sx,sy,1.6,0,7);x.fill()}}
+  if(card.classList.contains('on'))raf=requestAnimationFrame(frame)}
+ function start(){cancelAnimationFrame(raf);size();t0=performance.now();raf=requestAnimationFrame(frame)}
+ new MutationObserver(()=>{if(card.classList.contains('on'))start();else{cancelAnimationFrame(raf)}}).observe(card,{attributes:true,attributeFilter:['class']});
+ img.addEventListener('load',()=>{if(card.classList.contains('on'))start()});
+ card.addEventListener('pointermove',e=>{if(RM.matches||e.pointerType!=='mouse')return;const r=pc.getBoundingClientRect();px=(e.clientX-r.left)/r.width-.5;py=(e.clientY-r.top)/r.height-.5;card.classList.add('tilt');pc.style.setProperty('--py',(px*8).toFixed(2)+'deg');pc.style.setProperty('--px',(-py*8).toFixed(2)+'deg')});
+ card.addEventListener('pointerleave',()=>{px=py=0;pc.style.setProperty('--px','0deg');pc.style.setProperty('--py','0deg')});
 })();
 </script>
 </body>
