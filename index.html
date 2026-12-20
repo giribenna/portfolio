@@ -2559,15 +2559,27 @@ setTimeout(()=>hangs.forEach((h,i)=>h.w+=(i%2?1:-1)*.02),400);
  function send(d){const r=document.documentElement,body=Object.assign({location:(()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){return''}})(),device:device(),referrer:document.referrer||'Direct',
   theme:(r.dataset.mode||'')+(r.dataset.snow==='1'?' + snow':''),vid:vid(),sid},d);if(!VISITOR_URL)return;
   try{fetch(VISITOR_URL,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)}).catch(()=>{})}catch(e){}}
+ /* resume gate: visitors who skipped the welcome card must share name + designation before the resume opens */
+ const RES=document.querySelector('a.resume'),T0={k:wv.querySelector('.wvk').textContent,h:wv.querySelector('#wvh').textContent,p:wv.querySelector('.wvc p').textContent,go:wv.querySelector('.wvgo').innerHTML,sk:wv.querySelector('#wvskip').textContent};
+ let mode='welcome';
+ function setMode(m){mode=m;const r=m==='resume',q=s=>wv.querySelector(s);
+  q('.wvk').textContent=r?'Resume download':T0.k;q('#wvh').textContent=r?'Before you download':T0.h;
+  q('.wvc p').textContent=r?'Tell me who you are and the resume opens right away. Just your name and designation.':T0.p;
+  q('.wvgo').innerHTML=r?'Download resume <span aria-hidden="true">&darr;</span>':T0.go;q('#wvskip').textContent=r?'Not now':T0.sk;
+  f.elements.designation.required=r;q('#wvx').setAttribute('aria-label',r?'Close':'Skip and enter');wv.classList.toggle('res',r)}
+ function openCard(m){setMode(m);wv.hidden=false;requestAnimationFrame(()=>wv.classList.add('on'));document.addEventListener('keydown',esc);setTimeout(()=>f.elements[(m==='resume'&&f.elements.name.value)?'designation':'name'].focus({preventScroll:true}),350)}
+ if(RES)RES.addEventListener('click',e=>{if(st&&st.name)return;e.preventDefault();openCard('resume')});
  function close(){wv.classList.remove('on');setTimeout(()=>{wv.hidden=true},380);document.removeEventListener('keydown',esc)}
- function skip(){st={skipped:1,t:Date.now()};try{localStorage.setItem('gb-visitor',JSON.stringify(st))}catch(e){}send({skipped:'yes'});close()}
+ function skip(){if(mode==='resume'){close();return}st={skipped:1,t:Date.now()};try{localStorage.setItem('gb-visitor',JSON.stringify(st))}catch(e){}send({skipped:'yes'});close()}
  const esc=e=>{if(e.key==='Escape')skip()};
- f.addEventListener('submit',e=>{e.preventDefault();const v=Object.fromEntries(new FormData(f));Object.keys(v).forEach(k=>v[k]=String(v[k]).trim());if(!v.name){f.elements.name.focus();return}
+ f.addEventListener('submit',e=>{e.preventDefault();const v=Object.fromEntries(new FormData(f));Object.keys(v).forEach(k=>v[k]=String(v[k]).trim());if(!v.name){f.elements.name.focus();return}if(mode==='resume'&&!v.designation){f.elements.designation.focus();return}
   st={name:v.name,designation:v.designation,t:Date.now()};try{localStorage.setItem('gb-visitor',JSON.stringify(st))}catch(e){}
-  send(Object.assign(v,{skipped:'no'}));close();setTimeout(()=>hi('Nice to meet you, '+gbVisitor()+'! Enjoy the walk.'),450)});
+  send(Object.assign(v,{skipped:'no'}));close();
+  if(mode==='resume'){gbT('act','Resume (details given)');if(RES)window.open(RES.href,'_blank','noopener');setTimeout(()=>hi('Thanks, '+gbVisitor()+'! The resume is opening in a new tab.'),450);return}
+  setTimeout(()=>hi('Nice to meet you, '+gbVisitor()+'! Enjoy the walk.'),450)});
  document.getElementById('wvskip').addEventListener('click',skip);document.getElementById('wvx').addEventListener('click',skip);
  wv.addEventListener('click',e=>{if(e.target===wv)skip()});
- if(!st){setTimeout(()=>{wv.hidden=false;requestAnimationFrame(()=>wv.classList.add('on'));document.addEventListener('keydown',esc);setTimeout(()=>f.elements.name.focus({preventScroll:true}),350)},1400)}
+ if(!st){setTimeout(()=>{if(wv.hidden)openCard('welcome')},1400)}
  else if(st.name){setTimeout(()=>hi('Welcome back, '+gbVisitor()+' \u{1F44B}'),1200)}
 })();
 </script>
