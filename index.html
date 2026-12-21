@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-hero="bio"><!-- hero: data-hero="bio" = new statement hero; remove the attribute to bring back the DESIGNED. headline -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,7 +8,7 @@
 <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Caveat:wght@500;600;700&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=JetBrains+Mono:wght@500&family=Caveat:wght@500;600;700&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#f6f0e1,#0a1a3a);--bg2:light-dark(#ecf0e2,#0e2350);--bg3:light-dark(#e2e8d2,#163063);
@@ -147,6 +147,27 @@ nav .links a:hover{color:var(--fg);background:var(--bg3)}
 #hl .l{display:inline-block}
 .htext .hsub{margin:20px 0 0;max-width:42ch;font-size:15px;line-height:1.5;color:light-dark(#3c4f36,#c9d2e6);display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline}
 .htext .hsub a{color:var(--fg);font-weight:600;text-decoration:none;border-bottom:1.5px solid currentColor}
+/* statement hero (data-hero=bio) */
+.hbio{display:none}
+:root[data-hero=bio] .hbio{display:block}
+:root[data-hero=bio] #hl,:root[data-hero=bio] .htext>.hsub,:root[data-hero=bio] .k-old{display:none}
+:root:not([data-hero=bio]) .k-bio{display:none}
+:root[data-hero=bio] .htext{max-width:860px}
+:root[data-hero=bio] .htext .kick{font:500 13px/1.5 "JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.06em;text-transform:uppercase;margin-bottom:22px}
+:root[data-hero=bio] .htext .kick b{font-weight:500}
+:root[data-hero=bio] .htext .kick .hydb span{text-transform:uppercase}
+.hbio .bst{margin:0;font:500 clamp(34px,4.2vw,66px)/1.08 Inter,system-ui,sans-serif;letter-spacing:-.025em;color:var(--fg);text-shadow:0 1px 24px light-dark(rgba(255,250,232,.6),rgba(4,12,36,.6));text-wrap:balance}
+.hbio .bst em{font:italic 500 1.1em/1 Newsreader,Georgia,serif;letter-spacing:-.01em;color:light-dark(#a8580f,#ffce78);text-shadow:0 0 28px light-dark(rgba(255,214,140,.55),rgba(255,206,120,.45));white-space:nowrap}
+.hbio .bp{margin:22px 0 0;max-width:58ch;font-size:clamp(15px,1.35vw,19px);line-height:1.6;color:light-dark(#3c4f36,#d6deef)}
+.hbio .bcta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;margin-top:28px}
+.hbio .bgo{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border-radius:12px;background:light-dark(#22301f,#faf0dc);color:light-dark(#faf6ea,#141a32);font:500 16px/1 Inter,system-ui,sans-serif;text-decoration:none;box-shadow:0 8px 24px light-dark(rgba(30,40,20,.18),rgba(0,0,0,.35));transition:transform .25s var(--se),box-shadow .25s}
+.hbio .bgo:hover{transform:translateY(-2px)}.hbio .bgo span{transition:transform .25s var(--se)}.hbio .bgo:hover span{transform:translateX(3px)}
+.hbio .btalk{color:var(--fg);font:500 16px/1 Inter,system-ui,sans-serif;text-decoration:none;border-bottom:1.5px solid currentColor;padding-bottom:3px}
+.hbio .bgo:focus-visible,.hbio .btalk:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+:root[data-mode=dark] .hbio .bst,:root[data-mode=dark] .hbio .btalk{color:#fff4d8}
+:root[data-mode=dark] .hbio .bp{text-shadow:0 1px 12px rgba(2,8,28,.8)}
+@media (max-width:1023px){:root[data-hero=bio] .htext{top:22%;max-width:720px}.hbio .bst{font-size:clamp(32px,7vw,56px)}}
+@media (max-width:600px){:root[data-hero=bio] .htext{top:33%}:root[data-hero=bio] .htext .kick{font-size:11.5px;margin-bottom:16px}.hbio .bp{margin-top:16px}.hbio .bcta{margin-top:20px}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media (max-width:1023px){.htext{left:6vw;right:6vw;top:36%;max-width:640px}#hl{font-size:clamp(40px,10vw,84px)}.htext .kick{font-size:14px}}
 @media (max-width:600px){.htext{top:34%}.htext .hsub{font-size:14px}#hero{height:clamp(560px,calc(100svh - 64px),760px)}}
@@ -843,8 +864,9 @@ nav .logo{white-space:nowrap}
 <header id="hero">
  <div class="hscene" id="hscene" aria-hidden="true"><img class="hx hd" src="hero-day.jpg" alt=""><img class="hx hn" src="hero-night.jpg?v=3" alt=""><img class="hx hsd" src="hero-snow-day.jpg" alt=""><img class="hx hsn" src="hero-snow-night.jpg?v=3" alt=""><img class="hd" src="hero-day.jpg" alt=""><img class="hn" src="hero-night.jpg?v=3" alt=""><img class="hsd" src="hero-snow-day.jpg" alt=""><img class="hsn" src="hero-snow-night.jpg?v=3" alt=""><canvas id="hgl"></canvas><canvas id="hcl"></canvas></div><div class="hfade" aria-hidden="true"></div>
  <div class="htext">
-  <p class="kick"><b>Girish Benna</b> · Senior UX/UI designer, 14+ years crafting intuitive digital experiences · <button class="hydb" type="button" aria-haspopup="dialog" aria-label="Hyderabad, see a postcard of home"><svg class="chm" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M2.6 21.2h18.8"/><path d="M5.6 3.2v1.3M18.4 3.2v1.3"/><path d="M4.3 7.9c.1-1.9.6-3.1 1.3-3.4.7.3 1.2 1.5 1.3 3.4M17.1 7.9c.1-1.9.6-3.1 1.3-3.4.7.3 1.2 1.5 1.3 3.4"/><path d="M4.4 7.9h2.4M17.2 7.9h2.4"/><path d="M4.6 7.9l.1 13.2M6.6 7.9l-.1 13.2M17.4 7.9l.1 13.2M19.4 7.9l-.1 13.2"/><path d="M4.2 12.1h2.8M4.2 16h2.8M17 12.1h2.8M17 16h2.8"/><path d="M6.6 10.2h10.8"/><path d="M6.6 12.6h10.8"/><path d="M8.6 12.6v-1.1M10.6 12.6v-1.1M12.6 12.6v-1.1M14.6 12.6v-1.1"/><path d="M9.4 21.1v-4.6c0-1.7 1.1-2.9 2.6-2.9s2.6 1.2 2.6 2.9v4.6"/></svg><span>Hyderabad</span></button></p>
+  <p class="kick"><b>Girish Benna</b> · <span class="k-old">Senior UX/UI designer, 14+ years crafting intuitive digital experiences</span><span class="k-bio">Senior UX/UI designer, WSA</span> · <button class="hydb" type="button" aria-haspopup="dialog" aria-label="Hyderabad, see a postcard of home"><svg class="chm" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M2.6 21.2h18.8"/><path d="M5.6 3.2v1.3M18.4 3.2v1.3"/><path d="M4.3 7.9c.1-1.9.6-3.1 1.3-3.4.7.3 1.2 1.5 1.3 3.4M17.1 7.9c.1-1.9.6-3.1 1.3-3.4.7.3 1.2 1.5 1.3 3.4"/><path d="M4.4 7.9h2.4M17.2 7.9h2.4"/><path d="M4.6 7.9l.1 13.2M6.6 7.9l-.1 13.2M17.4 7.9l.1 13.2M19.4 7.9l-.1 13.2"/><path d="M4.2 12.1h2.8M4.2 16h2.8M17 12.1h2.8M17 16h2.8"/><path d="M6.6 10.2h10.8"/><path d="M6.6 12.6h10.8"/><path d="M8.6 12.6v-1.1M10.6 12.6v-1.1M12.6 12.6v-1.1M14.6 12.6v-1.1"/><path d="M9.4 21.1v-4.6c0-1.7 1.1-2.9 2.6-2.9s2.6 1.2 2.6 2.9v4.6"/></svg><span>Hyderabad</span></button></p>
   <h1 id="hl" aria-live="polite"><span class="sr" id="hlsr"></span><span id="hlv" aria-hidden="true"></span></h1>
+  <div class="hbio"><h1 class="bst">Designing systems that make complex products <em>feel simple.</em></h1><p class="bp">14+ years in product design, from a graphic designer’s desk to enterprise platforms. Today I’m building the design system at WSA.</p><div class="bcta"><a class="bgo" href="#work">Selected work <span aria-hidden="true">→</span></a><a class="btalk" href="#contact">Let’s talk</a></div></div>
   <p class="hsub"><span id="hint1">Leaves that land on the words change them. Shake the tree for more.</span><a href="#work">See the work</a></p>
  </div>
  <canvas id="hfx" aria-hidden="true"></canvas>
@@ -2019,7 +2041,7 @@ function layout(){const r=hero.getBoundingClientRect();HW=r.width;HH=r.height;co
  const sc0=HH/IH,cw=IW*sc0,wide=cw<HW-1;hsc.classList.toggle('wide',wide);
  hsc.style.setProperty('--fx',fxp*100+'%');hsc.style.setProperty('--fy','0%');
  CV={w:cw,h:IH*sc0,ox:wide?(HW-cw)/2:(HW-cw)*fxp,oy:0};
- if(!mob){const x=toS(.40,0)[0],y=toS(0,.29)[1];htext.style.setProperty('--tx',Math.round(Math.max(HW*.36,Math.min(x,HW-640)))+'px');htext.style.setProperty('--ty',Math.round(Math.max(HH*.18,Math.min(y,HH*.32)))+'px')}
+ if(!mob){const x=toS(.40,0)[0],y=toS(0,.29)[1];htext.style.setProperty('--tx',Math.round(Math.max(HW*.36,Math.min(x,HW-(document.documentElement.dataset.hero==='bio'?900:640))))+'px');htext.style.setProperty('--ty',Math.round(Math.max(HH*.18,Math.min(y,HH*.32)))+'px')}
  DPR=HW<700?1:Math.min(devicePixelRatio||1,1.5);fxc.width=Math.round(HW*DPR);fxc.height=Math.round(HH*DPR);clc.width=fxc.width;clc.height=fxc.height;
  if(gl){glc.width=Math.round(HW*DPR);glc.height=Math.round(HH*DPR);gl.viewport(0,0,glc.width,glc.height)}
  measureWords();STARS=Array.from({length:wide?140:80},(_,i)=>({x:.5+Math.random()*((wide?(HW-CV.ox)/CV.w:1)-.5),y:.02+Math.random()*.55,s:.6+Math.random()*1.2,p:Math.random()*6.28,big:i<14}))}
